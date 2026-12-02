@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXFPSMonitorViewController.h"
 #import "FLEXPerformanceMonitor.h"
 #import "FLEXCompatibility.h"  // ✅ 兼容性头文件
@@ -15,7 +16,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"FPS监控";
+    self.title = DXFlexText(@"FPS监控", @"Frame rate monitor");
     self.view.backgroundColor = FLEXSystemBackgroundColor;  // ✅ 现在已定义
     
     [self setupUI];
@@ -39,7 +40,7 @@
     self.statusLabel = [[UILabel alloc] init];
     self.statusLabel.font = [UIFont systemFontOfSize:16];
     self.statusLabel.textAlignment = NSTextAlignmentCenter;
-    self.statusLabel.text = @"流畅";
+    self.statusLabel.text = DXFlexText(@"流畅", @"Smooth");
     self.statusLabel.textColor = FLEXSystemGreenColor;  // ✅ 使用兼容性宏
     
     // 开关
@@ -54,7 +55,7 @@
     
     // 说明标签
     UILabel *descLabel = [[UILabel alloc] init];
-    descLabel.text = @"实时监控应用帧率\n绿色: 60fps 流畅\n黄色: 30-59fps 一般\n红色: <30fps 卡顿";
+    descLabel.text = DXFlexText(@"实时监控应用帧率\n绿色: 60fps 流畅\n黄色: 30-59fps 一般\n红色: <30fps 卡顿", @"Live app frame rate\nGreen: 60 fps, smooth\nYellow: 30–59 fps, moderate\nRed: below 30 fps, stuttering");
     descLabel.numberOfLines = 0;
     descLabel.textAlignment = NSTextAlignmentCenter;
     descLabel.font = [UIFont systemFontOfSize:14];
@@ -117,17 +118,17 @@
         self.fpsLabel.textColor = FLEXSystemGreenColor;  // ✅ 使用兼容性宏
         self.statusLabel.textColor = FLEXSystemGreenColor;  // ✅ 使用兼容性宏
         self.fpsProgressView.progressTintColor = FLEXSystemGreenColor;  // ✅ 使用兼容性宏
-        self.statusLabel.text = @"流畅";
+        self.statusLabel.text = DXFlexText(@"流畅", @"Smooth");
     } else if (fps >= 30) {
         self.fpsLabel.textColor = FLEXSystemOrangeColor;  // ✅ 使用兼容性宏
         self.statusLabel.textColor = FLEXSystemOrangeColor;  // ✅ 使用兼容性宏
         self.fpsProgressView.progressTintColor = FLEXSystemOrangeColor;  // ✅ 使用兼容性宏
-        self.statusLabel.text = @"一般";
+        self.statusLabel.text = DXFlexText(@"一般", @"Moderate");
     } else {
         self.fpsLabel.textColor = FLEXSystemRedColor;  // ✅ 使用兼容性宏
         self.statusLabel.textColor = FLEXSystemRedColor;  // ✅ 使用兼容性宏
         self.fpsProgressView.progressTintColor = FLEXSystemRedColor;  // ✅ 使用兼容性宏
-        self.statusLabel.text = @"卡顿";
+        self.statusLabel.text = DXFlexText(@"卡顿", @"Stuttering");
     }
 }
 
@@ -137,7 +138,7 @@
     } else {
         [self stopMonitoring];
         self.fpsLabel.text = @"--";
-        self.statusLabel.text = @"已停止";
+        self.statusLabel.text = DXFlexText(@"已停止", @"Stopped");
         self.fpsLabel.textColor = FLEXSystemGrayColor;  // ✅ 现在已定义
         self.statusLabel.textColor = FLEXSystemGrayColor;  // ✅ 现在已定义
         self.fpsProgressView.progress = 0;

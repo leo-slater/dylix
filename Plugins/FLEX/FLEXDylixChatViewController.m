@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDylixChatViewController.h"
 #import "FLEXDylixRuntime.h"
 #import "FLEXDylixAddress.h"
@@ -72,7 +73,7 @@ static NSString *DXChatContent(id content) {
 - (void)setBusy:(BOOL)busy {
  _busy=busy;self.sendButton.enabled=YES;
  if(!busy){[self.activeToolOperations removeAllObjects];self.waitingApproval=NO;}
- [self.sendButton setTitle:busy?@"停止":@"发送" forState:UIControlStateNormal];
+ [self.sendButton setTitle:busy?@"停止":DXFlexText(@"发送", @"Send") forState:UIControlStateNormal];
  [self refreshAgentStatus];
 }
 - (instancetype)initWithReport:(NSString *)report className:(NSString *)className {
@@ -112,12 +113,12 @@ static NSString *DXChatContent(id content) {
  [self workspace:@"projects" arguments:@{} completion:^(NSDictionary *data,NSError *error){
   if(generation!=self.sessionLoadGeneration||![project isEqual:self.projectID])return;if(error){self.restoringWorkspace=NO;[self showError:error];return;}
   NSDictionary *found=nil;for(NSDictionary *item in data[@"projects"])if([item[@"id"] isEqual:project]){found=item;break;}
-  if(!found){self.restoringWorkspace=NO;self.projectID=nil;self.projectName=nil;self.sessionID=nil;self.sessionTitle=nil;[self.messages removeAllObjects];[self renderMessages];[self.projectButton setTitle:@"选择项目" forState:UIControlStateNormal];[self updateSessionButton];[self setStatus:@"上次项目已不存在，请重新选择"];return;}
-  self.projectName=found[@"name"]?:self.projectName;[self.projectButton setTitle:self.projectName?:@"选择项目" forState:UIControlStateNormal];
+  if(!found){self.restoringWorkspace=NO;self.projectID=nil;self.projectName=nil;self.sessionID=nil;self.sessionTitle=nil;[self.messages removeAllObjects];[self renderMessages];[self.projectButton setTitle:DXFlexText(@"选择项目", @"Select Project") forState:UIControlStateNormal];[self updateSessionButton];[self setStatus:@"上次项目已不存在，请重新选择"];return;}
+  self.projectName=found[@"name"]?:self.projectName;[self.projectButton setTitle:self.projectName?:DXFlexText(@"选择项目", @"Select Project") forState:UIControlStateNormal];
   [self workspace:@"ai_connections" arguments:@{} completion:^(NSDictionary *connections,NSError *failure){
    if(generation!=self.sessionLoadGeneration||![project isEqual:self.projectID])return;if(failure){self.restoringWorkspace=NO;[self showError:failure];return;}
    BOOL exists=NO;for(NSDictionary *item in connections[@"connections"])if([item[@"id"] isEqual:self.connectionID]&&[item[@"model"] isEqual:self.modelID]){exists=YES;break;}
-   if(!exists){self.connectionID=nil;self.modelID=nil;self.modelName=nil;}[self.modelButton setTitle:self.modelID?:@"选择模型" forState:UIControlStateNormal];
+   if(!exists){self.connectionID=nil;self.modelID=nil;self.modelName=nil;}[self.modelButton setTitle:self.modelID?:DXFlexText(@"选择模型", @"Choose Model") forState:UIControlStateNormal];
    if(!session.length){self.restoringWorkspace=NO;[self setStatus:exists?@"已恢复上次项目和模型":@"已恢复项目，请重新选择模型"];return;}
    [self workspace:@"ai_read" arguments:@{@"sessionID":session} completion:^(NSDictionary *record,NSError *readError){
     if(generation!=self.sessionLoadGeneration||![project isEqual:self.projectID]||![session isEqual:self.sessionID])return;
@@ -146,12 +147,12 @@ static NSString *DXChatContent(id content) {
 - (void)viewDidLoad {
  [super viewDidLoad]; self.title=@"Dylix AI"; self.view.backgroundColor=UIColor.systemGroupedBackgroundColor;
  self.runtime=[FLEXDylixRuntime new];self.runtime.selectedObject=self.selectedObject;self.agentReplies=[NSMutableDictionary new];self.commandGenerations=[NSMutableDictionary new];
- self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc]initWithTitle:@"新会话" style:UIBarButtonItemStylePlain target:self action:@selector(newSession)];
+ self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc]initWithTitle:DXFlexText(@"新会话", @"New Conversation") style:UIBarButtonItemStylePlain target:self action:@selector(newSession)];
  if (self.navigationController.viewControllers.firstObject == self) {
   self.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc]initWithImage:[UIImage systemImageNamed:@"minus"] style:UIBarButtonItemStylePlain target:self action:@selector(closeTapped)];
   self.navigationItem.leftBarButtonItem.accessibilityLabel=@"收起会话，AI 继续运行";
  }
- UIBarButtonItem *disconnect=[[UIBarButtonItem alloc]initWithTitle:@"断开" style:UIBarButtonItemStylePlain target:self action:@selector(disconnectTapped)];
+ UIBarButtonItem *disconnect=[[UIBarButtonItem alloc]initWithTitle:DXFlexText(@"断开", @"Disconnect") style:UIBarButtonItemStylePlain target:self action:@selector(disconnectTapped)];
  self.navigationItem.rightBarButtonItems=@[self.navigationItem.rightBarButtonItem,disconnect];
  self.connectButton=[self button:self.csrf.length?@"连接设置":@"连接 Dylix" action:@selector(connectTapped)];
  self.permissionButton=[self button:@"工具权限" action:@selector(permissionTapped)];
@@ -159,7 +160,7 @@ static NSString *DXChatContent(id content) {
   [self.connectButton setTitle:nil forState:UIControlStateNormal];[self.connectButton setImage:[UIImage systemImageNamed:@"gearshape"] forState:UIControlStateNormal];
   [self.permissionButton setTitle:nil forState:UIControlStateNormal];[self.permissionButton setImage:[UIImage systemImageNamed:@"lock.shield"] forState:UIControlStateNormal];
  } else {[self.connectButton setTitle:@"连" forState:UIControlStateNormal];[self.permissionButton setTitle:@"权" forState:UIControlStateNormal];}
- self.connectButton.accessibilityLabel=@"连接设置";self.permissionButton.accessibilityLabel=@"工具权限";
+ self.connectButton.accessibilityLabel=@"连接设置";self.permissionButton.accessibilityLabel=DXFlexText(@"工具权限", @"Tool Permissions");
  self.projectButton=[self button:@"选择项目" action:@selector(projectTapped)];
  self.modelButton=[self button:@"选择模型" action:@selector(modelTapped)];
  self.sessionButton=[self button:@"会话 · 新会话  ▾" action:@selector(sessionTapped)];
@@ -179,7 +180,7 @@ static NSString *DXChatContent(id content) {
  for(UIButton *button in @[self.projectButton,self.modelButton,self.sessionButton]){button.titleLabel.lineBreakMode=NSLineBreakByTruncatingTail;button.contentEdgeInsets=UIEdgeInsetsMake(6,7,6,7);}
  self.sessionButton.contentHorizontalAlignment=UIControlContentHorizontalAlignmentCenter;
  UIStackView *metaRow=[[UIStackView alloc]initWithArrangedSubviews:@[self.contextLabel,self.activityLabel]];metaRow.axis=UILayoutConstraintAxisHorizontal;metaRow.spacing=8;metaRow.distribution=UIStackViewDistributionFillEqually;
- if(self.projectID.length)[self.projectButton setTitle:self.projectName?:@"选择项目" forState:UIControlStateNormal];if(self.modelID.length)[self.modelButton setTitle:self.modelID forState:UIControlStateNormal];
+ if(self.projectID.length)[self.projectButton setTitle:self.projectName?:DXFlexText(@"选择项目", @"Select Project") forState:UIControlStateNormal];if(self.modelID.length)[self.modelButton setTitle:self.modelID forState:UIControlStateNormal];
  UIView *header=[UIView new];header.backgroundColor=surface;header.layer.cornerRadius=12;
  for(UIView *view in @[statusRow,selectors,metaRow]){view.translatesAutoresizingMaskIntoConstraints=NO;[header addSubview:view];}
  self.messageScroll=[UIScrollView new];self.messageScroll.alwaysBounceVertical=YES;self.messageScroll.keyboardDismissMode=UIScrollViewKeyboardDismissModeInteractive;
@@ -226,8 +227,8 @@ static NSString *DXChatContent(id content) {
 - (void)showConnectionDiagnostic {
  NSString *report=self.lastConnectionError.userInfo[FLEXDylixConnectionDiagnosticKey];if(!report.length)return;
  UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"连接诊断" message:report preferredStyle:UIAlertControllerStyleAlert];
- [alert addAction:[UIAlertAction actionWithTitle:@"复制诊断" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){UIPasteboard.generalPasteboard.string=report;[self setStatus:@"已复制连接诊断"]; }]];
- [alert addAction:[UIAlertAction actionWithTitle:@"关闭" style:UIAlertActionStyleCancel handler:nil]];
+ [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"复制诊断", @"Copy Diagnostics") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){UIPasteboard.generalPasteboard.string=report;[self setStatus:@"已复制连接诊断"]; }]];
+ [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"关闭", @"Close") style:UIAlertActionStyleCancel handler:nil]];
  [self presentViewController:alert animated:YES completion:nil];
 }
 - (void)showError:(NSError *)error {
@@ -237,8 +238,8 @@ static NSString *DXChatContent(id content) {
  if(!self.view.window){[self append:[@"错误：" stringByAppendingString:error.localizedDescription?:@"请求失败"]];return;}
  UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"Dylix 连接" message:error.localizedDescription preferredStyle:UIAlertControllerStyleAlert];
  NSString *report=error.userInfo[FLEXDylixConnectionDiagnosticKey];
- if(report.length)[alert addAction:[UIAlertAction actionWithTitle:@"复制诊断" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){UIPasteboard.generalPasteboard.string=report;[self setStatus:@"已复制连接诊断"]; }]];
- [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleCancel handler:nil]];
+ if(report.length)[alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"复制诊断", @"Copy Diagnostics") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){UIPasteboard.generalPasteboard.string=report;[self setStatus:@"已复制连接诊断"]; }]];
+ [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleCancel handler:nil]];
  [self presentViewController:alert animated:YES completion:nil];
 }
 - (void)scrollMessagesToBottom { [self.messageScroll layoutIfNeeded];CGFloat offset=MAX(0,self.messageScroll.contentSize.height-self.messageScroll.bounds.size.height);[self.messageScroll setContentOffset:CGPointMake(0,offset) animated:NO]; }
@@ -254,7 +255,7 @@ static NSString *DXChatContent(id content) {
   } else {
    UIView *bubble=[UIView new];bubble.backgroundColor=mine?UIColor.systemBlueColor:UIColor.secondarySystemGroupedBackgroundColor;bubble.layer.cornerRadius=14;bubble.translatesAutoresizingMaskIntoConstraints=NO;[row addSubview:bubble];
    UILabel *author=[UILabel new];author.text=mine?@"我":@"DYLIX AI";author.font=[UIFont systemFontOfSize:11 weight:UIFontWeightSemibold];author.textColor=UIColor.secondaryLabelColor;author.translatesAutoresizingMaskIntoConstraints=NO;[row addSubview:author];
-   UIButton *copy=[UIButton buttonWithType:UIButtonTypeSystem];[copy setTitle:@"复制" forState:UIControlStateNormal];copy.titleLabel.font=[UIFont systemFontOfSize:11];copy.tag=index;copy.translatesAutoresizingMaskIntoConstraints=NO;[copy addTarget:self action:@selector(copyMessage:) forControlEvents:UIControlEventTouchUpInside];[row addSubview:copy];
+   UIButton *copy=[UIButton buttonWithType:UIButtonTypeSystem];[copy setTitle:DXFlexText(@"复制", @"Copy") forState:UIControlStateNormal];copy.titleLabel.font=[UIFont systemFontOfSize:11];copy.tag=index;copy.translatesAutoresizingMaskIntoConstraints=NO;[copy addTarget:self action:@selector(copyMessage:) forControlEvents:UIControlEventTouchUpInside];[row addSubview:copy];
    UILabel *label=[UILabel new];label.text=value.length?value:@"正在回复…";label.numberOfLines=0;label.lineBreakMode=NSLineBreakByWordWrapping;label.font=[UIFont systemFontOfSize:15];label.textColor=mine?UIColor.whiteColor:UIColor.labelColor;label.translatesAutoresizingMaskIntoConstraints=NO;[bubble addSubview:label];
    if(!mine)label.attributedText=FLEXDylixRenderMarkdown(value,label.textColor);
    [NSLayoutConstraint activateConstraints:@[[author.topAnchor constraintEqualToAnchor:row.topAnchor],[author.leadingAnchor constraintEqualToAnchor:bubble.leadingAnchor constant:2],[copy.centerYAnchor constraintEqualToAnchor:author.centerYAnchor],[copy.trailingAnchor constraintEqualToAnchor:bubble.trailingAnchor constant:-2],[author.trailingAnchor constraintLessThanOrEqualToAnchor:copy.leadingAnchor constant:-8],
@@ -293,13 +294,13 @@ static NSString *DXChatContent(id content) {
   [self setStatus:running?@"会话正在 Dylix 运行，点会话可刷新":[NSString stringWithFormat:@"已打开会话 · %lu 条消息",(unsigned long)self.messages.count]];
   NSString *savedConnection=record[@"connectionID"],*savedModel=record[@"modelID"];
   self.reasoningEffort=nil;self.reasoningOptions=nil;
-  self.connectionID=nil;self.modelID=nil;self.modelName=nil;[self.modelButton setTitle:@"选择模型" forState:UIControlStateNormal];
+  self.connectionID=nil;self.modelID=nil;self.modelName=nil;[self.modelButton setTitle:DXFlexText(@"选择模型", @"Choose Model") forState:UIControlStateNormal];
   if(![savedConnection isKindOfClass:NSString.class]||!savedConnection.length){[self setStatus:@"会话已打开，请选择模型后继续"];return;}
   [self workspace:@"ai_connections" arguments:@{} completion:^(NSDictionary *data,NSError *lookupError){
    if(generation!=self.sessionLoadGeneration||![project isEqualToString:self.projectID]||![identifier isEqualToString:self.sessionID])return;
    if(lookupError){[self setStatus:@"会话已打开；模型列表暂不可用"] ;return;}
-   for(NSDictionary *candidate in data[@"connections"])if([candidate[@"id"] isEqual:savedConnection]&&(![savedModel isKindOfClass:NSString.class]||[candidate[@"model"] isEqual:savedModel])){self.connectionID=savedConnection;self.modelID=candidate[@"model"];self.reasoningOptions=candidate[@"efforts"];self.modelName=[NSString stringWithFormat:@"%@ · %@",candidate[@"provider"]?:@"",candidate[@"model"]?:@""];[self.modelButton setTitle:candidate[@"model"]?:@"模型" forState:UIControlStateNormal];[self rememberConnection];return;}
-   self.connectionID=nil;self.modelID=nil;self.modelName=nil;[self.modelButton setTitle:@"选择模型" forState:UIControlStateNormal];[self setStatus:@"原会话模型已移除，请重新选择模型"];
+   for(NSDictionary *candidate in data[@"connections"])if([candidate[@"id"] isEqual:savedConnection]&&(![savedModel isKindOfClass:NSString.class]||[candidate[@"model"] isEqual:savedModel])){self.connectionID=savedConnection;self.modelID=candidate[@"model"];self.reasoningOptions=candidate[@"efforts"];self.modelName=[NSString stringWithFormat:@"%@ · %@",candidate[@"provider"]?:@"",candidate[@"model"]?:@""];[self.modelButton setTitle:candidate[@"model"]?:DXFlexText(@"模型", @"Model") forState:UIControlStateNormal];[self rememberConnection];return;}
+   self.connectionID=nil;self.modelID=nil;self.modelName=nil;[self.modelButton setTitle:DXFlexText(@"选择模型", @"Choose Model") forState:UIControlStateNormal];[self setStatus:@"原会话模型已移除，请重新选择模型"];
   }];
  }];
 }
@@ -319,7 +320,7 @@ static NSString *DXChatContent(id content) {
    [menu addAction:[UIAlertAction actionWithTitle:label style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[self loadSessionID:sid title:title];}]];
   }
   if(!sessions.count)menu.message=@"当前项目暂无历史会话";
-  [menu addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+  [menu addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
   menu.popoverPresentationController.sourceView=self.sessionButton;menu.popoverPresentationController.sourceRect=self.sessionButton.bounds;[self presentViewController:menu animated:YES completion:nil];[self setStatus:@"选择现有会话或新建会话"];
  }];
 }
@@ -413,7 +414,7 @@ static NSString *DXChatContent(id content) {
  if(self.busy){[self showError:DXChatError(@"AI 正在回复，请等本次请求结束后断开")];return;}
  if(!self.token.length){[self setStatus:@"尚未连接 Dylix"];return;}
  UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"断开 Dylix" message:@"清除保存的授权码和连接令牌，保留地址、项目、模型及会话选择。再次连接需要授权码。" preferredStyle:UIAlertControllerStyleAlert];
- [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+ [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
  [alert addAction:[UIAlertAction actionWithTitle:@"断开连接" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action){
   [self.agentTimer invalidate];self.agentTimer=nil;[self setStatus:@"正在断开 Dylix…"];
   self.agentStopped=YES;
@@ -547,7 +548,7 @@ static NSString *DXChatContent(id content) {
   if(!active){[self setSessionPermission:YES session:sid project:project];return;}
   UIAlertController *menu=[UIAlertController alertControllerWithTitle:@"本会话 FLEX 总权限" message:@"已授权，没有时间限制。新会话需重新授权；断开设备或停止远程服务后授权结束。" preferredStyle:UIAlertControllerStyleActionSheet];
   [menu addAction:[UIAlertAction actionWithTitle:@"撤销本会话授权" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action){if([sid isEqual:self.sessionID]&&[project isEqual:self.projectID])[self setSessionPermission:NO session:sid project:project];}]];
-  [menu addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.permissionButton;menu.popoverPresentationController.sourceRect=self.permissionButton.bounds;[self presentViewController:menu animated:YES completion:nil];
+  [menu addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.permissionButton;menu.popoverPresentationController.sourceRect=self.permissionButton.bounds;[self presentViewController:menu animated:YES completion:nil];
  }];
 }
 - (void)setSessionPermission:(BOOL)enabled session:(NSString *)sid project:(NSString *)project {
@@ -601,7 +602,7 @@ static NSString *DXChatContent(id content) {
  NSTimeInterval expiry=[job[@"expiresAt"] isKindOfClass:NSNumber.class]?[job[@"expiresAt"] doubleValue]:0;
  if(expiry<=0)expiry=NSDate.date.timeIntervalSince1970+120;
  UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"确认 Dylix 操作" message:[@[job[@"confirmation"][@"summary"]?:@"AI 请求执行操作",job[@"confirmation"][@"details"]?:@""] componentsJoinedByString:@"\n\n"] preferredStyle:UIAlertControllerStyleAlert];
- for(NSNumber *choice in @[@NO,@YES]){BOOL accepted=choice.boolValue;[alert addAction:[UIAlertAction actionWithTitle:accepted?@"允许":@"拒绝" style:accepted?UIAlertActionStyleDefault:UIAlertActionStyleCancel handler:^(UIAlertAction *action){[self request:@"/api/v1/jobs/confirm" body:@{@"id":identifier,@"nonce":nonce,@"accepted":choice} completion:^(NSDictionary *result,NSError *error){if(error)completion(nil,error);else [self waitJob:identifier completion:completion];}];}]];}[self presentApproval:alert expiresAt:expiry onExpiry:^{completion(nil,DXChatError(@"Dylix 操作确认已过期"));}];
+ for(NSNumber *choice in @[@NO,@YES]){BOOL accepted=choice.boolValue;[alert addAction:[UIAlertAction actionWithTitle:accepted?DXFlexText(@"允许", @"Allow"):DXFlexText(@"拒绝", @"Deny") style:accepted?UIAlertActionStyleDefault:UIAlertActionStyleCancel handler:^(UIAlertAction *action){[self request:@"/api/v1/jobs/confirm" body:@{@"id":identifier,@"nonce":nonce,@"accepted":choice} completion:^(NSDictionary *result,NSError *error){if(error)completion(nil,error);else [self waitJob:identifier completion:completion];}];}]];}[self presentApproval:alert expiresAt:expiry onExpiry:^{completion(nil,DXChatError(@"Dylix 操作确认已过期"));}];
 }
 - (void)connectTapped {
  UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"连接 Dylix Remote" message:@"粘贴 Dylix 设置页复制的完整地址，再输入授权码" preferredStyle:UIAlertControllerStyleAlert];
@@ -609,14 +610,14 @@ static NSString *DXChatContent(id content) {
  [alert addTextFieldWithConfigurationHandler:^(UITextField *field){field.placeholder=@"授权码";field.text=self.authorizationCode;field.secureTextEntry=YES;field.keyboardType=UIKeyboardTypeNumberPad;}];
  if(self.lastConnectionError.userInfo[FLEXDylixConnectionDiagnosticKey])[alert addAction:[UIAlertAction actionWithTitle:@"上次连接诊断" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[self showConnectionDiagnostic];}]];
  if(self.token.length)[alert addAction:[UIAlertAction actionWithTitle:@"使用已保存连接" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){self.needsConnectionValidation=YES;[self resumeSavedConnection];}]];
- [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
- [alert addAction:[UIAlertAction actionWithTitle:@"连接" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){
+ [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+ [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"连接", @"Connection") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){
   NSString *host=nil,*message=nil;NSUInteger port=0;
   if(!FLEXDylixParseAddress(alert.textFields[0].text,&host,&port,&message)){[self showError:DXChatError(message)];return;}
   NSString *code=[alert.textFields[1].text stringByTrimmingCharactersInSet:NSCharacterSet.whitespaceAndNewlineCharacterSet];if(!code.length){[self showError:DXChatError(@"请输入授权码")];return;}
   if(self.busy){[self setStatus:@"AI 正在执行，请结束任务后更换连接"];return;}
   BOOL changed=![self.host isEqual:host]||self.port!=port;self.sessionLoadGeneration++;self.host=host;self.port=port;self.authorizationCode=code;self.token=nil;self.csrf=nil;self.needsConnectionValidation=NO;self.restoringWorkspace=NO;self.missedHeartbeats=0;
-  if(changed){self.projectID=nil;self.projectName=nil;self.connectionID=nil;self.modelID=nil;self.modelName=nil;self.sessionID=nil;self.sessionTitle=nil;[self.messages removeAllObjects];[self renderMessages];[self.projectButton setTitle:@"选择项目" forState:UIControlStateNormal];[self.modelButton setTitle:@"选择模型" forState:UIControlStateNormal];[self updateSessionButton];}
+  if(changed){self.projectID=nil;self.projectName=nil;self.connectionID=nil;self.modelID=nil;self.modelName=nil;self.sessionID=nil;self.sessionTitle=nil;[self.messages removeAllObjects];[self renderMessages];[self.projectButton setTitle:DXFlexText(@"选择项目", @"Select Project") forState:UIControlStateNormal];[self.modelButton setTitle:DXFlexText(@"选择模型", @"Choose Model") forState:UIControlStateNormal];[self updateSessionButton];}
   [self rememberConnection];[self showConnectionState:1];
   NSString *name=[NSString stringWithFormat:@"FLEX · %@",NSBundle.mainBundle.bundleIdentifier?:@"目标 App"];if(name.length>64)name=[name substringToIndex:64];[self setStatus:@"正在配对…"];
   [self request:@"/api/v1/pair" body:@{@"code":code,@"name":name,@"workspace":@YES} completion:^(NSDictionary *data,NSError *error){if(error){[self showConnectionState:3];[self showError:error];return;}[self request:@"/api/v1/status" body:@{} completion:^(NSDictionary *status,NSError *failure){if(failure){[self showConnectionState:3];[self showError:failure];return;}self.csrf=status[@"session"][@"csrf"];if(!self.csrf.length){[self showConnectionState:3];[self showError:DXChatError(@"配对后未取得请求校验值")];return;}[self showConnectionState:2];[self setStatus:@"配对完成"];[self startAgentPolling];if(self.projectID.length)[self restoreSavedWorkspace];else [self projectTapped];}];}];
@@ -626,14 +627,14 @@ static NSString *DXChatContent(id content) {
 - (void)projectTapped {if(self.restoringWorkspace){[self setStatus:@"正在恢复上次项目和会话，请稍候"];return;}
  if(self.busy){[self setStatus:@"AI 正在回复，结束后可切换项目"];return;}
  if(!self.csrf.length){[self connectTapped];return;}
- [self workspace:@"projects" arguments:@{} completion:^(NSDictionary *data,NSError *error){if(error){[self showError:error];return;}NSArray *projects=data[@"projects"];UIAlertController *menu=[UIAlertController alertControllerWithTitle:@"选择 Dylix 项目" message:@"AI 的文件和构建权限仍限定在所选项目" preferredStyle:UIAlertControllerStyleActionSheet];for(NSDictionary *project in projects){NSString *name=project[@"name"]?:project[@"id"];[menu addAction:[UIAlertAction actionWithTitle:name style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){if(![self.projectID isEqual:project[@"id"]]){[self saveDraft];self.sessionLoadGeneration++;self.projectID=project[@"id"];self.projectName=name;self.sessionID=nil;self.sessionTitle=nil;self.reasoningEffort=nil;self.reasoningOptions=nil;self.liveMessage=nil;[self.messages removeAllObjects];[self addMessage:@"已切换项目。选择历史会话，或直接发送以创建新会话。" role:@"tip"];[self restoreDraft];[self updateSessionButton];}else self.projectName=name;[self.projectButton setTitle:name forState:UIControlStateNormal];[self rememberConnection];[self modelTapped];}]];}[menu addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.projectButton;menu.popoverPresentationController.sourceRect=self.projectButton.bounds;[self presentViewController:menu animated:YES completion:nil];}];
+ [self workspace:@"projects" arguments:@{} completion:^(NSDictionary *data,NSError *error){if(error){[self showError:error];return;}NSArray *projects=data[@"projects"];UIAlertController *menu=[UIAlertController alertControllerWithTitle:@"选择 Dylix 项目" message:@"AI 的文件和构建权限仍限定在所选项目" preferredStyle:UIAlertControllerStyleActionSheet];for(NSDictionary *project in projects){NSString *name=project[@"name"]?:project[@"id"];[menu addAction:[UIAlertAction actionWithTitle:name style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){if(![self.projectID isEqual:project[@"id"]]){[self saveDraft];self.sessionLoadGeneration++;self.projectID=project[@"id"];self.projectName=name;self.sessionID=nil;self.sessionTitle=nil;self.reasoningEffort=nil;self.reasoningOptions=nil;self.liveMessage=nil;[self.messages removeAllObjects];[self addMessage:@"已切换项目。选择历史会话，或直接发送以创建新会话。" role:@"tip"];[self restoreDraft];[self updateSessionButton];}else self.projectName=name;[self.projectButton setTitle:name forState:UIControlStateNormal];[self rememberConnection];[self modelTapped];}]];}[menu addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.projectButton;menu.popoverPresentationController.sourceRect=self.projectButton.bounds;[self presentViewController:menu animated:YES completion:nil];}];
 }
 - (void)applyModelSelection:(NSDictionary *)connection {
  BOOL changed=![self.connectionID isEqual:connection[@"id"]]||![self.modelID isEqual:connection[@"model"]];
  self.connectionID=connection[@"id"];self.modelID=connection[@"model"];self.reasoningOptions=connection[@"efforts"];
  if(changed)self.reasoningEffort=@"auto";
  self.modelName=[NSString stringWithFormat:@"%@ · %@",connection[@"provider"]?:@"",self.modelID?:@""];
- [self.modelButton setTitle:self.modelID?:@"选择模型" forState:UIControlStateNormal];[self rememberConnection];
+ [self.modelButton setTitle:self.modelID?:DXFlexText(@"选择模型", @"Choose Model") forState:UIControlStateNormal];[self rememberConnection];
  [self setStatus:[NSString stringWithFormat:@"模型已选择 · %@",self.modelName]];
 }
 - (void)chooseReasoningForConnection:(NSDictionary *)connection {
@@ -642,7 +643,7 @@ static NSString *DXChatContent(id content) {
  UIAlertController *menu=[UIAlertController alertControllerWithTitle:@"深度思考" message:@"仅列出当前模型支持的档位。选择后下次发送生效；未在 FLEX 选择时沿用 Dylix 会话设置。" preferredStyle:UIAlertControllerStyleActionSheet];
  for(NSDictionary *option in options){NSString *value=option[@"id"];if(![value isKindOfClass:NSString.class])continue;NSString *name=option[@"name"]?:value;
  [menu addAction:[UIAlertAction actionWithTitle:name style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){if(self.busy||generation!=self.sessionLoadGeneration||![project isEqual:self.projectID]||![cid isEqual:self.connectionID]||![model isEqual:self.modelID])return;self.reasoningEffort=value;[self setStatus:[NSString stringWithFormat:@"深度思考：%@ · 下次发送生效",name]];}]];}
- [menu addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.modelButton;menu.popoverPresentationController.sourceRect=self.modelButton.bounds;[self presentViewController:menu animated:YES completion:nil];
+ [menu addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.modelButton;menu.popoverPresentationController.sourceRect=self.modelButton.bounds;[self presentViewController:menu animated:YES completion:nil];
 }
 - (void)modelTapped {if(self.restoringWorkspace){[self setStatus:@"正在恢复上次项目和会话，请稍候"];return;}
  if(self.busy){[self setStatus:@"AI 正在回复，结束后可切换模型"];return;}
@@ -651,11 +652,11 @@ static NSString *DXChatContent(id content) {
  [self workspace:@"ai_connections" arguments:@{} completion:^(NSDictionary *data,NSError *error){
   if(generation!=self.sessionLoadGeneration||![project isEqual:self.projectID]||self.busy)return;
   if(error){[self showError:error];return;}
-  UIAlertController *menu=[UIAlertController alertControllerWithTitle:@"选择模型" message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+  UIAlertController *menu=[UIAlertController alertControllerWithTitle:DXFlexText(@"选择模型", @"Choose Model") message:nil preferredStyle:UIAlertControllerStyleActionSheet];
   for(NSDictionary *connection in data[@"connections"]){NSString *name=[NSString stringWithFormat:@"%@ · %@",connection[@"provider"]?:@"",connection[@"model"]?:@""];
    [menu addAction:[UIAlertAction actionWithTitle:name style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){if(generation==self.sessionLoadGeneration&&[project isEqual:self.projectID]&&!self.busy){[self applyModelSelection:connection];[self dismissViewControllerAnimated:YES completion:^{[self chooseReasoningForConnection:connection];}];}}]];
   }
-  [menu addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.modelButton;menu.popoverPresentationController.sourceRect=self.modelButton.bounds;[self presentViewController:menu animated:YES completion:nil];
+  [menu addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];menu.popoverPresentationController.sourceView=self.modelButton;menu.popoverPresentationController.sourceRect=self.modelButton.bounds;[self presentViewController:menu animated:YES completion:nil];
  }];
 }
 - (void)setLiveText:(NSString *)text {if(!self.liveMessage)return;self.liveMessage[@"text"]=text?:@"";self.liveHasContent=text.length>0;self.liveLabel.attributedText=FLEXDylixRenderMarkdown(text,self.liveLabel.textColor);[self scrollMessagesToBottom];[self rememberConnection];}

@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXWebViewController.m
 //  Flipboard
@@ -80,7 +81,7 @@
     
     if (self.originalText.length > 0) {
         self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
-            initWithTitle:@"复制" style:UIBarButtonItemStylePlain target:self action:@selector(copyButtonTapped:)
+            initWithTitle:DXFlexText(@"复制", @"Copy") style:UIBarButtonItemStylePlain target:self action:@selector(copyButtonTapped:)
         ];
     }
 }

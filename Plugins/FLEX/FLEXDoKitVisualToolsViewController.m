@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitVisualToolsViewController.h"
 #import "FLEXDoKitVisualTools.h"
 #import "FLEXLookinMeasureController.h"
@@ -11,7 +12,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"视觉工具";
+    self.title = DXFlexText(@"视觉工具", @"Visual tools");
     self.view.backgroundColor = [UIColor systemBackgroundColor];
     
     self.visualTools = @[

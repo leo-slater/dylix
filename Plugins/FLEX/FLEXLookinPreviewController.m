@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXLookinPreviewController.h"
 #import "FLEXCompatibility.h"
 #import <QuartzCore/QuartzCore.h>
@@ -15,7 +16,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"Lookin 3D预览";
+    self.title = DXFlexText(@"Lookin 3D预览", @"Lookin 3D preview");
     self.view.backgroundColor = FLEXSystemBackgroundColor;
     
     [self setupUI];

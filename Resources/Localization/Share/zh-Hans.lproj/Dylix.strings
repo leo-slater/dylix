@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>不接收符号链接或特殊文件；请分享原始文件或文件夹。</key>
+	<string>不接收符号链接或特殊文件；请分享原始文件或文件夹。</string>
+	<key>关闭</key>
+	<string>关闭</string>
+	<key>分享接收诊断</key>
+	<string>分享接收诊断</string>
+	<key>分享期间文件发生变化，请等修改完成后重试。</key>
+	<string>分享期间文件发生变化，请等修改完成后重试。</string>
+	<key>分享来源已不再是文件夹。</key>
+	<string>分享来源已不再是文件夹。</string>
+	<key>取消接收</key>
+	<string>取消接收</string>
+	<key>只接收普通文件，合计上限 4 GB。</key>
+	<string>只接收普通文件，合计上限 4 GB。</string>
+	<key>复制诊断</key>
+	<string>复制诊断</string>
+	<key>存入 Dylix</key>
+	<string>存入 Dylix</string>
+	<key>完成</key>
+	<string>完成</string>
+	<key>尚未保存，文件仍在这里。
+
+请选择「我的 iPhone → Dylix」并保存；随后打开 Dylix 自动识别。</key>
+	<string>尚未保存，文件仍在这里。
+
+请选择「我的 iPhone → Dylix」并保存；随后打开 Dylix 自动识别。</string>
+	<key>已准备 %lu 个文件
+
+选择「我的 iPhone → Dylix」保存，再打开 App 自动识别。
+
+此方式适用于普通证书安装，无需共享组权限。</key>
+	<string>已准备 %lu 个文件
+
+选择「我的 iPhone → Dylix」保存，再打开 App 自动识别。
+
+此方式适用于普通证书安装，无需共享组权限。</string>
+	<key>打开 Dylix</key>
+	<string>打开 Dylix</string>
+	<key>接收诊断 · %@</key>
+	<string>接收诊断 · %@</string>
+	<key>文件不可读取，请先下载到本机后重新分享。</key>
+	<string>文件不可读取，请先下载到本机后重新分享。</string>
+	<key>文件夹内容超过 512 MiB，请分批分享。</key>
+	<string>文件夹内容超过 512 MiB，请分批分享。</string>
+	<key>文件夹内有无法读取的名称或项目。</key>
+	<string>文件夹内有无法读取的名称或项目。</string>
+	<key>文件夹含符号链接或特殊文件，请移除后重试。不会跟随链接读取其他目录。</key>
+	<string>文件夹含符号链接或特殊文件，请移除后重试。不会跟随链接读取其他目录。</string>
+	<key>文件夹在分享期间发生变化，请重试。</key>
+	<string>文件夹在分享期间发生变化，请重试。</string>
+	<key>文件夹层级或名称过长，请缩短后重试。</key>
+	<string>文件夹层级或名称过长，请缩短后重试。</string>
+	<key>文件夹读取时间过长，请下载到本机后分批分享。</key>
+	<string>文件夹读取时间过长，请下载到本机后分批分享。</string>
+	<key>文件夹超过 10000 项 / 512 MiB，或处理时间过长。请分批分享。</key>
+	<string>文件夹超过 10000 项 / 512 MiB，或处理时间过长。请分批分享。</string>
+	<key>文件已保存
+
+若保存于「我的 iPhone → Dylix」，打开 App 后会自动识别。
+
+保存到其他位置时，可在 App 中选择导入，或在「文件」中选择“用 Dylix 打开”。</key>
+	<string>文件已保存
+
+若保存于「我的 iPhone → Dylix」，打开 App 后会自动识别。
+
+保存到其他位置时，可在 App 中选择导入，或在「文件」中选择“用 Dylix 打开”。</string>
+	<key>文件已接收。若尚未进入 Dylix，可点击打开，或稍后从桌面进入。</key>
+	<string>文件已接收。若尚未进入 Dylix，可点击打开，或稍后从桌面进入。</string>
+	<key>文件读取或 ZIP 写入失败，请确认文件已下载且有可用存储空间。</key>
+	<string>文件读取或 ZIP 写入失败，请确认文件已下载且有可用存储空间。</string>
+	<key>无法写入文件夹 ZIP 副本，请检查可用存储空间。</key>
+	<string>无法写入文件夹 ZIP 副本，请检查可用存储空间。</string>
+	<key>无法列出文件夹内容。</key>
+	<string>无法列出文件夹内容。</string>
+	<key>无法创建文件夹 ZIP 副本。</key>
+	<string>无法创建文件夹 ZIP 副本。</string>
+	<key>无法完成文件夹 ZIP，请检查存储空间。</key>
+	<string>无法完成文件夹 ZIP，请检查存储空间。</string>
+	<key>无法完整读取文件夹内容。</key>
+	<string>无法完整读取文件夹内容。</string>
+	<key>无法读取分享的文件夹，请先下载到本机。</key>
+	<string>无法读取分享的文件夹，请先下载到本机。</string>
+	<key>无法读取文件夹中的项目，请确认其已下载到本机。</key>
+	<string>无法读取文件夹中的项目，请确认其已下载到本机。</string>
+	<key>来源 App 未返回文件副本。</key>
+	<string>来源 App 未返回文件副本。</string>
+	<key>来源未提供文件副本。</key>
+	<string>来源未提供文件副本。</string>
+	<key>来源未提供本地文件，请在「文件」App 中分享文件本身。</key>
+	<string>来源未提供本地文件，请在「文件」App 中分享文件本身。</string>
+	<key>正在接收文件…</key>
+	<string>正在接收文件…</string>
+	<key>每次接收 1–20 个文件或文件夹；文件夹会作为 ZIP 副本导入，不是持续挂载。请勿分享网页链接。</key>
+	<string>每次接收 1–20 个文件或文件夹；文件夹会作为 ZIP 副本导入，不是持续挂载。请勿分享网页链接。</string>
+	<key>诊断读取失败</key>
+	<string>诊断读取失败</string>
+	<key>选择保存位置</key>
+	<string>选择保存位置</string>
+</dict>
+</plist>

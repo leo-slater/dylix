@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXMemoryAnalyzerViewController.m
 //  FLEX
@@ -17,7 +18,7 @@
 
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"内存分析器";
+    self.title = DXFlexText(@"内存分析器", @"Memory analyzer");
     
     [self refreshMemoryData];
     

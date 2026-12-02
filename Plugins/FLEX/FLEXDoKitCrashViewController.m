@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitCrashViewController.h"
 #import "FLEXCompatibility.h"
 
@@ -118,11 +119,11 @@
                                                                    message:crashInfo[@"content"]
                                                             preferredStyle:UIAlertControllerStyleAlert];
     
-    UIAlertAction *shareAction = [UIAlertAction actionWithTitle:@"分享" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    UIAlertAction *shareAction = [UIAlertAction actionWithTitle:DXFlexText(@"分享", @"Share") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [self shareCrashLog:crashInfo];
     }];
     
-    UIAlertAction *closeAction = [UIAlertAction actionWithTitle:@"关闭" style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *closeAction = [UIAlertAction actionWithTitle:DXFlexText(@"关闭", @"Close") style:UIAlertActionStyleCancel handler:nil];
     
     [alert addAction:shareAction];
     [alert addAction:closeAction];

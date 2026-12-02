@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXBookmarksViewController.m
 //  FLEX
@@ -210,7 +211,7 @@
     NSParameterAssert(self.editing);
     
     if (tableView.indexPathsForSelectedRows.count == 0) {
-        self.toolbarItems.lastObject.title = @"完成";
+        self.toolbarItems.lastObject.title = DXFlexText(@"完成", @"Done");
         self.toolbarItems.lastObject.tintColor = self.view.tintColor;
     }
 }

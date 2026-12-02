@@ -194,7 +194,14 @@ static NSDictionary *Error(NSInteger status,NSString *code,NSString *message){re
  NSDictionary *assets=@{@"/terminal/xterm.js":@[@"xterm.js",@"text/javascript; charset=utf-8",@"Terminal"],@"/terminal/addon-fit.js":@[@"addon-fit.js",@"text/javascript; charset=utf-8",@"Terminal"],@"/terminal/xterm.css":@[@"xterm.css",@"text/css; charset=utf-8",@"Terminal"],@"/":@[@"index.html",@"text/html; charset=utf-8"],@"/app-icon.png":@[@"app-icon.png",@"image/png"],@"/remote.css":@[@"remote.css",@"text/css; charset=utf-8"],@"/highlight.js":@[@"highlight.js",@"text/javascript; charset=utf-8"],@"/remote.js":@[@"remote.js",@"text/javascript; charset=utf-8"]};
  if(assets[path]){
   if(![@[@"GET",@"HEAD"] containsObject:method])return Error(405,@"method_not_allowed",@"静态资源仅支持 GET / HEAD");
-  NSArray *asset=assets[path];NSData *data=[NSData dataWithContentsOfFile:[[NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:asset.count>2?asset[2]:@"RemoteWeb"] stringByAppendingPathComponent:asset[0]]];
+  NSArray *asset=assets[path];
+  NSString *assetFile=nil;
+  if ([path isEqual:@"/"] || [path isEqual:@"/remote.js"]) {
+   NSString *name=asset[0];
+   assetFile=[NSBundle.mainBundle pathForResource:name.stringByDeletingPathExtension ofType:name.pathExtension];
+  }
+  if (!assetFile) assetFile=[[NSBundle.mainBundle.resourcePath stringByAppendingPathComponent:asset.count>2?asset[2]:@"RemoteWeb"] stringByAppendingPathComponent:asset[0]];
+  NSData *data=[NSData dataWithContentsOfFile:assetFile];
   return data?@{@"status":@200,@"type":asset[1],@"body":data}:Error(503,@"missing_resource",@"工作台资源缺失");
  }
  if([self.assetPaths containsObject:path]&&[path hasPrefix:@"/monaco/"]&&[@[@"GET",@"HEAD"] containsObject:method]){

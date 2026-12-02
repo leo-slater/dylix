@@ -1,0 +1,2070 @@
+{
+  "translations": {
+    "请选中文字后复制": "Select some text to copy.",
+    "总览": "Overview",
+    "项目管理": "Projects",
+    "接入现有项目列表、模板与导入服务，沿用手机上的项目身份与目录。": "Use the projects, templates, and import tools on your phone. Project identities and folders are shared with the app.",
+    "文件管理": "Files",
+    "浏览 Dylix 文稿目录、项目与构建产物，逐层打开文件夹，上传、预览或下载文件。": "Browse Dylix documents, projects, and build outputs. Open folders, upload files, and preview or download them.",
+    "在线编辑器": "Online Editor",
+    "离线 Monaco 编辑器、多标签与 Diff，保存到手机真实项目，保留双方编辑冲突。Linux 终端在独立页面访问，须手机明确授权。": "Edit offline with Monaco, tabs, and diffs. Save to the project on your phone. Conflicting versions are preserved. The Linux terminal has its own page and requires approval on the phone.",
+    "终端": "Terminal",
+    "仅本机/局域网；先在手机对应会话的终端菜单授权，复用配对、Cookie 和逐次确认，只能控制此设备创建的 guest 进程。": "Available locally or on your LAN. Authorize the session from its terminal menu on your phone. Pairing, cookies, and per-operation confirmations apply. Only guest processes created by this device are accessible.",
+    "构建中心": "Builds",
+    "调用设备已有 Clang / LLD 构建入口，共用单任务保护、日志与产物。": "Build with Clang and LLD on your device. The native and remote interfaces share the build queue, logs, and artifacts.",
+    "管理": "Management",
+    "复用 libgit2 与原生权限、写租约和冲突指纹，确认后执行提交与远程同步。": "Use the native libgit2 service, permissions, write locks, and conflict checks. Confirm commits and remote synchronization before they run.",
+    "助手": "Assistant",
+    "使用 Dylix 已配置模型与同一套会话、工具、提案确认，不向浏览器传送模型密钥。": "Use the models, conversations, tools, and approval prompts configured in Dylix. Model keys stay on your phone.",
+    "二进制分析": "Binary Analysis",
+    "在手机执行 IPA / Mach-O 分析与头文件导出，支持任务进度、取消和结果下载。": "Analyze IPAs and Mach-O files and export headers on your phone. Monitor progress, cancel tasks where supported, and download results.",
+    "独立端口、明确目录授权与标准 WebDAV 方法；挂载兼容性逐平台验证。": "Uses a separate port, explicit directory access, and standard WebDAV methods. Mount compatibility varies by client.",
+    "任务中心": "Tasks",
+    "统一观察构建、Git、分析和导出任务，显示真实进度和实际可取消边界。": "Monitor builds, Git operations, analyses, and exports. Progress and cancellation reflect the underlying task.",
+    "连接设置": "Connection Settings",
+    "当前授权仅包含只读设备概况。端口、配对码、设备撤权和停止服务请在手机「局域网远程」中设置。": "This pairing grants read-only access to the device overview. Manage ports, pairing codes, device access, and the service in LAN Remote on your phone.",
+    "服务已启动": "Service started",
+    "服务已停止": "Service stopped",
+    "监听失败": "Listener failed",
+    "新设备申请配对": "New pairing request",
+    "设备已授权": "Device authorized",
+    "授权码验证通过": "Pairing code verified",
+    "手机拒绝设备申请": "Pairing declined on the phone",
+    "设备授权已撤销": "Device access revoked",
+    "全部设备已断开": "All devices disconnected",
+    "网络变化，服务停止": "Network changed. Service stopped.",
+    "请求失败（": "Request failed (",
+    "已连接": "Connected",
+    "正在连接": "Connecting",
+    "正在重连": "Reconnecting",
+    "连接中断": "Connection lost",
+    "检查网络或返回手机": "Check the network or return to Dylix on your phone",
+    "正在与手机建立连接": "Connecting to your phone",
+    "权限 ·": "Access ·",
+    "项目工作区": "Project workspace",
+    "只读设备概况": "Read-only device overview",
+    "正在构建": "Building",
+    "就绪": "Ready",
+    "最低系统": "Minimum OS",
+    "同步于": "Last synced",
+    "设备": "Device",
+    "系统": "System",
+    "软件版本": "App version",
+    "服务状态": "Service status",
+    "前台运行": "Foreground",
+    "后台": "Background",
+    "访问范围": "Access",
+    "执行位置": "Runs on",
+    "本机": "This device",
+    "请重新配对，或在手机上检查设备授权。": "Pair again or check device access on your phone.",
+    "暂时失去连接。请检查手机后台状态；若已被系统挂起，返回 Dylix 即可恢复连接。": "Connection interrupted. Check whether Dylix is active on your phone. If iOS suspended the app, reopen it to reconnect.",
+    "服务连接中断": "Service connection interrupted",
+    "你的本机工作台。": "Your local workspace",
+    "来自设备的实时状态，执行与数据始终留在手机。": "Live status from your device. Data and tasks stay on your phone.",
+    "当前连接的权限与访问说明。": "Permissions for this connection.",
+    "正在验证授权码…": "Verifying pairing code…",
+    "已连接，正在读取 Dylix 工作区…": "Connected. Loading your Dylix workspace…",
+    "已断开并撤销此浏览器授权。": "Disconnected. Access for this browser has been revoked.",
+    "请先在顶部选择项目": "Choose a project at the top first",
+    "请重新配对，申请工作区权限": "Pair again and request workspace access",
+    "执行中": "Running",
+    "等待确认": "Awaiting confirmation",
+    "已完成": "Completed",
+    "执行失败": "Failed",
+    "已取消": "Canceled",
+    "当前配对只有概况权限，请断开后申请工作区权限": "This pairing grants overview access only. Disconnect and request workspace access.",
+    "任务已取消": "Task canceled",
+    "界面等待已达30分钟，请在任务中心核对实际状态": "The interface stopped waiting after 30 minutes. Check Tasks for the current status.",
+    "选择项目": "Select a project",
+    "仍有未保存内容，切换项目将关闭这些标签。继续？": "Switching projects will close tabs with unsaved changes. Continue?",
+    "此浏览器目前仅能查看设备概况。断开连接，勾选工作区访问并输入授权码。": "This browser can only view the device overview. Disconnect, select workspace access, and enter the pairing code.",
+    "刷新项目": "Refresh Projects",
+    "新建项目": "New Project",
+    "项目名称": "Project name",
+    "模板：": "Template:",
+    "导入": "Import",
+    "打开项目": "Open Project",
+    "导出": "Export",
+    "移入回收目录": "Move to Trash",
+    "开始构建": "Start Build",
+    "历史构建": "Build History",
+    "项目构建设置": "Project Build Settings",
+    "刷新任务": "Refresh Tasks",
+    "把手机项目挂载到电脑。": "Mount a project on your computer.",
+    "在手机「局域网远程": "On your phone, open LAN Remote",
+    "项目」选择一个项目，再开启 WebDAV，选择只读或读写权限。使用手机显示的独立地址、用户名和24小时密码。": "Projects, choose a project, enable WebDAV, and select read-only or read/write access. Use the separate address, username, and 24-hour password shown on the phone.",
+    "支持 OPTIONS / PROPFIND（Depth 0、1）/ GET / HEAD / PUT / MKCOL / MOVE / COPY / DELETE / LOCK / UNLOCK。单次写入上限8MB，读取上限32MB；非空目录复制、移动和删除暂不开放，先逐文件操作。覆盖和删除保留本机备份。": "Supports OPTIONS / PROPFIND (Depth 0 or 1) / GET / HEAD / PUT / MKCOL / MOVE / COPY / DELETE / LOCK / UNLOCK. The limit is 8 MB per write and 32 MB per read. For nonempty folders, copy, move, or delete individual files. Overwrites and deletions keep local backups.",
+    "使用“前往": "use Go",
+    "连接服务器”；Windows 可使用支持 HTTP的 WebDAV 客户端；iOS 文件 App 原生“连接服务器”使用 SMB，请选择支持 WebDAV 的文件客户端。各系统挂载兼容性以实测为准。": "Connect to Server. On Windows use an HTTP-compatible WebDAV client. Connect to Server in iOS Files uses SMB, so choose a WebDAV-compatible app. Mount support varies by client.",
+    "授权，始终由手机掌握。": "Manage access on your phone.",
+    "当前权限：": "Current access:",
+    "工作台与 WebDAV 均使用 HTTP（局域网明文传输）。后台暂停后返回 App 自动恢复，设备授权保留。手机可随时撤销设备或停止服务。模型 API Key、Git 凭据始终由手机保存，不发送到浏览器。": "The workspace and WebDAV use HTTP. Traffic on the LAN is unencrypted. Reopening Dylix after suspension restores service and keeps device authorizations. Revoke devices or stop the service on your phone. Model API keys and Git credentials stay on the phone.",
+    "编辑器资源加载失败：": "Editor assets could not be loaded:",
+    "完整编辑器加载失败，当前仍可高亮编辑与保存": "The full editor could not load. Highlighted editing and saving are still available.",
+    "离线编辑器资源加载失败": "Offline editor assets could not be loaded",
+    "搜索当前文件夹": "Search this folder",
+    "搜索文件": "Search files",
+    "文件排序": "Sort files",
+    "名称": "Name",
+    "最近修改": "Recently modified",
+    "文件大小": "File size",
+    "网格视图": "Grid view",
+    "列表视图": "List view",
+    "上传文件": "Upload files",
+    "返回上层": "Parent folder",
+    "文稿目录": "Documents",
+    "刷新": "Refresh",
+    "文件": "File",
+    "正在读取目录…": "Reading folder…",
+    "修改时间": "Modified",
+    "大小": "Size",
+    "没有匹配文件": "No matching files",
+    "此文件夹为空": "This folder is empty",
+    "试试其他名称，或清空搜索。": "Try another name or clear the search.",
+    "点击上传文件，添加到当前文件夹。": "Select Upload Files to add files to this folder.",
+    "个项目 ·": "items ·",
+    "个文件夹": "folders",
+    "· 已筛选": "· Filtered",
+    "关闭预览": "Close preview",
+    "下载文件": "Download file",
+    "正在读取文件…": "Reading file…",
+    "。可下载到电脑查看。": ". Download the file to view it on your computer.",
+    "· 仅显示前 4000 项": "· Showing the first 4,000 items",
+    "目录读取失败，请刷新重试": "Could not read the folder. Refresh to try again.",
+    "保存": "Save",
+    "新建文件": "New file",
+    "项目相对路径": "Project-relative file path",
+    "新建目录": "New folder",
+    "目录相对路径": "Project-relative folder path",
+    "查找替换": "Find and Replace",
+    "全项目搜索": "Search Project",
+    "备份与": "Backups and",
+    "重命名/移动": "Rename or Move",
+    "复制": "Copy",
+    "下载": "Download",
+    "删除文件": "Delete file",
+    "文件操作": "File actions",
+    "撤销": "Undo",
+    "重做": "Redo",
+    "撤销（": "Undo (",
+    "重做（": "Redo (",
+    "自动保存": "Auto-save",
+    "停止输入1.5秒后保存，保留冲突校验和修改前备份": "Save 1.5 seconds after typing stops. Check for conflicts and keep a backup before writing.",
+    "编辑语言": "Editor language",
+    "纯文本": "Plain text",
+    "自动换行": "Word wrap",
+    "编辑字号": "Editor font size",
+    "选择左侧文件开始编辑": "Select a file on the left to edit",
+    "选择文件开始编辑": "Select a file to edit",
+    "源码编辑": "Source Editor",
+    "项目文件": "Project Files",
+    "收起": "Collapse",
+    "调整文件栏宽度": "Resize the file pane",
+    "文件栏": "File pane",
+    "全屏编辑": "Full-screen editor",
+    "全屏编辑（": "Full-screen editor (",
+    "高亮编辑器加载超时，已启用文本编辑，可继续打开和保存文件": "Highlighting timed out. You can still open, edit, and save plain text.",
+    "轻量高亮模式 ·": "Basic highlighting ·",
+    "重试完整编辑器": "Retry full editor",
+    "关闭未保存文件": "Close unsaved file",
+    "关闭": "Close",
+    "未保存": "Unsaved",
+    "已保存": "Saved",
+    "正在读取": "Reading",
+    "打开失败：": "Could not open:",
+    "展开导航": "Expand navigation",
+    "收起导航": "Collapse navigation",
+    "展开文件栏": "Expand file pane",
+    "收起文件栏": "Collapse file pane",
+    "退出全屏": "Exit full screen",
+    "自动保存已暂停 · 未保存草稿保留，请点击保存处理": "Auto-save paused. Your draft is preserved. Select Save to resolve it.",
+    "正在自动保存…": "Auto-saving…",
+    "正在保存…": "Saving…",
+    "自动保存成功": "Auto-saved",
+    "保存成功": "Saved",
+    "· 已保留修改前备份": "· Previous version backed up",
+    "· 新修改待保存": "· New changes pending",
+    "保存暂停 · 草稿已保留：": "Save paused. Draft retained:",
+    "手机磁盘": "Version on phone",
+    "浏览器未保存内容": "Unsaved browser version",
+    "目标相对路径": "Destination path relative to project",
+    "当前文件暂无远程保存备份": "No remote-save backups for this file",
+    "输入编号查看并恢复": "Enter a number to view and restore a backup",
+    "当前内容": "Current contents",
+    "历史备份": "Previous backup",
+    "搜索项目文字": "Search project text",
+    "项目搜索": "Project search",
+    "上传到": "Upload to",
+    "准备上传…": "Preparing upload…",
+    "同名文件，上传后确认覆盖": "A file with this name exists. Confirm replacement after uploading.",
+    "正在上传": "Uploading",
+    "· 上传成功": "· Uploaded",
+    "上传结束：": "Upload complete:",
+    "个成功": "succeeded",
+    "刷新文件列表": "Refresh file list",
+    "个文件已保存到": "files saved to",
+    "，当前文件夹已自动刷新。": ". This folder has been refreshed.",
+    "源码上传上限1MB；IPA/二进制请用分析入口": "The source upload limit is 1 MB. Use Binary Analysis for IPAs and binary files.",
+    "保存到项目的相对路径": "Destination path in project",
+    "上传": "Upload",
+    "导入项目名称": "Imported project name",
+    "没有可下载结果": "No results available for download",
+    "尚无构建记录。": "No builds yet.",
+    "标准": "Standard",
+    "符号": "Symbols",
+    "预览并保存配置": "Preview and Save Settings",
+    "初始化": "Initialize",
+    "暂存选中文件": "Stage selected files",
+    "取消暂存": "Unstage",
+    "提交": "Commit",
+    "提交说明（只提交已暂存文件）": "Commit message (staged files only)",
+    "分支": "Branch",
+    "提交历史": "Commit History",
+    "尚未启用": "Not enabled",
+    "当前分支": "Current branch",
+    "未配置远端": "No remote configured",
+    "· 领先": "· ahead",
+    "落后": "behind",
+    "已暂存 ·": "staged ·",
+    "冲突 ·": "conflicts ·",
+    "仓库正在合并。请先核对冲突，未自动提交或上传。": "Merge in progress. Review conflicts first. No automatic commit or upload has occurred.",
+    "分支操作：create / checkout / delete（取消仅查看）": "Branch action: create / checkout / delete (cancel to view only)",
+    "分支名称": "Branch name",
+    "代码": "Code",
+    "你": "You",
+    "工具": "Tool",
+    "工具结果": "Tool result",
+    "复制回复": "Copy reply",
+    "会话": "Conversation",
+    "新会话": "New Conversation",
+    "新建会话": "Create Conversation",
+    "刷新会话": "Refresh Conversations",
+    "对话": "Chat",
+    "把想法，写进项目。": "Develop an idea in your project.",
+    "阅读源码、检查构建，或一起完成下一处修改。": "Read source, check a build, or work through the next change.",
+    "描述你想解决的问题…": "Describe what you want to solve…",
+    "发送给 AI 的消息": "Message to the AI",
+    "梳理这个项目的结构": "Outline this project’s structure",
+    "检查当前编译配置": "Check the current build configuration",
+    "解释当前代码的实现": "Explain how this code works",
+    "模型": "Model",
+    "思考强度": "Reasoning effort",
+    "交互模式": "Interaction mode",
+    "开发 · 操作前确认": "Develop · Confirm actions",
+    "提问 · 只读工具": "Ask · Read-only tools",
+    "发送 · Shift + Enter 换行": "Send · Shift + Enter for a new line",
+    "回到最新": "Jump to latest",
+    "当前 AI 配置": "Current AI settings",
+    "停止生成": "Stop generating",
+    "已请求停止，正在保存…": "Stop requested. Saving…",
+    "发送": "Send",
+    "请先在手机配置模型连接": "Configure a model connection on your phone first",
+    "正在连接模型": "Connecting to model",
+    "处理过程": "Activity",
+    "正在回复": "Responding",
+    "正在思考": "Thinking",
+    "执行出错": "Execution failed",
+    "结果已返回": "Result received",
+    "等待确认操作": "Awaiting approval",
+    "回复完成": "Reply complete",
+    "已中断": "Interrupted",
+    "已停止": "Stopped",
+    "已结束": "Finished",
+    "处理已结束": "Processing finished",
+    "文本": "Text",
+    "流式": "Streaming",
+    "图片": "Images",
+    "思考": "Reasoning",
+    "已实测": "Verified",
+    "实测未支持": "Unsupported in testing",
+    "未检测": "Untested",
+    "人设：": "Persona:",
+    "前置": "Prepend",
+    "后置": "Append",
+    "替换": "Replace",
+    "尚未选择": "None selected",
+    "已关闭": "Off",
+    "技能": "Skills",
+    "只读": "Read-only",
+    "只读浏览器": "Read-only browser",
+    "项目记忆": "Project memory",
+    "构建队列": "Build queue",
+    "开": "On",
+    "关": "Off",
+    "可按需读取": "Available on demand:",
+    "个技能。人设与模块开关在手机设置管理；MCP 按当前会话的授权生效。": "skills. Manage personas and modules in Settings on your phone. MCP access follows this conversation’s permissions.",
+    "构建：": "Build:",
+    "默认": "Default",
+    "思考 ·": "Reasoning ·",
+    "先在手机配置模型": "Configure a model on your phone first",
+    "手机中尚未配置可用模型": "No available models configured on the phone",
+    "概况": "Overview",
+    "符号表": "Symbol table",
+    "字符串": "Strings",
+    "头文件导出": "Export headers",
+    "选择文件并分析": "Select file and analyze",
+    "下载头文件": "Download headers",
+    "分析在 iPhone / iPad 执行。": "Analysis runs on your iPhone or iPad.",
+    "文件分块传输；当前单次分析上限32MB。Mach-O、符号和字符串复用现有解析器，IPA头文件导出使用现有本机 REipa。分析不执行上传的二进制。": "Files transfer in chunks. The analysis limit is 32 MB per file. Mach-O, symbol, and string inspection use the existing parsers. IPA header export uses on-device REipa. Uploaded binaries are never executed.",
+    "查看": "View",
+    "请求取消": "Request cancellation",
+    "终端会话": "Terminal session",
+    "远程 Linux 进程": "Remote Linux process",
+    "仅访问在手机终端菜单明确授权的会话。": "Only sessions explicitly authorized in the phone’s terminal menu are accessible.",
+    "终端输出": "Terminal output",
+    "输入内容，发送时追加换行；不要粘贴密钥": "Enter text. Sending adds a newline. Keep secrets out of terminal input.",
+    "终端输入": "Terminal input",
+    "先在手机创建项目会话": "Create a project conversation on the phone first",
+    "进程": "Process",
+    "本会话已获手机授权 ·": "Authorized on the phone ·",
+    "传输": "transport",
+    "局域网明文传输": "Unencrypted LAN transport",
+    "· 后台若挂起请回到": "· If iOS suspends the app, reopen",
+    "较早输出已滚出保留窗口": "Earlier output has scrolled out of the buffer",
+    "进程运行中": "Process running",
+    "已结束 ·": "Exited ·",
+    "· 点击重连读取继续": "· Reconnect to resume reading",
+    "刷新进程": "Refresh processes",
+    "新建终端": "New terminal",
+    "重连读取": "Reconnect to output",
+    "同步尺寸": "Sync dimensions",
+    "停止进程": "Stop process",
+    "先新建或选择进程": "Create or select a process first",
+    "从手机，延伸到桌面。": "From phone to desktop.",
+    "工作台换个屏幕。": "Work on a larger screen.",
+    "执行，留在本机。": "Run on your device.",
+    "连接同一 Wi-Fi，在 iPhone 或 iPad 上开启「局域网远程」，与当前浏览器配对。": "Connect to the same Wi-Fi network, enable LAN Remote in Dylix on your iPhone or iPad, and pair this browser.",
+    "你的设备 · 你的工作台": "Your device · Your workspace",
+    "建立连接": "Connect",
+    "与 Dylix 配对": "Pair with Dylix",
+    "为这个浏览器命名": "Name this browser",
+    "例如：我的": "For example: My",
+    "手机显示的授权码": "Pairing code shown on your phone",
+    "申请项目读写、构建、Git 与 AI 权限": "Request project read/write, build, Git, and AI access",
+    "请求连接": "Request connection",
+    "输入正确授权码即可连接，无需手机再次确认。": "The correct code pairs this browser without another confirmation on the phone.",
+    "工作台与 WebDAV 均使用 HTTP。写入和 Git 操作仍展示操作确认。": "The workspace and WebDAV use HTTP. Writes and Git operations still require confirmation.",
+    "在手机执行。在浏览器掌控。": "Run on your phone. Control from your browser.",
+    "等待配对": "Waiting to pair",
+    "正在读取设备状态": "Reading device status",
+    "工作空间": "Workspace",
+    "工作台导航": "Workspace navigation",
+    "由你的 iPhone / iPad 提供服务": "Hosted on your iPhone or iPad",
+    "远程工作台": "Remote Workspace",
+    "当前项目": "Current project",
+    "切换深色或浅色": "Switch between light and dark",
+    "切换主题": "Switch theme",
+    "断开连接": "Disconnect",
+    "刷新状态": "Refresh status",
+    "本机服务在线": "On-device service online",
+    "权限 · 只读设备概况": "Access · Read-only device overview",
+    "构建引擎": "Build engine",
+    "使用 Dylix 已有本机引擎": "Uses the Dylix build engine on this device",
+    "可用": "Available",
+    "设备内嵌的编译输入": "Compiler inputs bundled on the device",
+    "连接与活动": "Connections and Activity",
+    "本次服务": "This session",
+    "设备详情": "Device details",
+    "连接使用 HTTP。后台先争取传输时间，系统挂起后返回 App 会恢复服务，无需重新授权。锁屏时受保护文件需要解锁。": "This connection uses HTTP. Dylix requests background time for transfers. If iOS suspends the app, reopening it restores the service with your existing authorization. Unlock the device to access protected files.",
+    "当前任务": "Current task",
+    "请核对操作": "Review this action",
+    "执行此操作？": "Run this action?",
+    "取消": "Cancel",
+    "确认执行": "Confirm and run",
+    "正在同步": "Syncing",
+    "数据与执行 · 位于设备": "Data and processing stay on the device",
+    "zh-CN": "en"
+  },
+  "files": {
+    "remote.js": {
+      "sourceSha256": "7f445cf636fbfe78bb0b7dcaa4bc8407213035c1463e701c82ad1e951100092c",
+      "spans": [
+        [
+          358,
+          "请选中文字后复制"
+        ],
+        [
+          472,
+          "总览"
+        ],
+        [
+          557,
+          "项目管理"
+        ],
+        [
+          595,
+          "接入现有项目列表、模板与导入服务，沿用手机上的项目身份与目录。"
+        ],
+        [
+          703,
+          "文件管理"
+        ],
+        [
+          749,
+          "浏览 Dylix 文稿目录、项目与构建产物，逐层打开文件夹，上传、预览或下载文件。"
+        ],
+        [
+          874,
+          "在线编辑器"
+        ],
+        [
+          936,
+          "离线 Monaco 编辑器、多标签与 Diff，保存到手机真实项目，保留双方编辑冲突。Linux 终端在独立页面访问，须手机明确授权。"
+        ],
+        [
+          1123,
+          "终端"
+        ],
+        [
+          1158,
+          "仅本机/局域网；先在手机对应会话的终端菜单授权，复用配对、Cookie 和逐次确认，只能控制此设备创建的 guest 进程。"
+        ],
+        [
+          1330,
+          "构建中心"
+        ],
+        [
+          1379,
+          "调用设备已有 Clang / LLD 构建入口，共用单任务保护、日志与产物。"
+        ],
+        [
+          1484,
+          "管理"
+        ],
+        [
+          1557,
+          "复用 libgit2 与原生权限、写租约和冲突指纹，确认后执行提交与远程同步。"
+        ],
+        [
+          1671,
+          "助手"
+        ],
+        [
+          1718,
+          "使用 Dylix 已配置模型与同一套会话、工具、提案确认，不向浏览器传送模型密钥。"
+        ],
+        [
+          1843,
+          "二进制分析"
+        ],
+        [
+          1919,
+          "在手机执行 IPA / Mach-O 分析与头文件导出，支持任务进度、取消和结果下载。"
+        ],
+        [
+          2084,
+          "独立端口、明确目录授权与标准 WebDAV 方法；挂载兼容性逐平台验证。"
+        ],
+        [
+          2191,
+          "任务中心"
+        ],
+        [
+          2260,
+          "统一观察构建、Git、分析和导出任务，显示真实进度和实际可取消边界。"
+        ],
+        [
+          2374,
+          "连接设置"
+        ],
+        [
+          2426,
+          "当前授权仅包含只读设备概况。端口、配对码、设备撤权和停止服务请在手机「局域网远程」中设置。"
+        ],
+        [
+          2687,
+          "服务已启动"
+        ],
+        [
+          2725,
+          "服务已停止"
+        ],
+        [
+          2762,
+          "监听失败"
+        ],
+        [
+          2792,
+          "新设备申请配对"
+        ],
+        [
+          2830,
+          "设备已授权"
+        ],
+        [
+          2869,
+          "授权码验证通过"
+        ],
+        [
+          2905,
+          "手机拒绝设备申请"
+        ],
+        [
+          2947,
+          "设备授权已撤销"
+        ],
+        [
+          2991,
+          "全部设备已断开"
+        ],
+        [
+          3031,
+          "网络变化，服务停止"
+        ],
+        [
+          4573,
+          "请求失败（"
+        ],
+        [
+          4734,
+          "已连接"
+        ],
+        [
+          4757,
+          "正在连接"
+        ],
+        [
+          4785,
+          "正在重连"
+        ],
+        [
+          4813,
+          "连接中断"
+        ],
+        [
+          5130,
+          "检查网络或返回手机"
+        ],
+        [
+          5166,
+          "正在与手机建立连接"
+        ],
+        [
+          6142,
+          "权限 ·"
+        ],
+        [
+          6194,
+          "项目工作区"
+        ],
+        [
+          6212,
+          "只读设备概况"
+        ],
+        [
+          6353,
+          "正在构建"
+        ],
+        [
+          6368,
+          "就绪"
+        ],
+        [
+          6457,
+          "最低系统"
+        ],
+        [
+          6733,
+          "同步于"
+        ],
+        [
+          6860,
+          "设备"
+        ],
+        [
+          6892,
+          "系统"
+        ],
+        [
+          6943,
+          "软件版本"
+        ],
+        [
+          6998,
+          "服务状态"
+        ],
+        [
+          7029,
+          "前台运行"
+        ],
+        [
+          7044,
+          "后台"
+        ],
+        [
+          7060,
+          "访问范围"
+        ],
+        [
+          7113,
+          "项目工作区"
+        ],
+        [
+          7131,
+          "只读设备概况"
+        ],
+        [
+          7159,
+          "执行位置"
+        ],
+        [
+          7188,
+          "本机"
+        ],
+        [
+          8121,
+          "请重新配对，或在手机上检查设备授权。"
+        ],
+        [
+          8269,
+          "暂时失去连接。请检查手机后台状态；若已被系统挂起，返回 Dylix 即可恢复连接。"
+        ],
+        [
+          8436,
+          "服务连接中断"
+        ],
+        [
+          8926,
+          "你的本机工作台。"
+        ],
+        [
+          9013,
+          "来自设备的实时状态，执行与数据始终留在手机。"
+        ],
+        [
+          9098,
+          "当前连接的权限与访问说明。"
+        ],
+        [
+          10150,
+          "正在验证授权码…"
+        ],
+        [
+          10370,
+          "已连接，正在读取 Dylix 工作区…"
+        ],
+        [
+          10956,
+          "已断开并撤销此浏览器授权。"
+        ],
+        [
+          12733,
+          "请先在顶部选择项目"
+        ],
+        [
+          12821,
+          "请重新配对，申请工作区权限"
+        ],
+        [
+          13307,
+          "执行中"
+        ],
+        [
+          13341,
+          "等待确认"
+        ],
+        [
+          13366,
+          "已完成"
+        ],
+        [
+          13385,
+          "执行失败"
+        ],
+        [
+          13410,
+          "已取消"
+        ],
+        [
+          13902,
+          "当前配对只有概况权限，请断开后申请工作区权限"
+        ],
+        [
+          14427,
+          "任务已取消"
+        ],
+        [
+          14686,
+          "界面等待已达30分钟，请在任务中心核对实际状态"
+        ],
+        [
+          15307,
+          "选择项目"
+        ],
+        [
+          15692,
+          "仍有未保存内容，切换项目将关闭这些标签。继续？"
+        ],
+        [
+          16873,
+          "此浏览器目前仅能查看设备概况。断开连接，勾选工作区访问并输入授权码。"
+        ],
+        [
+          17045,
+          "刷新项目"
+        ],
+        [
+          17081,
+          "新建项目"
+        ],
+        [
+          17124,
+          "项目名称"
+        ],
+        [
+          17178,
+          "模板："
+        ],
+        [
+          17335,
+          "导入"
+        ],
+        [
+          17532,
+          "打开项目"
+        ],
+        [
+          17621,
+          "导出"
+        ],
+        [
+          17716,
+          "移入回收目录"
+        ],
+        [
+          18144,
+          "开始构建"
+        ],
+        [
+          18264,
+          "历史构建"
+        ],
+        [
+          18298,
+          "项目构建设置"
+        ],
+        [
+          18593,
+          "刷新任务"
+        ],
+        [
+          18704,
+          "把手机项目挂载到电脑。"
+        ],
+        [
+          18750,
+          "在手机「局域网远程"
+        ],
+        [
+          18789,
+          "项目」选择一个项目，再开启 WebDAV，选择只读或读写权限。使用手机显示的独立地址、用户名和24小时密码。"
+        ],
+        [
+          18960,
+          "支持 OPTIONS / PROPFIND（Depth 0、1）/ GET / HEAD / PUT / MKCOL / MOVE / COPY / DELETE / LOCK / UNLOCK。单次写入上限8MB，读取上限32MB；非空目录复制、移动和删除暂不开放，先逐文件操作。覆盖和删除保留本机备份。"
+        ],
+        [
+          19255,
+          "使用“前往"
+        ],
+        [
+          19275,
+          "连接服务器”；Windows 可使用支持 HTTP的 WebDAV 客户端；iOS 文件 App 原生“连接服务器”使用 SMB，请选择支持 WebDAV 的文件客户端。各系统挂载兼容性以实测为准。"
+        ],
+        [
+          19571,
+          "授权，始终由手机掌握。"
+        ],
+        [
+          19617,
+          "当前权限："
+        ],
+        [
+          19702,
+          "工作台与 WebDAV 均使用 HTTP（局域网明文传输）。后台暂停后返回 App 自动恢复，设备授权保留。手机可随时撤销设备或停止服务。模型 API Key、Git 凭据始终由手机保存，不发送到浏览器。"
+        ],
+        [
+          23991,
+          "编辑器资源加载失败："
+        ],
+        [
+          24142,
+          "完整编辑器加载失败，当前仍可高亮编辑与保存"
+        ],
+        [
+          24425,
+          "离线编辑器资源加载失败"
+        ],
+        [
+          26727,
+          "搜索当前文件夹"
+        ],
+        [
+          26784,
+          "搜索文件"
+        ],
+        [
+          26882,
+          "文件排序"
+        ],
+        [
+          26931,
+          "名称"
+        ],
+        [
+          26953,
+          "最近修改"
+        ],
+        [
+          26977,
+          "文件大小"
+        ],
+        [
+          27111,
+          "网格视图"
+        ],
+        [
+          27126,
+          "列表视图"
+        ],
+        [
+          27231,
+          "网格视图"
+        ],
+        [
+          27246,
+          "列表视图"
+        ],
+        [
+          27292,
+          "上传文件"
+        ],
+        [
+          27423,
+          "返回上层"
+        ],
+        [
+          27549,
+          "文稿目录"
+        ],
+        [
+          27650,
+          "刷新"
+        ],
+        [
+          27770,
+          "文件"
+        ],
+        [
+          28283,
+          "正在读取目录…"
+        ],
+        [
+          28444,
+          "名称"
+        ],
+        [
+          28466,
+          "修改时间"
+        ],
+        [
+          28494,
+          "大小"
+        ],
+        [
+          29780,
+          "没有匹配文件"
+        ],
+        [
+          29801,
+          "此文件夹为空"
+        ],
+        [
+          29842,
+          "试试其他名称，或清空搜索。"
+        ],
+        [
+          29884,
+          "点击上传文件，添加到当前文件夹。"
+        ],
+        [
+          29990,
+          "个项目 ·"
+        ],
+        [
+          30042,
+          "个文件夹"
+        ],
+        [
+          30069,
+          "· 已筛选"
+        ],
+        [
+          30537,
+          "关闭预览"
+        ],
+        [
+          30747,
+          "下载文件"
+        ],
+        [
+          30888,
+          "正在读取文件…"
+        ],
+        [
+          31438,
+          "。可下载到电脑查看。"
+        ],
+        [
+          31805,
+          "· 仅显示前 4000 项"
+        ],
+        [
+          31929,
+          "目录读取失败，请刷新重试"
+        ],
+        [
+          32025,
+          "保存"
+        ],
+        [
+          32070,
+          "新建文件"
+        ],
+        [
+          32113,
+          "项目相对路径"
+        ],
+        [
+          32224,
+          "新建目录"
+        ],
+        [
+          32267,
+          "目录相对路径"
+        ],
+        [
+          32358,
+          "上传文件"
+        ],
+        [
+          32394,
+          "查找替换"
+        ],
+        [
+          32486,
+          "全项目搜索"
+        ],
+        [
+          32526,
+          "备份与"
+        ],
+        [
+          32562,
+          "重命名/移动"
+        ],
+        [
+          32610,
+          "复制"
+        ],
+        [
+          32648,
+          "下载"
+        ],
+        [
+          32747,
+          "删除文件"
+        ],
+        [
+          33000,
+          "文件操作"
+        ],
+        [
+          33113,
+          "查找替换"
+        ],
+        [
+          33245,
+          "撤销"
+        ],
+        [
+          33293,
+          "重做"
+        ],
+        [
+          33384,
+          "撤销（"
+        ],
+        [
+          33424,
+          "重做（"
+        ],
+        [
+          33873,
+          "自动保存"
+        ],
+        [
+          33905,
+          "停止输入1.5秒后保存，保留冲突校验和修改前备份"
+        ],
+        [
+          34085,
+          "编辑语言"
+        ],
+        [
+          34387,
+          "纯文本"
+        ],
+        [
+          34688,
+          "自动换行"
+        ],
+        [
+          35205,
+          "编辑字号"
+        ],
+        [
+          35913,
+          "选择左侧文件开始编辑"
+        ],
+        [
+          36345,
+          "选择文件开始编辑"
+        ],
+        [
+          36407,
+          "源码编辑"
+        ],
+        [
+          39591,
+          "项目文件"
+        ],
+        [
+          39614,
+          "收起"
+        ],
+        [
+          39868,
+          "调整文件栏宽度"
+        ],
+        [
+          40143,
+          "文件栏"
+        ],
+        [
+          40239,
+          "全屏编辑"
+        ],
+        [
+          40520,
+          "全屏编辑（"
+        ],
+        [
+          41067,
+          "查找替换"
+        ],
+        [
+          42183,
+          "高亮编辑器加载超时，已启用文本编辑，可继续打开和保存文件"
+        ],
+        [
+          43653,
+          "轻量高亮模式 ·"
+        ],
+        [
+          43694,
+          "重试完整编辑器"
+        ],
+        [
+          44324,
+          "关闭未保存文件"
+        ],
+        [
+          44601,
+          "关闭"
+        ],
+        [
+          45373,
+          "未保存"
+        ],
+        [
+          45385,
+          "已保存"
+        ],
+        [
+          48390,
+          "正在读取"
+        ],
+        [
+          48968,
+          "打开失败："
+        ],
+        [
+          49544,
+          "展开导航"
+        ],
+        [
+          49559,
+          "收起导航"
+        ],
+        [
+          49599,
+          "展开导航"
+        ],
+        [
+          49614,
+          "收起导航"
+        ],
+        [
+          50901,
+          "展开文件栏"
+        ],
+        [
+          50919,
+          "收起文件栏"
+        ],
+        [
+          53959,
+          "退出全屏"
+        ],
+        [
+          53974,
+          "全屏编辑"
+        ],
+        [
+          56132,
+          "自动保存已暂停 · 未保存草稿保留，请点击保存处理"
+        ],
+        [
+          56215,
+          "未保存"
+        ],
+        [
+          56227,
+          "已保存"
+        ],
+        [
+          58423,
+          "已保存"
+        ],
+        [
+          58505,
+          "正在自动保存…"
+        ],
+        [
+          58529,
+          "正在保存…"
+        ],
+        [
+          58871,
+          "自动保存成功"
+        ],
+        [
+          58892,
+          "保存成功"
+        ],
+        [
+          58909,
+          "· 已保留修改前备份"
+        ],
+        [
+          58951,
+          "· 新修改待保存"
+        ],
+        [
+          59047,
+          "保存暂停 · 草稿已保留："
+        ],
+        [
+          59296,
+          "手机磁盘"
+        ],
+        [
+          59313,
+          "浏览器未保存内容"
+        ],
+        [
+          59724,
+          "目标相对路径"
+        ],
+        [
+          61010,
+          "当前文件暂无远程保存备份"
+        ],
+        [
+          61143,
+          "输入编号查看并恢复"
+        ],
+        [
+          61386,
+          "当前内容"
+        ],
+        [
+          61403,
+          "历史备份"
+        ],
+        [
+          61522,
+          "搜索项目文字"
+        ],
+        [
+          61659,
+          "项目搜索"
+        ],
+        [
+          62771,
+          "上传到"
+        ],
+        [
+          62802,
+          "文件"
+        ],
+        [
+          62902,
+          "准备上传…"
+        ],
+        [
+          63303,
+          "同名文件，上传后确认覆盖"
+        ],
+        [
+          63342,
+          "正在上传"
+        ],
+        [
+          64141,
+          "· 上传成功"
+        ],
+        [
+          64396,
+          "上传结束："
+        ],
+        [
+          64435,
+          "个成功"
+        ],
+        [
+          64467,
+          "刷新文件列表"
+        ],
+        [
+          64685,
+          "个文件已保存到"
+        ],
+        [
+          64727,
+          "文件"
+        ],
+        [
+          64735,
+          "，当前文件夹已自动刷新。"
+        ],
+        [
+          64913,
+          "上传文件"
+        ],
+        [
+          65083,
+          "源码上传上限1MB；IPA/二进制请用分析入口"
+        ],
+        [
+          65160,
+          "保存到项目的相对路径"
+        ],
+        [
+          65685,
+          "上传"
+        ],
+        [
+          65878,
+          "导入项目名称"
+        ],
+        [
+          66162,
+          "没有可下载结果"
+        ],
+        [
+          66831,
+          "尚无构建记录。"
+        ],
+        [
+          67102,
+          "最低系统"
+        ],
+        [
+          67147,
+          "标准"
+        ],
+        [
+          67220,
+          "符号"
+        ],
+        [
+          67578,
+          "预览并保存配置"
+        ],
+        [
+          67972,
+          "刷新"
+        ],
+        [
+          68013,
+          "初始化"
+        ],
+        [
+          68091,
+          "暂存选中文件"
+        ],
+        [
+          68199,
+          "取消暂存"
+        ],
+        [
+          68314,
+          "提交"
+        ],
+        [
+          68354,
+          "提交说明（只提交已暂存文件）"
+        ],
+        [
+          68591,
+          "分支"
+        ],
+        [
+          68621,
+          "提交历史"
+        ],
+        [
+          68828,
+          "尚未启用"
+        ],
+        [
+          68858,
+          "当前分支"
+        ],
+        [
+          68892,
+          "未配置远端"
+        ],
+        [
+          68912,
+          "· 领先"
+        ],
+        [
+          68941,
+          "落后"
+        ],
+        [
+          69235,
+          "已暂存 ·"
+        ],
+        [
+          69270,
+          "冲突 ·"
+        ],
+        [
+          69508,
+          "仓库正在合并。请先核对冲突，未自动提交或上传。"
+        ],
+        [
+          69696,
+          "分支操作：create / checkout / delete（取消仅查看）"
+        ],
+        [
+          69801,
+          "分支名称"
+        ],
+        [
+          70820,
+          "代码"
+        ],
+        [
+          70837,
+          "复制"
+        ],
+        [
+          73576,
+          "你"
+        ],
+        [
+          73638,
+          "你"
+        ],
+        [
+          73679,
+          "工具"
+        ],
+        [
+          73979,
+          "工具结果"
+        ],
+        [
+          74318,
+          "复制回复"
+        ],
+        [
+          74767,
+          "会话"
+        ],
+        [
+          74803,
+          "新会话"
+        ],
+        [
+          74888,
+          "新建会话"
+        ],
+        [
+          74990,
+          "刷新会话"
+        ],
+        [
+          75216,
+          "对话"
+        ],
+        [
+          75369,
+          "把想法，写进项目。"
+        ],
+        [
+          75409,
+          "阅读源码、检查构建，或一起完成下一处修改。"
+        ],
+        [
+          75630,
+          "描述你想解决的问题…"
+        ],
+        [
+          75695,
+          "发送给 AI 的消息"
+        ],
+        [
+          75775,
+          "梳理这个项目的结构"
+        ],
+        [
+          75805,
+          "检查当前编译配置"
+        ],
+        [
+          75832,
+          "解释当前代码的实现"
+        ],
+        [
+          76147,
+          "模型"
+        ],
+        [
+          76212,
+          "思考强度"
+        ],
+        [
+          76277,
+          "交互模式"
+        ],
+        [
+          76324,
+          "开发 · 操作前确认"
+        ],
+        [
+          76360,
+          "提问 · 只读工具"
+        ],
+        [
+          76551,
+          "发送 · Shift + Enter 换行"
+        ],
+        [
+          76619,
+          "就绪"
+        ],
+        [
+          76655,
+          "回到最新"
+        ],
+        [
+          76917,
+          "当前 AI 配置"
+        ],
+        [
+          77493,
+          "停止生成"
+        ],
+        [
+          77621,
+          "已请求停止，正在保存…"
+        ],
+        [
+          77757,
+          "发送"
+        ],
+        [
+          77917,
+          "请先在手机配置模型连接"
+        ],
+        [
+          78342,
+          "正在连接模型"
+        ],
+        [
+          78564,
+          "正在连接"
+        ],
+        [
+          79204,
+          "处理过程"
+        ],
+        [
+          79238,
+          "正在回复"
+        ],
+        [
+          79397,
+          "处理过程"
+        ],
+        [
+          79412,
+          "正在思考"
+        ],
+        [
+          79446,
+          "正在思考"
+        ],
+        [
+          79676,
+          "执行出错"
+        ],
+        [
+          79701,
+          "工具"
+        ],
+        [
+          79733,
+          "执行中"
+        ],
+        [
+          79759,
+          "已完成"
+        ],
+        [
+          79783,
+          "结果已返回"
+        ],
+        [
+          79973,
+          "等待确认操作"
+        ],
+        [
+          80013,
+          "等待确认"
+        ],
+        [
+          80242,
+          "处理过程"
+        ],
+        [
+          80450,
+          "回复完成"
+        ],
+        [
+          80481,
+          "已中断"
+        ],
+        [
+          80505,
+          "已停止"
+        ],
+        [
+          80526,
+          "执行失败"
+        ],
+        [
+          80557,
+          "已结束"
+        ],
+        [
+          80632,
+          "处理已结束"
+        ],
+        [
+          81982,
+          "文本"
+        ],
+        [
+          81998,
+          "流式"
+        ],
+        [
+          82013,
+          "图片"
+        ],
+        [
+          82028,
+          "工具"
+        ],
+        [
+          82046,
+          "思考"
+        ],
+        [
+          82074,
+          "已实测"
+        ],
+        [
+          82098,
+          "实测未支持"
+        ],
+        [
+          82124,
+          "未检测"
+        ],
+        [
+          82232,
+          "当前 AI 配置"
+        ],
+        [
+          82364,
+          "未检测"
+        ],
+        [
+          82436,
+          "人设："
+        ],
+        [
+          82472,
+          "前置"
+        ],
+        [
+          82488,
+          "后置"
+        ],
+        [
+          82505,
+          "替换"
+        ],
+        [
+          82532,
+          "人设："
+        ],
+        [
+          82555,
+          "尚未选择"
+        ],
+        [
+          82570,
+          "已关闭"
+        ],
+        [
+          82612,
+          "技能"
+        ],
+        [
+          82629,
+          "只读"
+        ],
+        [
+          82646,
+          "只读浏览器"
+        ],
+        [
+          82671,
+          "项目记忆"
+        ],
+        [
+          82698,
+          "构建队列"
+        ],
+        [
+          82815,
+          "开"
+        ],
+        [
+          82821,
+          "关"
+        ],
+        [
+          82852,
+          "可按需读取"
+        ],
+        [
+          82892,
+          "个技能。人设与模块开关在手机设置管理；MCP 按当前会话的授权生效。"
+        ],
+        [
+          83116,
+          "构建："
+        ],
+        [
+          83308,
+          "默认"
+        ],
+        [
+          83342,
+          "思考 ·"
+        ],
+        [
+          83520,
+          "先在手机配置模型"
+        ],
+        [
+          83587,
+          "手机中尚未配置可用模型"
+        ],
+        [
+          84380,
+          "概况"
+        ],
+        [
+          84401,
+          "符号表"
+        ],
+        [
+          84425,
+          "字符串"
+        ],
+        [
+          84462,
+          "头文件导出"
+        ],
+        [
+          84566,
+          "选择文件并分析"
+        ],
+        [
+          84955,
+          "下载头文件"
+        ],
+        [
+          85039,
+          "分析在 iPhone / iPad 执行。"
+        ],
+        [
+          85085,
+          "文件分块传输；当前单次分析上限32MB。Mach-O、符号和字符串复用现有解析器，IPA头文件导出使用现有本机 REipa。分析不执行上传的二进制。"
+        ],
+        [
+          85645,
+          "查看"
+        ],
+        [
+          85768,
+          "请求取消"
+        ],
+        [
+          86257,
+          "终端会话"
+        ],
+        [
+          86340,
+          "远程 Linux 进程"
+        ],
+        [
+          86384,
+          "仅访问在手机终端菜单明确授权的会话。"
+        ],
+        [
+          86541,
+          "终端输出"
+        ],
+        [
+          87066,
+          "输入内容，发送时追加换行；不要粘贴密钥"
+        ],
+        [
+          87158,
+          "终端输入"
+        ],
+        [
+          87686,
+          "先在手机创建项目会话"
+        ],
+        [
+          87967,
+          "进程"
+        ],
+        [
+          88175,
+          "本会话已获手机授权 ·"
+        ],
+        [
+          88243,
+          "传输"
+        ],
+        [
+          88257,
+          "局域网明文传输"
+        ],
+        [
+          88283,
+          "· 后台若挂起请回到"
+        ],
+        [
+          88921,
+          "较早输出已滚出保留窗口"
+        ],
+        [
+          89084,
+          "进程运行中"
+        ],
+        [
+          89102,
+          "已结束 ·"
+        ],
+        [
+          89302,
+          "· 点击重连读取继续"
+        ],
+        [
+          89746,
+          "刷新进程"
+        ],
+        [
+          89792,
+          "新建终端"
+        ],
+        [
+          90130,
+          "重连读取"
+        ],
+        [
+          90218,
+          "同步尺寸"
+        ],
+        [
+          90428,
+          "停止进程"
+        ],
+        [
+          90546,
+          "发送"
+        ],
+        [
+          90591,
+          "先新建或选择进程"
+        ]
+      ]
+    },
+    "index.html": {
+      "sourceSha256": "076154f7a1b82c088fee63234f8e69b4813fcff100cfc52e3527ccfda42bf82d",
+      "spans": [
+        [
+          28,
+          "zh-CN"
+        ],
+        [
+          851,
+          "从手机，延伸到桌面。"
+        ],
+        [
+          892,
+          "工作台换个屏幕。"
+        ],
+        [
+          924,
+          "执行，留在本机。"
+        ],
+        [
+          961,
+          "连接同一 Wi-Fi，在 iPhone 或 iPad 上开启「局域网远程」，与当前浏览器配对。"
+        ],
+        [
+          1187,
+          "你的设备 · 你的工作台"
+        ],
+        [
+          1300,
+          "建立连接"
+        ],
+        [
+          1328,
+          "与 Dylix 配对"
+        ],
+        [
+          1374,
+          "为这个浏览器命名"
+        ],
+        [
+          1470,
+          "例如：我的"
+        ],
+        [
+          1546,
+          "手机显示的授权码"
+        ],
+        [
+          1811,
+          "申请项目读写、构建、Git 与 AI 权限"
+        ],
+        [
+          1921,
+          "请求连接"
+        ],
+        [
+          2013,
+          "输入正确授权码即可连接，无需手机再次确认。"
+        ],
+        [
+          2107,
+          "工作台与 WebDAV 均使用 HTTP。写入和 Git 操作仍展示操作确认。"
+        ],
+        [
+          2237,
+          "在手机执行。在浏览器掌控。"
+        ],
+        [
+          2307,
+          "等待配对"
+        ],
+        [
+          2778,
+          "正在连接"
+        ],
+        [
+          2837,
+          "正在读取设备状态"
+        ],
+        [
+          2908,
+          "工作空间"
+        ],
+        [
+          2959,
+          "工作台导航"
+        ],
+        [
+          3047,
+          "由你的 iPhone / iPad 提供服务"
+        ],
+        [
+          3267,
+          "收起导航"
+        ],
+        [
+          3346,
+          "收起导航"
+        ],
+        [
+          3512,
+          "远程工作台"
+        ],
+        [
+          3562,
+          "总览"
+        ],
+        [
+          3644,
+          "当前项目"
+        ],
+        [
+          3675,
+          "选择项目"
+        ],
+        [
+          3757,
+          "已连接"
+        ],
+        [
+          3806,
+          "切换深色或浅色"
+        ],
+        [
+          3841,
+          "切换主题"
+        ],
+        [
+          3921,
+          "断开连接"
+        ],
+        [
+          4090,
+          "你的本机工作台。"
+        ],
+        [
+          4144,
+          "来自设备的实时状态，执行与数据始终留在手机。"
+        ],
+        [
+          4259,
+          "刷新状态"
+        ],
+        [
+          4421,
+          "本机服务在线"
+        ],
+        [
+          4587,
+          "权限 · 只读设备概况"
+        ],
+        [
+          4771,
+          "构建引擎"
+        ],
+        [
+          4831,
+          "使用 Dylix 已有本机引擎"
+        ],
+        [
+          4895,
+          "默认"
+        ],
+        [
+          5002,
+          "可用"
+        ],
+        [
+          5058,
+          "设备内嵌的编译输入"
+        ],
+        [
+          5182,
+          "连接与活动"
+        ],
+        [
+          5208,
+          "本次服务"
+        ],
+        [
+          5339,
+          "设备详情"
+        ],
+        [
+          5446,
+          "连接使用 HTTP。后台先争取传输时间，系统挂起后返回 App 会恢复服务，无需重新授权。锁屏时受保护文件需要解锁。"
+        ],
+        [
+          5847,
+          "当前任务"
+        ],
+        [
+          5903,
+          "请求取消"
+        ],
+        [
+          6135,
+          "请核对操作"
+        ],
+        [
+          6180,
+          "执行此操作？"
+        ],
+        [
+          6300,
+          "取消"
+        ],
+        [
+          6355,
+          "确认执行"
+        ],
+        [
+          6617,
+          "正在同步"
+        ],
+        [
+          6642,
+          "数据与执行 · 位于设备"
+        ]
+      ]
+    }
+  }
+}

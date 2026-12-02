@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXMemoryLeakDetectorViewController.h"
 #import "FLEXDoKitMemoryLeakDetector.h"
 #import "FLEXCompatibility.h"
@@ -14,7 +15,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"内存泄漏检测";
+    self.title = DXFlexText(@"内存泄漏检测", @"Memory leak detection");
     self.view.backgroundColor = FLEXSystemBackgroundColor;
     
     [self setupUI];
@@ -31,7 +32,7 @@
 - (void)setupUI {
     // 导航栏
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
-                                             initWithTitle:@"清除"
+                                             initWithTitle:DXFlexText(@"清除", @"Clear")
                                              style:UIBarButtonItemStylePlain
                                              target:self
                                              action:@selector(clearLeakData)];
@@ -41,7 +42,7 @@
     [self.detectionSwitch addTarget:self action:@selector(detectionSwitchChanged:) forControlEvents:UIControlEventValueChanged];
     
     UILabel *switchLabel = [[UILabel alloc] init];
-    switchLabel.text = @"启用泄漏检测";
+    switchLabel.text = DXFlexText(@"启用泄漏检测", @"Enable leak detection");
     switchLabel.font = [UIFont systemFontOfSize:16];
     
     UIStackView *headerStack = [[UIStackView alloc] initWithArrangedSubviews:@[switchLabel, self.detectionSwitch]];
@@ -133,9 +134,9 @@
         
         if ([leakInfo isKindOfClass:[FLEXDoKitLeakInfo class]]) {
             FLEXDoKitLeakInfo *info = (FLEXDoKitLeakInfo *)leakInfo;
-            cell.textLabel.text = info.className ?: @"未知泄漏对象";
+            cell.textLabel.text = info.className ?: DXFlexText(@"未知泄漏对象", @"Unknown leaked object");
             
-            cell.detailTextLabel.text = [NSString stringWithFormat:@"实例数量: %lu", 
+            cell.detailTextLabel.text = [NSString stringWithFormat:DXFlexText(@"实例数量: %lu", @"Instance count: %lu"),
                                        (unsigned long)info.instanceCount];
             
             // 添加检测时间信息
@@ -145,12 +146,12 @@
                 formatter.timeStyle = NSDateFormatterShortStyle;
                 NSString *timeStr = [formatter stringFromDate:info.detectedTime];
                 
-                cell.detailTextLabel.text = [NSString stringWithFormat:@"实例数: %lu | %@", 
+                cell.detailTextLabel.text = [NSString stringWithFormat:DXFlexText(@"实例数: %lu | %@", @"Instances: %lu | %@"),
                                            (unsigned long)info.instanceCount, timeStr];
             }
         } else {
-            cell.textLabel.text = @"未知泄漏对象";
-            cell.detailTextLabel.text = @"类型错误";
+            cell.textLabel.text = DXFlexText(@"未知泄漏对象", @"Unknown leaked object");
+            cell.detailTextLabel.text = DXFlexText(@"类型错误", @"Type error");
         }
         
         // 根据实例数量设置颜色警告
@@ -165,8 +166,8 @@
             }
         }
     } else {
-        cell.textLabel.text = @"数据错误";
-        cell.detailTextLabel.text = @"索引越界";
+        cell.textLabel.text = DXFlexText(@"数据错误", @"Data error");
+        cell.detailTextLabel.text = DXFlexText(@"索引越界", @"Index out of bounds");
     }
     
     cell.accessoryType = UITableViewCellAccessoryDisclosureIndicator;
@@ -199,11 +200,11 @@
                 [message appendFormat:@"可疑实例: %lu个", (unsigned long)info.suspiciousInstances.count];
             }
             
-            UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"泄漏详情"
+            UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"泄漏详情", @"Leak details")
                                                                            message:message
                                                                     preferredStyle:UIAlertControllerStyleAlert];
             
-            UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"确定" 
+            UIAlertAction *okAction = [UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK")
                                                                style:UIAlertActionStyleDefault 
                                                              handler:nil];
             [alert addAction:okAction];

@@ -133,6 +133,8 @@ for entry in flex_manifest['files'].values():
 shutil.copy2(flex_source / 'manifest.json', flex_dest / 'manifest.json')
 if args.profile:
     shutil.copy2(args.profile, app / 'embedded.mobileprovision')
+from build_localizations import install_localizations
+install_localizations('App', app)
 # Precompressed offline editor assets reduce LAN transfer latency.
 for asset in (app / 'RemoteWeb' / 'monaco').rglob('*'):
     if asset.suffix in ('.js', '.css') and asset.stat().st_size > 1024:
@@ -141,7 +143,7 @@ for asset in (app / 'RemoteWeb' / 'monaco').rglob('*'):
 info = {
     'CFBundleExecutable': 'TheosMobileCompiler', 'CFBundleIdentifier': args.bundle_id,
     'CFBundleName': 'Dylix', 'CFBundleDisplayName': 'Dylix',
-    'CFBundleDevelopmentRegion': 'zh-Hans', 'CFBundleLocalizations': ['zh-Hans', 'en'],
+    'CFBundleDevelopmentRegion': 'en', 'CFBundleLocalizations': ['en', 'zh-Hans'],
     'NSCameraUsageDescription': '拍摄照片作为您选择发送给模型的参考附件。', 'CFBundlePackageType': 'APPL', 'CFBundleShortVersionString': '1.1.4', 'CFBundleVersion': '284', 'DylixEdition': 'opensource',
     'CFBundleDocumentTypes': [{'CFBundleTypeName':'Dylix Files','CFBundleTypeRole':'Editor','LSHandlerRank':'Alternate','LSItemContentTypes':['public.data','public.archive','public.source-code']}],
     'CFBundleURLTypes': [{'CFBundleURLName':'Dylix Incoming','CFBundleURLSchemes':['dylix', 'tweakforge']}],
@@ -276,6 +278,8 @@ share_info = {
  'NSExtensionPrincipalClass':'ShareViewController',
  'NSExtensionAttributes':{'NSExtensionActivationRule':{'NSExtensionActivationSupportsFileWithMaxCount':20}}},
 }
+share_info.update(CFBundleDevelopmentRegion='en', CFBundleLocalizations=['en', 'zh-Hans'])
+install_localizations('Share', share)
 (share / 'Info.plist').write_bytes(plistlib.dumps(share_info))
 share_cmd=['xcrun','--sdk',sdk,'clang','-arch',arch,'-isysroot',sysroot,
  '-mios-simulator-version-min=15.0' if args.simulator else '-miphoneos-version-min=15.0',

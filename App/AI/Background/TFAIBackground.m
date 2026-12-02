@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 #import "TFAIBackground.h"
 #import "TFScreenAwake.h"
 #if !defined(TFAI_BACKGROUND_FIXTURE)
@@ -69,7 +70,7 @@ static void TFAIAudioBackgroundObserve(void (^changed)(void)){}
 - (void)updateSystemProgress:(BOOL)force{NSTimeInterval now=NSProcessInfo.processInfo.systemUptime;if(!force&&now-self.lastUpdate<1)return;self.lastUpdate=now;TFAILiveUpdate(self.stage,self.runs.count,self.steps);if(@available(iOS 26.0,*)){if(!self.continued)return;
  // Known local work reports phase completion; open-ended generation reports real units without a fabricated percentage.
  if(self.runs.count==1&&self.phaseFraction>=0){self.continued.progress.totalUnitCount=10000;self.continued.progress.completedUnitCount=MIN(9999,(int64_t)(self.phaseFraction*10000));}else{self.continued.progress.totalUnitCount=-1;self.continued.progress.completedUnitCount=(int64_t)self.units;}
- NSString *subtitle=self.stage;if(self.bytes+self.reasoningBytes)subtitle=[subtitle stringByAppendingFormat:@" · 已接收 %.1f KB",(self.bytes+self.reasoningBytes)/1024.0];[self.continued updateTitle:@"Dylix AI" subtitle:subtitle];}
+ NSString *subtitle=DXText(self.stage);if(self.bytes+self.reasoningBytes)subtitle=[subtitle stringByAppendingFormat:DXText(@" · 已接收 %.1f KB"),(self.bytes+self.reasoningBytes)/1024.0];[self.continued updateTitle:@"Dylix AI" subtitle:subtitle];}
  if(force||now-self.lastDiagnostic>=15){self.lastDiagnostic=now;[self record:@"progress_snapshot" details:nil];}}
 - (void)update:(NSString *)token event:(NSDictionary *)event{if(!self.runs[token])return;NSString *type=event[@"type"];NSTimeInterval now=NSProcessInfo.processInfo.systemUptime;BOOL force=NO;NSMutableDictionary *state=self.runStates[token];
  if([type isEqual:@"transport_error"]){[self record:@"transport_error" details:@{@"errorCode":event[@"code"]?:@0}];return;}

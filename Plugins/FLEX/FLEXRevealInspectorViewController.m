@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXRevealInspectorViewController.h"
 #import "FLEXCompatibility.h"
 #import "FLEXObjectExplorerViewController.h"
@@ -17,7 +18,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"Reveal检查器";
+    self.title = DXFlexText(@"Reveal检查器", @"Reveal inspector");
     self.view.backgroundColor = FLEXSystemBackgroundColor;
     
     [self setupInspector];
@@ -38,7 +39,7 @@
     
     // 说明标签
     self.instructionLabel = [[UILabel alloc] init];
-    self.instructionLabel.text = @"点击\"开始检查\"按钮，然后点击视图进行检查";
+    self.instructionLabel.text = DXFlexText(@"点击\"开始检查\"按钮，然后点击视图进行检查", @"Tap Start Inspection, then tap a view to inspect it.");
     self.instructionLabel.textAlignment = NSTextAlignmentCenter;
     self.instructionLabel.numberOfLines = 0;
     self.instructionLabel.font = [UIFont systemFontOfSize:16];
@@ -58,25 +59,25 @@
     
     // 约束按钮
     self.constraintsButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.constraintsButton setTitle:@"显示约束" forState:UIControlStateNormal];
+    [self.constraintsButton setTitle:DXFlexText(@"显示约束", @"Show constraints") forState:UIControlStateNormal];
     [self.constraintsButton addTarget:self action:@selector(toggleConstraints:) forControlEvents:UIControlEventTouchUpInside];
     self.constraintsButton.enabled = NO;
     
     // 测量按钮
     self.measurementsButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.measurementsButton setTitle:@"显示测量" forState:UIControlStateNormal];
+    [self.measurementsButton setTitle:DXFlexText(@"显示测量", @"Show measurements") forState:UIControlStateNormal];
     [self.measurementsButton addTarget:self action:@selector(toggleMeasurements:) forControlEvents:UIControlEventTouchUpInside];
     self.measurementsButton.enabled = NO;
     
     // 编辑按钮
     self.editButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.editButton setTitle:@"实时编辑" forState:UIControlStateNormal];
+    [self.editButton setTitle:DXFlexText(@"实时编辑", @"Live editing") forState:UIControlStateNormal];
     [self.editButton addTarget:self action:@selector(startLiveEditing:) forControlEvents:UIControlEventTouchUpInside];
     self.editButton.enabled = NO;
     
     // 导出按钮
     self.exportButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.exportButton setTitle:@"导出层次" forState:UIControlStateNormal];
+    [self.exportButton setTitle:DXFlexText(@"导出层次", @"Export hierarchy") forState:UIControlStateNormal];
     [self.exportButton addTarget:self action:@selector(exportHierarchy:) forControlEvents:UIControlEventTouchUpInside];
     
     // 添加按钮到面板
@@ -139,7 +140,7 @@
 
 - (void)setupNavigationBar {
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] 
-                                             initWithTitle:@"开始检查"
+                                             initWithTitle:DXFlexText(@"开始检查", @"Start inspection")
                                              style:UIBarButtonItemStylePlain
                                              target:self
                                              action:@selector(toggleInspection:)];
@@ -150,14 +151,14 @@
 - (void)toggleInspection:(UIBarButtonItem *)button {
     if (self.inspector.isInspecting) {
         [self.inspector hide3DViewHierarchy];
-        button.title = @"开始检查";
-        self.instructionLabel.text = @"点击\"开始检查\"按钮，然后点击视图进行检查";
+        button.title = DXFlexText(@"开始检查", @"Start inspection");
+        self.instructionLabel.text = DXFlexText(@"点击\"开始检查\"按钮，然后点击视图进行检查", @"Tap Start Inspection, then tap a view to inspect it.");
         [self disableControlButtons];
     } else {
         [self.inspector show3DViewHierarchy];
         [self.inspector enableLiveEditing];
-        button.title = @"停止检查";
-        self.instructionLabel.text = @"点击视图进行选择，双击进行编辑，长按显示菜单";
+        button.title = DXFlexText(@"停止检查", @"Stop inspection");
+        self.instructionLabel.text = DXFlexText(@"点击视图进行选择，双击进行编辑，长按显示菜单", @"Tap a view to select it, double-tap to edit, or long-press for its menu.");
     }
 }
 
@@ -182,12 +183,12 @@
     
     if (showingConstraints) {
         [self.inspector hideViewConstraints];
-        [button setTitle:@"显示约束" forState:UIControlStateNormal];
+        [button setTitle:DXFlexText(@"显示约束", @"Show constraints") forState:UIControlStateNormal];
         showingConstraints = NO;
     } else {
         if (self.inspector.selectedView) {
             [self.inspector showViewConstraints:self.inspector.selectedView];
-            [button setTitle:@"隐藏约束" forState:UIControlStateNormal];
+            [button setTitle:DXFlexText(@"隐藏约束", @"Hide constraints") forState:UIControlStateNormal];
             showingConstraints = YES;
         }
     }
@@ -198,12 +199,12 @@
     
     if (showingMeasurements) {
         [self.inspector hideViewMeasurements];
-        [button setTitle:@"显示测量" forState:UIControlStateNormal];
+        [button setTitle:DXFlexText(@"显示测量", @"Show measurements") forState:UIControlStateNormal];
         showingMeasurements = NO;
     } else {
         if (self.inspector.selectedView) {
             [self.inspector showViewMeasurements:self.inspector.selectedView];
-            [button setTitle:@"隐藏测量" forState:UIControlStateNormal];
+            [button setTitle:DXFlexText(@"隐藏测量", @"Hide measurements") forState:UIControlStateNormal];
             showingMeasurements = YES;
         }
     }
@@ -226,8 +227,8 @@
     self.measurementsButton.enabled = NO;
     self.editButton.enabled = NO;
     
-    [self.constraintsButton setTitle:@"显示约束" forState:UIControlStateNormal];
-    [self.measurementsButton setTitle:@"显示测量" forState:UIControlStateNormal];
+    [self.constraintsButton setTitle:DXFlexText(@"显示约束", @"Show constraints") forState:UIControlStateNormal];
+    [self.measurementsButton setTitle:DXFlexText(@"显示测量", @"Show measurements") forState:UIControlStateNormal];
 }
 
 - (void)enableControlButtons {
@@ -242,7 +243,7 @@
     [self enableControlButtons];
     
     // 更新说明文本
-    self.instructionLabel.text = [NSString stringWithFormat:@"已选择: %@\nFrame: %.1f, %.1f, %.1f, %.1f", 
+    self.instructionLabel.text = [NSString stringWithFormat:DXFlexText(@"已选择: %@\nFrame: %.1f, %.1f, %.1f, %.1f", @"Selected: %@\nFrame: %.1f, %.1f, %.1f, %.1f"),
                                  NSStringFromClass([view class]),
                                  view.frame.origin.x, view.frame.origin.y,
                                  view.frame.size.width, view.frame.size.height];
@@ -250,7 +251,7 @@
 
 - (void)revealInspector:(id)inspector didDeselectView:(UIView *)view {
     [self disableControlButtons];
-    self.instructionLabel.text = @"点击视图进行选择，双击进行编辑，长按显示菜单";
+    self.instructionLabel.text = DXFlexText(@"点击视图进行选择，双击进行编辑，长按显示菜单", @"Tap a view to select it, double-tap to edit, or long-press for its menu.");
 }
 
 @end

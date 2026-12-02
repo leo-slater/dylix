@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitDatabaseViewController.h"
 #import "FLEXCompatibility.h"  // 添加兼容性导入
 #import <sqlite3.h>
@@ -156,7 +157,7 @@
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:title 
                                                                    message:message
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 

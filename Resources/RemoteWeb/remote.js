@@ -20,10 +20,23 @@ const eventNames={server_running:'HTTP 服务已启动',server_stopped:'HTTP 服
 const systemTheme=()=>matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';
 function applyTheme(){let theme;try{theme=localStorage.getItem('DylixRemoteTheme');}catch{}document.documentElement.dataset.theme=theme||(snapshot?(snapshot.theme===2?'light':snapshot.theme===1?'dark':systemTheme()):systemTheme());}
 applyTheme();
+const remoteMessages = Object.freeze({});
+function remoteMessage(value) {
+ if (typeof value === 'string' && Object.prototype.hasOwnProperty.call(remoteMessages, value)) return remoteMessages[value];
+ return value;
+}
+function confirmationText(confirmation) {
+ if (!confirmation || typeof confirmation !== 'object') return JSON.stringify(confirmation, null, 2);
+ const display = {...confirmation};
+ for (const key of ['summary', 'details']) {
+  if (typeof display[key] === 'string') display[key] = remoteMessage(display[key]);
+ }
+ return JSON.stringify(display, null, 2);
+}
 async function api(path,body){
  const headers={};if(body!==undefined){headers['Content-Type']='application/json';if(csrf)headers['X-Dylix-CSRF']=csrf;}
  const response=await fetch(path,{method:body===undefined?'GET':'POST',headers,body:body===undefined?undefined:JSON.stringify(body),credentials:'same-origin',cache:'no-store',signal:typeof AbortSignal.timeout==='function'?AbortSignal.timeout(8000):undefined});
- const result=await response.json();if(!response.ok){const detail=result.error||result.data?.error;const error=new Error(typeof detail==='string'?detail:detail?.message||('请求失败（'+response.status+'）'));error.status=response.status;throw error;}return result;
+ const result=await response.json();if(!response.ok){const detail=result.error||result.data?.error;const error=new Error((remoteMessage(typeof detail==='string'?detail:detail?.message))||('请求失败（'+response.status+'）'));error.status=response.status;throw error;}return result;
 }
 function setConnectionStatus(state){const labels={connected:'已连接',connecting:'正在连接',reconnecting:'正在重连',disconnected:'连接中断'};const panel=$('sidebar-connection');if(panel){panel.title=labels[state];panel.setAttribute('aria-label',labels[state]);panel.dataset.state=state;$('sidebar-connection-label').textContent=labels[state];$('sidebar-connection-detail').textContent=state==='connected'?location.host:state==='disconnected'?'检查网络或返回手机 Dylix':'正在与手机建立连接';}if($('editor-live-connection')){$('editor-live-connection').textContent=labels[state];$('editor-live-connection').dataset.state=state;}$('connection-state').textContent=labels[state];$('connection-state').dataset.state=state;}
 function showPair(message){setEditorFullscreen(false);pauseAutoSave();autoSaveEnabled=false;autoSaveScope='';setConnectionStatus('disconnected');$('workspace').hidden=true;$('pair-page').hidden=false;if(message)$('pair-message').textContent=message;}
@@ -69,19 +82,19 @@ function output(value,parent=$('module-body')){const pre=node('pre',typeof value
 function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 function projectRequired(){if(!projectID)throw new Error('请先在顶部选择项目');if(window.remotePermission!=='workspace')throw new Error('请重新配对，申请工作区权限');}
 async function confirmJob(job){
- const dialog=$('confirmation');while(dialog.open)await wait(100);$('confirm-preview').textContent=JSON.stringify(job.confirmation,null,2);dialog.returnValue='cancel';dialog.showModal();await new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}));return dialog.returnValue==='approve';
+ const dialog=$('confirmation');while(dialog.open)await wait(100);$('confirm-preview').textContent=confirmationText(job.confirmation);dialog.returnValue='cancel';dialog.showModal();await new Promise(resolve=>dialog.addEventListener('close',resolve,{once:true}));return dialog.returnValue==='approve';
 }
-function showJob(job){currentTask=job;$('task-panel').hidden=false;$('task-status').textContent=({running:'执行中',awaiting_confirmation:'等待确认',completed:'已完成',failed:'执行失败',cancelled:'已取消'}[job.state]||job.state)+' · '+job.action;$('cancel-task').disabled=['completed','failed','cancelled'].includes(job.state);$('task-log').textContent=job.live?.log||job.log||job.error||job.cancellation?.message||'';$('task-progress').hidden=typeof job.progress!=='number';if(typeof job.progress==='number')$('task-progress').value=job.progress;}
+function showJob(job){currentTask=job;$('task-panel').hidden=false;$('task-status').textContent=({running:'执行中',awaiting_confirmation:'等待确认',completed:'已完成',failed:'执行失败',cancelled:'已取消'}[job.state]||job.state)+' · '+job.action;$('cancel-task').disabled=['completed','failed','cancelled'].includes(job.state);$('task-log').textContent=job.live?.log||job.log||remoteMessage(job.error)||remoteMessage(job.cancellation?.message)||'';$('task-progress').hidden=typeof job.progress!=='number';if(typeof job.progress==='number')$('task-progress').value=job.progress;}
 async function run(action,args={},options={}){
  if(window.remotePermission!=='workspace')throw new Error('当前配对只有概况权限，请断开后申请工作区权限');
  let response=await api('/api/v1/workspace',{action,projectID:options.projectID??projectID,arguments:args});let job=response.data;
- if(job.error&&!job.id)throw new Error(job.error);
+ if(job.error&&!job.id)throw new Error(remoteMessage(job.error));
  const started=Date.now();while(true){
   if(!options.quiet)showJob(job);if(options.onUpdate)options.onUpdate(job);
-  if(job.state==='completed')return job.result||{};if(job.state==='failed'||job.state==='cancelled')throw new Error(job.error||'任务已取消');
+  if(job.state==='completed')return job.result||{};if(job.state==='failed'||job.state==='cancelled')throw new Error(remoteMessage(job.error)||'任务已取消');
   if(job.state==='awaiting_confirmation'){const accepted=await confirmJob(job);response=await api('/api/v1/jobs/confirm',{id:job.id,nonce:job.nonce,accepted});job=response.data;continue;}
   if(Date.now()-started>30*60*1000)throw new Error('界面等待已达30分钟，请在任务中心核对实际状态');
-  await wait(action==='ai_send'?250:500);response=await api('/api/v1/jobs/get',{id:job.id});job=response.data;if(job.error&&!job.state)throw new Error(job.error);
+  await wait(action==='ai_send'?250:500);response=await api('/api/v1/jobs/get',{id:job.id});job=response.data;if(job.error&&!job.state)throw new Error(remoteMessage(job.error));
  }
 }
 $('cancel-task').addEventListener('click',async()=>{if(!currentTask)return;try{const r=await api('/api/v1/jobs/cancel',{id:currentTask.id});showJob(r.data);}catch(e){showError(e);}});

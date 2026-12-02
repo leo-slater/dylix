@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXVariableEditorViewController.m
 //  Flipboard
@@ -95,7 +96,7 @@
     [self.scrollView addSubview:self.fieldEditorView];
     
     _actionButton = [[UIBarButtonItem alloc]
-        initWithTitle:@"设置"
+        initWithTitle:DXFlexText(@"设置", @"Settings")
         style:UIBarButtonItemStyleDone
         target:self
         action:@selector(actionButtonPressed:)

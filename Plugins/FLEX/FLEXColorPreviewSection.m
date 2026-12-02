@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXColorPreviewSection.m
 //  FLEX
@@ -11,7 +12,7 @@
 @implementation FLEXColorPreviewSection
 
 + (instancetype)forObject:(UIColor *)color {
-    return [self title:@"颜色" reuse:nil cell:^(__kindof UITableViewCell *cell) {
+    return [self title:DXFlexText(@"颜色", @"Color") reuse:nil cell:^(__kindof UITableViewCell *cell) {
         cell.backgroundColor = color;
     }];
 }

@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXNetworkMonitorViewController.h"
 #import "FLEXDoKitNetworkMonitor.h"
 #import "FLEXCompatibility.h"
@@ -25,12 +26,12 @@
     // 导航栏按钮
     self.navigationItem.rightBarButtonItems = @[
         [[UIBarButtonItem alloc]
-            initWithTitle:@"清除"
+            initWithTitle:DXFlexText(@"清除", @"Clear")
             style:UIBarButtonItemStylePlain
             target:self
             action:@selector(clearNetworkLogs)],
         [[UIBarButtonItem alloc]
-            initWithTitle:@"设置"
+            initWithTitle:DXFlexText(@"设置", @"Settings")
             style:UIBarButtonItemStylePlain
             target:self
             action:@selector(showSettings)]
@@ -119,7 +120,7 @@
         [self.navigationController pushViewController:mockVC animated:YES];
     }]];
     
-    [alert addAction:[UIAlertAction actionWithTitle:@"取消" 
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel")
                                              style:UIAlertActionStyleCancel 
                                            handler:nil]];
     
@@ -246,7 +247,7 @@
         [self showResponseDetail:request];
     }]];
     
-    [alert addAction:[UIAlertAction actionWithTitle:@"关闭" 
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"关闭", @"Close")
                                              style:UIAlertActionStyleCancel 
                                            handler:nil]];
     
@@ -261,13 +262,13 @@
         message:responseData
         preferredStyle:UIAlertControllerStyleAlert];
     
-    [alert addAction:[UIAlertAction actionWithTitle:@"复制"
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"复制", @"Copy")
                                              style:UIAlertActionStyleDefault
                                            handler:^(UIAlertAction * _Nonnull action) {
         UIPasteboard.generalPasteboard.string = responseData;
     }]];
     
-    [alert addAction:[UIAlertAction actionWithTitle:@"关闭"
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"关闭", @"Close")
                                              style:UIAlertActionStyleCancel
                                            handler:nil]];
     

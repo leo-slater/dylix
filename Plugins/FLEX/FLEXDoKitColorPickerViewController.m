@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitColorPickerViewController.h"
 #import "FLEXDoKitVisualTools.h"
 #import "FLEXCompatibility.h"
@@ -15,7 +16,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"颜色吸管";
+    self.title = DXFlexText(@"颜色吸管", @"Color picker");
     self.view.backgroundColor = FLEXSystemBackgroundColor;
     
     [self setupUI];
@@ -24,7 +25,7 @@
 - (void)setupUI {
     // 说明标签
     self.instructionLabel = [[UILabel alloc] init];
-    self.instructionLabel.text = @"点击「开始取色」后，在屏幕上任意点击获取该位置的颜色";
+    self.instructionLabel.text = DXFlexText(@"点击「开始取色」后，在屏幕上任意点击获取该位置的颜色", @"Tap Start Picking, then tap the screen to sample a color.");
     self.instructionLabel.numberOfLines = 0;
     self.instructionLabel.textAlignment = NSTextAlignmentCenter;
     self.instructionLabel.font = [UIFont systemFontOfSize:16];
@@ -39,7 +40,7 @@
     
     // 颜色信息标签
     self.colorInfoLabel = [[UILabel alloc] init];
-    self.colorInfoLabel.text = @"暂未选择颜色";
+    self.colorInfoLabel.text = DXFlexText(@"暂未选择颜色", @"No color selected");
     self.colorInfoLabel.textAlignment = NSTextAlignmentCenter;
     self.colorInfoLabel.font = [UIFont monospacedSystemFontOfSize:14 weight:UIFontWeightMedium];
     self.colorInfoLabel.numberOfLines = 0;
@@ -47,7 +48,7 @@
     
     // 开始按钮
     self.startButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.startButton setTitle:@"开始取色" forState:UIControlStateNormal];
+    [self.startButton setTitle:DXFlexText(@"开始取色", @"Start picking") forState:UIControlStateNormal];
     self.startButton.backgroundColor = FLEXSystemBlueColor;
     [self.startButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     self.startButton.layer.cornerRadius = 8;
@@ -55,7 +56,7 @@
     
     // 停止按钮
     self.stopButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.stopButton setTitle:@"停止取色" forState:UIControlStateNormal];
+    [self.stopButton setTitle:DXFlexText(@"停止取色", @"Stop picking") forState:UIControlStateNormal];
     self.stopButton.backgroundColor = FLEXSystemRedColor;
     [self.stopButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     self.stopButton.layer.cornerRadius = 8;
@@ -104,7 +105,7 @@
     self.startButton.enabled = NO;
     self.stopButton.enabled = YES;
     // ✅ 修复：使用转义字符或者更改引号为英文引号
-    self.instructionLabel.text = @"取色模式已启动，点击屏幕任意位置获取颜色";
+    self.instructionLabel.text = DXFlexText(@"取色模式已启动，点击屏幕任意位置获取颜色", @"Color picker on. Tap the screen to sample a color.");
 }
 
 - (void)stopColorPicker {
@@ -112,7 +113,7 @@
     self.startButton.enabled = YES;
     self.stopButton.enabled = NO;
     // ✅ 修复：使用转义字符或者更改引号为英文引号
-    self.instructionLabel.text = @"点击「开始取色」后，在屏幕上任意点击获取该位置的颜色";
+    self.instructionLabel.text = DXFlexText(@"点击「开始取色」后，在屏幕上任意点击获取该位置的颜色", @"Tap Start Picking, then tap the screen to sample a color.");
 }
 
 - (void)colorPicked:(NSNotification *)notification {
@@ -134,11 +135,11 @@
         [UIPasteboard generalPasteboard].string = hexColor;
         
         // 显示提示
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"颜色已获取"
-                                                                       message:[NSString stringWithFormat:@"颜色值 %@ 已复制到剪贴板", hexColor]
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"颜色已获取", @"Color sampled")
+                                                                       message:[NSString stringWithFormat:DXFlexText(@"颜色值 %@ 已复制到剪贴板", @"Copied color %@ to the clipboard"), hexColor]
                                                                 preferredStyle:UIAlertControllerStyleAlert];
         
-        UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil];
+        UIAlertAction *okAction = [UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil];
         [alert addAction:okAction];
         
         [self presentViewController:alert animated:YES completion:nil];

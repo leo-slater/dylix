@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%ld 个会话处理中</key>
+	<string>%ld conversations in progress</string>
+	<key>AI 会话</key>
+	<string>AI conversation</string>
+	<key>处理完成</key>
+	<string>Completed</string>
+	<key>已处理 %ld 步</key>
+	<string>Steps completed: %ld</string>
+	<key>正在分析</key>
+	<string>Analyzing</string>
+	<key>正在处理本机工具</key>
+	<string>Processing a local tool</string>
+	<key>正在执行本机工具</key>
+	<string>Running a local tool</string>
+	<key>正在接收回复</key>
+	<string>Receiving response</string>
+	<key>正在接收思考内容</key>
+	<string>Receiving reasoning</string>
+	<key>正在整理分析</key>
+	<string>Preparing analysis</string>
+	<key>正在等待模型响应</key>
+	<string>Waiting for the model</string>
+	<key>正在连接模型</key>
+	<string>Connecting to model</string>
+	<key>等待批准</key>
+	<string>Awaiting approval</string>
+	<key>请查看会话</key>
+	<string>See conversation</string>
+</dict>
+</plist>

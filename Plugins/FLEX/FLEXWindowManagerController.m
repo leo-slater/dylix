@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXWindowManagerController.m
 //  FLEX
@@ -32,9 +33,9 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"窗口";
+    self.title = DXFlexText(@"窗口", @"Windows");
     if (@available(iOS 13, *)) {
-        self.title = @"窗口和场景";
+        self.title = DXFlexText(@"窗口和场景", @"Windows and scenes");
     }
     
     [self disableToolbar];
@@ -151,9 +152,9 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     switch (section) {
-        case 0: return @"主窗口";
-        case 1: return @"窗口";
-        case 2: return @"已连接场景";
+        case 0: return DXFlexText(@"主窗口", @"Main window");
+        case 1: return DXFlexText(@"窗口", @"Windows");
+        case 2: return DXFlexText(@"已连接场景", @"Connected scenes");
     }
     
     return nil;
@@ -187,7 +188,7 @@
     
     cell.textLabel.text = window.description;
     cell.detailTextLabel.text = [NSString
-        stringWithFormat:@"层级: %@ — 根控制器: %@",
+        stringWithFormat:DXFlexText(@"层级: %@ — 根控制器: %@", @"Level: %@ — Root controller: %@"),
         @((NSInteger)window.windowLevel), window.rootViewController.class
     ];
     

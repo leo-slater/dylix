@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXFileBrowserController.m
 //  Flipboard
@@ -319,7 +320,7 @@ typedef NS_ENUM(NSUInteger, FLEXFileBrowserSortAttribute) {
 
 - (BOOL)tableView:(UITableView *)tableView shouldShowMenuForRowAtIndexPath:(NSIndexPath *)indexPath {
     UIMenuItem *rename = [[UIMenuItem alloc] initWithTitle:@"重新命名" action:@selector(fileBrowserRename:)];
-    UIMenuItem *delete = [[UIMenuItem alloc] initWithTitle:@"删除" action:@selector(fileBrowserDelete:)];
+    UIMenuItem *delete = [[UIMenuItem alloc] initWithTitle:DXFlexText(@"删除", @"Delete") action:@selector(fileBrowserDelete:)];
     UIMenuItem *copyPath = [[UIMenuItem alloc] initWithTitle:@"复制路径" action:@selector(fileBrowserCopyPath:)];
     UIMenuItem *share = [[UIMenuItem alloc] initWithTitle:@"导出" action:@selector(fileBrowserShare:)];
 
@@ -348,12 +349,12 @@ contextMenuConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath
     return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil
         actionProvider:^UIMenu *(NSArray<UIMenuElement *> *suggestedActions) {
             UITableViewCell * const cell = [tableView cellForRowAtIndexPath:indexPath];
-            UIAction *rename = [UIAction actionWithTitle:@"重命名" image:nil identifier:@"Rename"
+            UIAction *rename = [UIAction actionWithTitle:DXFlexText(@"重命名", @"Rename") image:nil identifier:@"Rename"
                 handler:^(UIAction *action) { strongify(self)
                     [self fileBrowserRename:cell];
                 }
             ];
-            UIAction *delete = [UIAction actionWithTitle:@"删除" image:nil identifier:@"Delete"
+            UIAction *delete = [UIAction actionWithTitle:DXFlexText(@"删除", @"Delete") image:nil identifier:@"Delete"
                 handler:^(UIAction *action) { strongify(self)
                     [self fileBrowserDelete:cell];
                 }

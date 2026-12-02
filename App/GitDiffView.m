@@ -1,3 +1,4 @@
+#import "DXLocalization.h"
 #import "GitDiffView.h"
 #import <WebKit/WebKit.h>
 #import <git2.h>
@@ -52,12 +53,14 @@ static NSString *DisplayPatchHeader(NSString *line) {
     [NSLayoutConstraint activateConstraints:@[[self.loading.centerXAnchor constraintEqualToAnchor:self.view.centerXAnchor],[self.loading.centerYAnchor constraintEqualToAnchor:self.view.centerYAnchor]]];
     [self.loading startAnimating];
     if(self.primary) {
-        NSString *symbol=[self.primaryLabel containsString:@"冲突"]?@"arrow.triangle.merge":@"arrow.uturn.backward";
+        NSString *symbol=self.conflict != nil?@"arrow.triangle.merge":@"arrow.uturn.backward";
         UIBarButtonItem *action=[[UIBarButtonItem alloc] initWithImage:[UIImage systemImageNamed:symbol] style:UIBarButtonItemStylePlain target:self action:@selector(apply)];
         action.accessibilityLabel=self.primaryLabel; self.navigationItem.rightBarButtonItem=action;
     }
     NSURL *root=[NSURL fileURLWithPath:NSBundle.mainBundle.resourcePath isDirectory:YES];
-    [self.web loadFileURL:[root URLByAppendingPathComponent:@"GitDiff/index.html"] allowingReadAccessToURL:root];
+    BOOL english = [NSBundle.mainBundle.preferredLocalizations.firstObject hasPrefix:@"en"];
+    NSString *page = english ? @"GitDiff/index.en.html" : @"GitDiff/index.html";
+    [self.web loadFileURL:[root URLByAppendingPathComponent:page] allowingReadAccessToURL:root];
 }
 - (void)apply { if(self.primary)self.primary(self); }
 - (void)webView:(WKWebView *)web didFinishNavigation:(WKNavigation *)navigation {
@@ -71,7 +74,8 @@ static NSString *DisplayPatchHeader(NSString *line) {
         if([line hasPrefix:@"@@ "])inHunk=YES;
         [lines addObject:inHunk?line:DisplayPatchHeader(line)];
     }
-    NSMutableDictionary *payload=[@{@"patch":[lines componentsJoinedByString:@"\n"],@"note":note,@"title":self.title?:@"差异审阅",@"compact":@(self.compact),@"dark":@(self.traitCollection.userInterfaceStyle==UIUserInterfaceStyleDark)} mutableCopy];
+    NSMutableDictionary *payload=[@{@"patch":[lines componentsJoinedByString:@"\n"],@"note":note,@"title":self.title?:DXText(@"差异审阅"),@"compact":@(self.compact),@"dark":@(self.traitCollection.userInterfaceStyle==UIUserInterfaceStyleDark)} mutableCopy];
+    if(self.comparisonKind)payload[@"comparisonKind"]=self.comparisonKind;
     if(self.conflict)payload[@"conflict"]=self.conflict;
     NSData *data=[NSJSONSerialization dataWithJSONObject:payload options:0 error:nil];
     NSString *json=[[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
@@ -92,7 +96,7 @@ static NSString *DisplayPatchHeader(NSString *line) {
         }
 #endif
 
-        if(error){UILabel *label=[UILabel new];label.text=@"差异预览加载失败，请返回后重试。";label.font=[UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];label.numberOfLines=0;label.frame=CGRectInset(self.view.bounds,24,80);[self.view addSubview:label];}
+        if(error){UILabel *label=[UILabel new];label.text=DXText(@"差异预览加载失败，请返回后重试。");label.font=[UIFont preferredFontForTextStyle:UIFontTextStyleFootnote];label.numberOfLines=0;label.frame=CGRectInset(self.view.bounds,24,80);[self.view addSubview:label];}
     }];
 }
 - (void)traitCollectionDidChange:(UITraitCollection *)previous {

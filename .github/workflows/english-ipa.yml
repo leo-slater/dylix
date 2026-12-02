@@ -1,0 +1,91 @@
+name: English IPA for review
+
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - 'english-*'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      TOOLCHAINS: com.apple.dt.toolchain.XcodeDefault
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Select an installed Xcode with a supported device SDK
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import os, pathlib, subprocess
+          choices = []
+          for xcode in pathlib.Path('/Applications').glob('Xcode*.app'):
+              developer = xcode / 'Contents/Developer'
+              env = dict(os.environ, DEVELOPER_DIR=str(developer))
+              result = subprocess.run(['xcrun', '--sdk', 'iphoneos', '--show-sdk-version'],
+                                      env=env, capture_output=True, text=True)
+              if result.returncode:
+                  continue
+              version = tuple(int(p) for p in result.stdout.strip().split('.'))
+              if version >= (26,):
+                  choices.append((version, 'beta' not in xcode.name.lower(), str(developer)))
+          if not choices:
+              raise SystemExit('Dylix needs an installed iOS 26 or later SDK. Check the runner image.')
+          selected = max(choices)
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              print('DEVELOPER_DIR=' + selected[2], file=output)
+          print('Selected', selected)
+          PY
+
+      - name: Prepare build tools and verify upstream dependencies
+        run: |
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          brew list --versions lld || brew install lld
+          echo "DYLIX_LLD=$(brew --prefix lld)/bin/ld.lld" >> "$GITHUB_ENV"
+          python3 -m venv "$RUNNER_TEMP/dylix-python"
+          "$RUNNER_TEMP/dylix-python/bin/pip" install meson ninja playwright
+          echo "$RUNNER_TEMP/dylix-python/bin" >> "$GITHUB_PATH"
+          rustup toolchain install stable --profile minimal
+          rustup target add --toolchain stable aarch64-apple-ios
+          python3 scripts/fetch_toolchain.py
+
+      - name: Test language resources and upstream contracts
+        run: |
+          python3 tests/EnglishLocalization.py
+          python3 -m playwright install chromium
+          python3 tests/EnglishRemoteBrowser.py
+          python3 tests/EnglishDiffBrowser.py
+          node tests/RemoteUndoModel.mjs
+          node tests/TerminalShortcutTests.cjs
+          python3 tests/BuildSDKTests.py
+          python3 tests/SigningProfilesRun.py
+          python3 scripts/test_persona_catalog.py
+          python3 scripts/test_developer_prompt.py
+          python3 scripts/build_git.py --platform macos
+          python3 scripts/test_git.py
+          python3 scripts/test_git_providers.py
+
+      - name: Build the device IPA and inspect the packaged resources
+        run: |
+          python3 scripts/build.py
+          python3 scripts/validate_english_ipa.py --stage build/device/TheosMobileCompiler.app --output build/review
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dylix-english-review-${{ github.sha }}
+          path: build/review/
+          if-no-files-found: error
+          retention-days: 14

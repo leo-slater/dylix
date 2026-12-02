@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitUserDefaultsViewController.h"
 #import "FLEXCompatibility.h"  // ✅ 添加兼容性头文件
 
@@ -138,12 +139,12 @@
                                                             preferredStyle:UIAlertControllerStyleAlert];
     
     // 复制按钮
-    UIAlertAction *copyAction = [UIAlertAction actionWithTitle:@"复制" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    UIAlertAction *copyAction = [UIAlertAction actionWithTitle:DXFlexText(@"复制", @"Copy") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [UIPasteboard generalPasteboard].string = [self stringValueForKey:key];
     }];
     
     // 删除按钮
-    UIAlertAction *deleteAction = [UIAlertAction actionWithTitle:@"删除" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+    UIAlertAction *deleteAction = [UIAlertAction actionWithTitle:DXFlexText(@"删除", @"Delete") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
         [[NSUserDefaults standardUserDefaults] removeObjectForKey:key];
         [[NSUserDefaults standardUserDefaults] synchronize];
         [self loadUserDefaults];
@@ -151,13 +152,13 @@
     
     // 编辑按钮 (仅限字符串和数字)
     if ([value isKindOfClass:[NSString class]] || [value isKindOfClass:[NSNumber class]]) {
-        UIAlertAction *editAction = [UIAlertAction actionWithTitle:@"编辑" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+        UIAlertAction *editAction = [UIAlertAction actionWithTitle:DXFlexText(@"编辑", @"Edit") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
             [self editValueForKey:key currentValue:value];
         }];
         [alert addAction:editAction];
     }
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
     
     [alert addAction:copyAction];
     [alert addAction:deleteAction];
@@ -176,7 +177,7 @@
         textField.placeholder = @"新值";
     }];
     
-    UIAlertAction *saveAction = [UIAlertAction actionWithTitle:@"保存" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    UIAlertAction *saveAction = [UIAlertAction actionWithTitle:DXFlexText(@"保存", @"Save") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         NSString *newValue = alert.textFields.firstObject.text;
         
         // 尝试保持原有类型
@@ -196,7 +197,7 @@
         [self loadUserDefaults];
     }];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
     
     [alert addAction:saveAction];
     [alert addAction:cancelAction];

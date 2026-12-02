@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXLookinHierarchyViewController.h"
 #import "FLEXLookinComparisonViewController.h"
 #import "FLEXCompatibility.h"
@@ -19,7 +20,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"Lookin 层次检查";
+    self.title = DXFlexText(@"Lookin 层次检查", @"Lookin hierarchy inspector");
     self.view.backgroundColor = FLEXSystemBackgroundColor;
     
     self.hierarchySnapshots = [NSMutableArray array];
@@ -55,16 +56,16 @@
     self.detailLabel = [[UILabel alloc] init];
     self.detailLabel.numberOfLines = 0;
     self.detailLabel.font = [UIFont monospacedSystemFontOfSize:12 weight:UIFontWeightRegular];
-    self.detailLabel.text = @"选择一个视图查看详情";
+    self.detailLabel.text = DXFlexText(@"选择一个视图查看详情", @"Select a view to see its details.");
     
     // 快照按钮
     self.snapshotButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.snapshotButton setTitle:@"保存快照" forState:UIControlStateNormal];
+    [self.snapshotButton setTitle:DXFlexText(@"保存快照", @"Save snapshot") forState:UIControlStateNormal];
     [self.snapshotButton addTarget:self action:@selector(saveSnapshot:) forControlEvents:UIControlEventTouchUpInside];
     
     // 对比按钮
     self.compareButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [self.compareButton setTitle:@"对比快照" forState:UIControlStateNormal];
+    [self.compareButton setTitle:DXFlexText(@"对比快照", @"Compare snapshots") forState:UIControlStateNormal];
     [self.compareButton addTarget:self action:@selector(compareSnapshot:) forControlEvents:UIControlEventTouchUpInside];
     
     [self.detailPanel addSubview:self.detailLabel];
@@ -121,7 +122,7 @@
 
 - (void)setupNavigationBar {
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] 
-                                             initWithTitle:@"开始检查"
+                                             initWithTitle:DXFlexText(@"开始检查", @"Start inspection")
                                              style:UIBarButtonItemStylePlain
                                              target:self
                                              action:@selector(toggleInspection:)];
@@ -132,10 +133,10 @@
 - (void)toggleInspection:(UIBarButtonItem *)button {
     if (self.inspector.isInspecting) {
         [self.inspector stopInspecting];
-        button.title = @"开始检查";
+        button.title = DXFlexText(@"开始检查", @"Start inspection");
     } else {
         [self.inspector startInspecting];
-        button.title = @"停止检查";
+        button.title = DXFlexText(@"停止检查", @"Stop inspection");
         [self refreshHierarchy];
     }
 }
@@ -161,20 +162,20 @@
     if (self.flattenedHierarchy) {
         [self.hierarchySnapshots addObject:[self.flattenedHierarchy copy]];
         
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"快照已保存" 
-                                                                       message:[NSString stringWithFormat:@"当前已有 %lu 个快照", (unsigned long)self.hierarchySnapshots.count]
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"快照已保存", @"Snapshot saved")
+                                                                       message:[NSString stringWithFormat:DXFlexText(@"当前已有 %lu 个快照", @"%lu snapshots saved"), (unsigned long)self.hierarchySnapshots.count]
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
     }
 }
 
 - (void)compareSnapshot:(UIButton *)button {
     if (self.hierarchySnapshots.count < 2) {
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"需要更多快照" 
-                                                                       message:@"至少需要两个快照才能进行比较"
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"需要更多快照", @"More snapshots needed")
+                                                                       message:DXFlexText(@"至少需要两个快照才能进行比较", @"Save at least two snapshots to compare them.")
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
         return;
     }
@@ -204,7 +205,7 @@
     
     // 严格边界检查
     if (indexPath.row >= self.flattenedHierarchy.count) {
-        cell.textLabel.text = @"⚠️ 索引越界";
+        cell.textLabel.text = DXFlexText(@"⚠️ 索引越界", @"⚠️ Index out of bounds");
         cell.textLabel.textColor = FLEXSystemRedColor;
         return cell;
     }

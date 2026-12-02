@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXWindowShortcuts.m
 //  FLEX
@@ -16,14 +17,14 @@
 
 + (instancetype)forObject:(UIView *)view {
     return [self forObject:view additionalRows:@[
-        [FLEXActionShortcut title:@"动画速度" subtitle:^NSString *(UIWindow *window) {
+        [FLEXActionShortcut title:DXFlexText(@"动画速度", @"Animation speed") subtitle:^NSString *(UIWindow *window) {
             return [NSString stringWithFormat:@"当前速度: %.2f", window.layer.speed];
         } selectionHandler:^(UIViewController *host, UIWindow *window) {
             [FLEXAlert makeAlert:^(FLEXAlert *make) {
                 make.title(@"更改动画速度");
                 make.message([NSString stringWithFormat:@"当前速度: %.2f", window.layer.speed]);
                 make.configuredTextField(^(UITextField * _Nonnull textField) {
-                    textField.placeholder = @"默认值: 1.0";
+                    textField.placeholder = DXFlexText(@"默认值: 1.0", @"Default: 1.0");
                     textField.keyboardType = UIKeyboardTypeDecimalPad;
                 });
                 

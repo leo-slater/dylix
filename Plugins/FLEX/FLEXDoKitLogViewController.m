@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitLogViewController.h"
 
 @interface FLEXDoKitLogViewController () <UITableViewDelegate, UITableViewDataSource, UISearchBarDelegate>
@@ -48,7 +49,7 @@
     
     // 清除按钮
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] 
-                                             initWithTitle:@"清除" 
+                                             initWithTitle:DXFlexText(@"清除", @"Clear")
                                              style:UIBarButtonItemStylePlain 
                                              target:self 
                                              action:@selector(clearLogs)];

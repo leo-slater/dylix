@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXObjectExplorerViewController.m
 //  Flipboard
@@ -401,7 +402,7 @@ static void FLEXInstallListCallbackHook(Class cls, SEL selector, IMP wrapper) {
                 UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"分享失败"
                                                                                  message:writeError.localizedDescription ?: @"报告写入失败"
                                                                           preferredStyle:UIAlertControllerStyleAlert];
-                [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+                [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
                 [self presentViewController:alert animated:YES completion:nil];
                 return;
             }
@@ -431,7 +432,7 @@ static void FLEXInstallListCallbackHook(Class cls, SEL selector, IMP wrapper) {
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"没有找到列表"
                                                                          message:@"当前对象附近没有可采集的 UICollectionView。"
                                                                   preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
         return;
     }
@@ -506,7 +507,7 @@ static void FLEXInstallListCallbackHook(Class cls, SEL selector, IMP wrapper) {
     if (!written) {
         [[FLEXManager sharedManager] showExplorer];
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"采集失败" message:error.localizedDescription ?: @"文件写入失败" preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
         return;
     }

@@ -1,0 +1,174 @@
+{
+  "index.html": {
+    "lang=\"zh-CN\"": [
+      1,
+      "lang=\"en\""
+    ],
+    "差异审阅": [
+      1,
+      "Diff review"
+    ],
+    "正在读取差异": [
+      1,
+      "Reading diff…"
+    ],
+    "比较视图": [
+      1,
+      "Comparison view"
+    ],
+    ">合并<": [
+      1,
+      ">Unified<"
+    ],
+    ">对照<": [
+      1,
+      ">Split<"
+    ],
+    "自动换行": [
+      2,
+      "Wrap lines"
+    ],
+    "上一个变更": [
+      1,
+      "Previous change"
+    ],
+    "下一个变更": [
+      1,
+      "Next change"
+    ],
+    "原始版本": [
+      1,
+      "Original"
+    ],
+    "修改后": [
+      1,
+      "After"
+    ],
+    "比较说明": [
+      1,
+      "Comparison notes"
+    ],
+    "代码差异": [
+      1,
+      "Code changes"
+    ],
+    "没有文本变更": [
+      1,
+      "No text changes"
+    ],
+    "当前比较范围内没有可显示的代码差异。": [
+      1,
+      "There are no code changes to display for this comparison."
+    ],
+    "合并视图": [
+      1,
+      "Unified view"
+    ],
+    "只读审阅": [
+      1,
+      "Read-only review"
+    ],
+    "本机 Git": [
+      1,
+      "Local Git"
+    ],
+    "src=\"review.js\"": [
+      1,
+      "src=\"review.en.js\""
+    ]
+  },
+  "review.js": {
+    "原始版本": [
+      1,
+      "Original"
+    ],
+    "当前工作区": [
+      1,
+      "Working tree"
+    ],
+    "修改前": [
+      1,
+      "Before"
+    ],
+    "修改后": [
+      1,
+      "After"
+    ],
+    "本地 · Ours": [
+      1,
+      "Local · Ours"
+    ],
+    "合入方 · Theirs": [
+      1,
+      "Incoming · Theirs"
+    ],
+    "当前内容": [
+      1,
+      "Current"
+    ],
+    "恢复后": [
+      1,
+      "After restore"
+    ],
+    "暂存区": [
+      1,
+      "Staging area"
+    ],
+    "所选版本": [
+      1,
+      "Selected revision"
+    ],
+    "存档": [
+      1,
+      "Snapshot"
+    ],
+    "此文件差异较大，请在编辑器中查看完整内容。": [
+      1,
+      "This diff is large. Open the file in the editor to see its full contents."
+    ],
+    "此文件差异较大": [
+      1,
+      "This diff is large."
+    ],
+    "大文件": [
+      1,
+      "Large file"
+    ],
+    "折叠文件差异": [
+      2,
+      "Collapse file diff"
+    ],
+    "展开文件差异": [
+      1,
+      "Expand file diff"
+    ],
+    "文件内容未变化（仅名称或属性变更）": [
+      1,
+      "File contents unchanged (name or attributes changed)"
+    ],
+    "空文件": [
+      1,
+      "Empty file"
+    ],
+    "二进制文件发生变化，请使用对应应用查看。": [
+      1,
+      "Binary file changed. Open it in its associated app to view it."
+    ],
+    " 个文件已更改": [
+      1,
+      " file(s) changed"
+    ],
+    "部分差异": [
+      1,
+      "Partial diff"
+    ],
+    "合并视图 · 双侧行号": [
+      1,
+      "Unified view · Both line numbers"
+    ],
+    "左右对照 · 同步滚动": [
+      1,
+      "Split view · Synchronized scrolling"
+    ]
+  }
+}

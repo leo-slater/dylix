@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitLogExportViewController.h"
 #import "FLEXCompatibility.h"
 #import "FLEXDoKitLogViewer.h"
@@ -106,13 +107,13 @@
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"导出成功" 
                                                                        message:[NSString stringWithFormat:@"日志已保存到:\n%@", filePath]
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
     } else {
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"导出失败" 
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"导出失败", @"Export Failed")
                                                                        message:error.localizedDescription
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
     }
 }

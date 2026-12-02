@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitVisualTools.h"
 
 @interface FLEXDoKitVisualTools ()
@@ -103,15 +104,15 @@
     NSString *hexColor = [NSString stringWithFormat:@"#%02X%02X%02X", 
                          (int)(red * 255), (int)(green * 255), (int)(blue * 255)];
     
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"颜色信息" 
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"颜色信息", @"Color details")
                                                                    message:[NSString stringWithFormat:@"RGB: (%.0f, %.0f, %.0f)\nHex: %@", red*255, green*255, blue*255, hexColor]
                                                             preferredStyle:UIAlertControllerStyleAlert];
     
-    UIAlertAction *copyAction = [UIAlertAction actionWithTitle:@"复制" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    UIAlertAction *copyAction = [UIAlertAction actionWithTitle:DXFlexText(@"复制", @"Copy") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [UIPasteboard generalPasteboard].string = hexColor;
     }];
     
-    UIAlertAction *closeAction = [UIAlertAction actionWithTitle:@"关闭" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
+    UIAlertAction *closeAction = [UIAlertAction actionWithTitle:DXFlexText(@"关闭", @"Close") style:UIAlertActionStyleCancel handler:^(UIAlertAction *action) {
         [self stopColorPicker];
     }];
     
@@ -125,7 +126,7 @@
 - (void)showColorPickerHUD {
     // 显示使用提示
     UILabel *hintLabel = [[UILabel alloc] init];
-    hintLabel.text = @"点击屏幕获取颜色\n双击退出";
+    hintLabel.text = DXFlexText(@"点击屏幕获取颜色\n双击退出", @"Tap the screen to sample a color.\nDouble-tap to exit.");
     hintLabel.numberOfLines = 2;
     hintLabel.textAlignment = NSTextAlignmentCenter;
     hintLabel.backgroundColor = [[UIColor blackColor] colorWithAlphaComponent:0.7];

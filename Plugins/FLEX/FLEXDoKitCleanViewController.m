@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitCleanViewController.h"
 
 @interface FLEXDoKitCleanViewController () <UITableViewDelegate, UITableViewDataSource>
@@ -85,12 +86,12 @@
 }
 
 - (void)cleanUserDefaults {
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"确认清理" 
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"确认清理", @"Confirm Cleanup")
                                                                    message:@"此操作将重置所有应用偏好设置，是否继续？"
                                                             preferredStyle:UIAlertControllerStyleAlert];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
-    UIAlertAction *confirmAction = [UIAlertAction actionWithTitle:@"确认" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *confirmAction = [UIAlertAction actionWithTitle:DXFlexText(@"确认", @"Confirm") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
         NSDictionary *defaults = [[NSUserDefaults standardUserDefaults] dictionaryRepresentation];
         for (NSString *key in defaults.allKeys) {
             [[NSUserDefaults standardUserDefaults] removeObjectForKey:key];
@@ -105,12 +106,12 @@
 }
 
 - (void)cleanKeychain {
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"确认清理" 
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"确认清理", @"Confirm Cleanup")
                                                                    message:@"此操作将清理钥匙串数据，可能影响登录状态，是否继续？"
                                                             preferredStyle:UIAlertControllerStyleAlert];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
-    UIAlertAction *confirmAction = [UIAlertAction actionWithTitle:@"确认" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *confirmAction = [UIAlertAction actionWithTitle:DXFlexText(@"确认", @"Confirm") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
         [self showSuccessAlert:@"Keychain清理完成"];
     }];
     
@@ -123,12 +124,12 @@
     NSArray *documentPaths = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES);
     NSString *documentDirectory = documentPaths.firstObject;
     
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"确认清理" 
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"确认清理", @"Confirm Cleanup")
                                                                    message:@"此操作将删除Documents目录所有文件，是否继续？"
                                                             preferredStyle:UIAlertControllerStyleAlert];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
-    UIAlertAction *confirmAction = [UIAlertAction actionWithTitle:@"确认" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *confirmAction = [UIAlertAction actionWithTitle:DXFlexText(@"确认", @"Confirm") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
         [self cleanDirectory:documentDirectory withName:@"Documents"];
     }];
     
@@ -162,7 +163,7 @@
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"清理成功" 
                                                                    message:message
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 
@@ -170,7 +171,7 @@
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"清理失败" 
                                                                    message:message
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 

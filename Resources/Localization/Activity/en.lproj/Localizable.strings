@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld 个会话处理中</key>
+	<string>%lld conversations in progress</string>
+	<key>AI 会话</key>
+	<string>AI conversation</string>
+	<key>已处理 %lld 步</key>
+	<string>Steps completed: %lld</string>
+</dict>
+</plist>

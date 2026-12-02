@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitCPUViewController.h"
 #import "FLEXCompatibility.h"  // ✅ 兼容性宏
 #import <mach/mach.h>
@@ -17,7 +18,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"CPU监控";
+    self.title = DXFlexText(@"CPU监控", @"CPU monitor");
     self.view.backgroundColor = FLEXSystemBackgroundColor;
     
     self.cpuHistory = [NSMutableArray new];
@@ -43,7 +44,7 @@
     self.statusLabel = [[UILabel alloc] init];
     self.statusLabel.font = [UIFont systemFontOfSize:16];
     self.statusLabel.textAlignment = NSTextAlignmentCenter;
-    self.statusLabel.text = @"正常";
+    self.statusLabel.text = DXFlexText(@"正常", @"Normal");
     self.statusLabel.textColor = FLEXSystemGreenColor;
     
     // CPU使用率进度条
@@ -58,7 +59,7 @@
     
     // 说明标签
     UILabel *descLabel = [[UILabel alloc] init];
-    descLabel.text = @"实时监控CPU使用率\n绿色: 正常(<30%) 橙色: 较高(30-70%) 红色: 过高(>70%)";
+    descLabel.text = DXFlexText(@"实时监控CPU使用率\n绿色: 正常(<30%) 橙色: 较高(30-70%) 红色: 过高(>70%)", @"Live CPU usage\nGreen: normal (<30%). Orange: elevated (30–70%). Red: high (>70%).");
     descLabel.numberOfLines = 0;
     descLabel.textAlignment = NSTextAlignmentCenter;
     descLabel.font = [UIFont systemFontOfSize:14];
@@ -129,17 +130,17 @@
         self.cpuLabel.textColor = FLEXSystemGreenColor;  // ✅ 现在已定义
         self.statusLabel.textColor = FLEXSystemGreenColor;  // ✅ 现在已定义
         self.cpuProgressView.progressTintColor = FLEXSystemGreenColor;  // ✅ 现在已定义
-        self.statusLabel.text = @"正常";
+        self.statusLabel.text = DXFlexText(@"正常", @"Normal");
     } else if (cpuUsage < 70) {
         self.cpuLabel.textColor = FLEXSystemOrangeColor;  // ✅ 现在已定义
         self.statusLabel.textColor = FLEXSystemOrangeColor;  // ✅ 现在已定义
         self.cpuProgressView.progressTintColor = FLEXSystemOrangeColor;  // ✅ 现在已定义
-        self.statusLabel.text = @"较高";
+        self.statusLabel.text = DXFlexText(@"较高", @"Elevated");
     } else {
         self.cpuLabel.textColor = FLEXSystemRedColor;  // ✅ 现在已定义
         self.statusLabel.textColor = FLEXSystemRedColor;  // ✅ 现在已定义
         self.cpuProgressView.progressTintColor = FLEXSystemRedColor;  // ✅ 现在已定义
-        self.statusLabel.text = @"过高";
+        self.statusLabel.text = DXFlexText(@"过高", @"High");
     }
 }
 
@@ -178,7 +179,7 @@
     if (!sender.on) {
         [self stopMonitoring];
         self.cpuLabel.text = @"--";
-        self.statusLabel.text = @"已停止";
+        self.statusLabel.text = DXFlexText(@"已停止", @"Stopped");
         self.cpuLabel.textColor = FLEXSystemGrayColor;
         self.statusLabel.textColor = FLEXSystemGrayColor;
         self.cpuProgressView.progress = 0;

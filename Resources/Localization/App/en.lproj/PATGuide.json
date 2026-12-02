@@ -1,0 +1,72 @@
+{
+  "title": "How to get a personal access token",
+  "reviewed": "2026-10-29",
+  "sections": [
+    {
+      "title": "Accounts, projects, and repositories",
+      "text": "An account authenticates you with a Git service. A repository stores project history. Global Git settings share your author identity and service accounts. Each project stores its own repository URL.\n\nFor example, Project A can use https://github.com/YOUR-ACCOUNT/ProjectA.git and Project B can use https://github.com/YOUR-ACCOUNT/ProjectB.git. One account can access several repositories. You can also bind different accounts to individual projects.\n\nCommit saves a version on your device. Push uploads it to this project’s remote. Adding credentials does not create a GitHub repository. Projects with the same remote URL point to the same repository.\n\nCreate the repository on GitHub or Gitee, copy its HTTPS URL, and enter it under Project → Source Control → Origin and Authentication. In project settings, inherit the service account or override it for this repository. Enable automatic push separately and confirm the repository and branch."
+    },
+    {
+      "title": "GitHub fine-grained tokens",
+      "text": "1. In GitHub, open Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token. The link below opens the creation page.\n\n2. Enter Dylix as the token name, choose an expiration date, and select the user or organization that owns the repository under Resource owner.\n\n3. Under Repository access, choose Only select repositories and select each repository you will use. Update the selection if you add another project later.\n\n4. Under Repository permissions, choose Contents: Read-only for clone or pull, or Read and write for pushing code. Metadata provides basic read access. Pushing changes to .github/workflows also requires Workflows write access. Ordinary source changes require no additional permissions.\n\n5. Generate and copy the complete token while it is visible. An organization may require administrator approval. A pending token must be approved before it can access private repositories.\n\n6. In Dylix, go to Settings → Git → Git Services and Accounts. Add https://github.com, your GitHub username, and the token. Set this account as the service default or bind it to a project.",
+      "links": [
+        {
+          "title": "Create a GitHub token",
+          "url": "https://github.com/settings/personal-access-tokens/new"
+        },
+        {
+          "title": "GitHub token documentation (Chinese)",
+          "url": "https://docs.github.com/zh/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+        }
+      ]
+    },
+    {
+      "title": "GitHub classic tokens",
+      "text": "Prefer a fine-grained token. If your collaborator role or organization policy prevents the access you need, consult GitHub’s guidance for Tokens (classic).\n\nFor public repositories, choose public_repo as needed. Private repository access usually requires repo. Classic scopes are broad. Choose only those you need. Editing Actions workflow files also requires workflow. Organizations with SSO may require token authorization.\n\nYour account must already have the required repository access. A token cannot grant additional membership permissions."
+    },
+    {
+      "title": "Gitee personal tokens",
+      "text": "1. In Gitee, open Settings → Personal Access Tokens and generate a token. Use your login username rather than a nickname or email address.\n\n2. Choose the projects scope for repository APIs, private repositories, and Git over HTTPS. Your account’s repository permissions still apply.\n\n3. In Dylix, open Settings → Git → Quick Setup, choose Gitee, and enter your identity, username, and token. Alternatively, add https://gitee.com under service accounts. Dylix stores the token in Keychain. Leaving it blank when editing retains the saved token.\n\n4. In the project, open Project Versions and Remote Repository → Remote Repository and Account → Select or Create Gitee Repository. Select an existing repository or create a new empty private repository in your account. Save a local version before uploading. Choose the remote separately for each project.\n\n5. You can also enter https://gitee.com/USERNAME/REPOSITORY.git manually and bind a Gitee account in project authentication. GitHub and Gitee credentials are stored separately and are never used across services.",
+      "links": [
+        {
+          "title": "Gitee personal token settings",
+          "url": "https://gitee.com/profile/personal_access_tokens"
+        },
+        {
+          "title": "Gitee API documentation",
+          "url": "https://gitee.com/api/v5/swagger#/getV5UserRepos"
+        },
+        {
+          "title": "Gitee authentication documentation",
+          "url": "https://gitee.com/api/v5/oauth_doc#/"
+        }
+      ]
+    },
+    {
+      "title": "GitLab tokens for Git over HTTPS",
+      "text": "1. In GitLab, open your avatar → Edit profile → Access → Personal access tokens. Some versions show User settings → Access tokens. For self-managed GitLab, use your own service domain.\n\n2. Create a token and set its name and expiration. If the Generate token menu offers Legacy token, you can choose it for Git over HTTPS repository scopes.\n\n3. Choose read_repository for clone and pull, or write_repository for pull and push. Routine Git operations do not require api.\n\n4. Copy the generated token. In Dylix, add an account using https://gitlab.com or your self-managed service URL, your GitLab username, and the token.\n\n5. Set the project’s GitLab HTTPS repository URL and select this service account.",
+      "links": [
+        {
+          "title": "GitLab.com token settings",
+          "url": "https://gitlab.com/-/user_settings/personal_access_tokens"
+        },
+        {
+          "title": "GitLab token documentation",
+          "url": "https://docs.gitlab.com/user/profile/personal_access_tokens/"
+        },
+        {
+          "title": "GitLab token scopes",
+          "url": "https://docs.gitlab.com/security/tokens/access_token_scopes/"
+        }
+      ]
+    },
+    {
+      "title": "Connect a project after saving",
+      "text": "1. Open Project → Source Control and initialize Git if necessary.\n\n2. Under Origin and Authentication, enter the project’s HTTPS URL, such as https://github.com/YOUR-ACCOUNT/MyTweak.git. When using a global service account you can omit the token here.\n\n3. Confirm the author identity and authentication source in the project’s Git settings. You can bind a specific account if one service has several.\n\n4. For a manual commit, stage files and enter a commit message. Enable automatic commits separately in Git settings. By default, both save locally.\n\n5. Confirm the repository and branch before pushing. If the remote already has commits, clone it before developing to retain its history. GitHub commonly uses main as the default branch."
+    },
+    {
+      "title": "Troubleshooting authentication",
+      "text": "• Check your account’s repository access, the repository URL, and the project’s account binding.\n• Check the token’s expiration, selected repositories, and Contents write or write_repository permission if pushing.\n• Check organization approval and SSO authorization.\n• After replacing a token, update it under Git Services and Accounts. Removing an account deletes its local Keychain token. Revoke remote access separately in GitHub, Gitee, or GitLab.\n\nEnter tokens only in credential fields. Keep them out of source files, repository URLs, commit messages, and logs. Dylix stores them in the local Keychain.\n\nThe upstream guide was reviewed against provider documentation on October 29, 2026. Provider interfaces may change. The links open a browser and some pages require sign-in."
+    }
+  ]
+}

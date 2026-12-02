@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXVisualToolsViewController.m
 //  FLEX
@@ -20,7 +21,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"视觉工具";
+    self.title = DXFlexText(@"视觉工具", @"Visual tools");
     self.toolsList = @[
         @{@"title": @"颜色拾取器", @"detail": @"拾取屏幕上的颜色"},
         @{@"title": @"对齐标尺", @"detail": @"测量UI元素的尺寸"}

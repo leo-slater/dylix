@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXArgumentInputFontView.m
 //  Flipboard
@@ -25,12 +26,12 @@
     if (self) {
         self.fontNameInput = [[FLEXArgumentInputFontsPickerView alloc] initWithArgumentTypeEncoding:FLEXEncodeClass(NSString)];
         self.fontNameInput.targetSize = FLEXArgumentInputViewSizeSmall;
-        self.fontNameInput.title = @"字体名称:";
+        self.fontNameInput.title = DXFlexText(@"字体名称:", @"Font name:");
         [self addSubview:self.fontNameInput];
         
         self.pointSizeInput = [FLEXArgumentInputViewFactory argumentInputViewForTypeEncoding:@encode(CGFloat)];
         self.pointSizeInput.targetSize = FLEXArgumentInputViewSizeSmall;
-        self.pointSizeInput.title = @"点大小:";
+        self.pointSizeInput.title = DXFlexText(@"点大小:", @"Point size:");
         [self addSubview:self.pointSizeInput];
     }
     return self;

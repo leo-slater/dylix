@@ -1,3 +1,4 @@
+#import "../DXLocalization.h"
 #import "../AI/Sandbox/TFAIISHRemote.h"
 #import "../AI/Actions/TFAISessionResources.h"
 #import "../AI/Providers/TFAIRegistry.h"
@@ -270,7 +271,7 @@ static NSString *DXFileDigest(NSString *path,NSError **error){
   }
   NSString *sid=args[@"sessionID"];NSMutableDictionary *session=sid.length?[TFAISessions loadSession:sid project:scope]:nil;
   if([action isEqual:@"ai_create"]){
-   NSMutableDictionary *created=[TFAISessions create:scope title:[args[@"name"] length]?[args[@"name"] substringToIndex:MIN(30,[args[@"name"] length])]:@"FLEX 新会话"];NSError *error=nil;
+   NSMutableDictionary *created=[TFAISessions create:scope title:[args[@"name"] length]?[args[@"name"] substringToIndex:MIN(30,[args[@"name"] length])]:DXText(@"FLEX 新会话")];NSError *error=nil;
    BOOL saved=[TFAISessions save:created project:scope error:&error];
    dispatch_async(self.queue,^{[self finish:job result:saved?created:nil error:saved?nil:(error?:DXError(@"建立会话失败"))];});return;
   }

@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitMockViewController.h"
 #import "FLEXCompatibility.h"
 #import "FLEXDoKitNetworkMonitor.h"
@@ -114,7 +115,7 @@
         textField.placeholder = @"响应数据 (JSON格式)";
     }];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
     UIAlertAction *addAction = [UIAlertAction actionWithTitle:@"添加" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         NSString *url = alert.textFields[0].text;
         NSString *responseData = alert.textFields[1].text;

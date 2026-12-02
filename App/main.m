@@ -1,3 +1,4 @@
+#import "DXLocalization.h"
 #import "DocumentPresentation.h"
 #import "AI/Resources/DXAppUpdate.h"
 #import "AI/Backup/DXBackup.h"
@@ -28,7 +29,7 @@
 #import "../Vendor/MBProgressHUD/MBProgressHUD.h"
 
 static void TMCLog(FILE *stream, const char *format, ...) {
- if(!stream)return;va_list args;va_start(args,format);char *buffer=NULL;int count=vasprintf(&buffer,format,args);va_end(args);NSString *message=count>=0?[[NSString alloc] initWithBytes:buffer length:(NSUInteger)count encoding:NSUTF8StringEncoding]:nil;free(buffer);if(!message)message=@"日志编码错误";
+ if(!stream)return;va_list args;va_start(args,format);char *buffer=NULL;int count=vasprintf(&buffer,format,args);va_end(args);NSString *message=count>=0?[[NSString alloc] initWithBytes:buffer length:(NSUInteger)count encoding:NSUTF8StringEncoding]:nil;free(buffer);if(!message)message=DXText(@"日志编码错误");
  NSDateFormatter *formatter=[NSDateFormatter new];formatter.locale=[NSLocale localeWithLocaleIdentifier:@"en_US_POSIX"];formatter.dateFormat=@"HH:mm:ss.SSS";NSString *stamp=[formatter stringFromDate:NSDate.date];[message enumerateSubstringsInRange:NSMakeRange(0,message.length) options:NSStringEnumerationByLines usingBlock:^(NSString *line,NSRange range,NSRange enclosing,BOOL *stop){fprintf(stream,"[%s] %s\n",stamp.UTF8String,line.UTF8String);}];fflush(stream);
 }
 
@@ -166,19 +167,19 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 @end
 @implementation TMCLocalFolders
 - (void)viewDidLoad{
- [super viewDidLoad];self.title=[self.directory isEqual:self.boundary]?@"Dylix 本机目录":self.directory.lastPathComponent;
- self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithTitle:@"打开" style:UIBarButtonItemStyleDone target:self action:@selector(choose)];self.navigationItem.rightBarButtonItem.accessibilityLabel=@"打开当前工程文件夹";
+ [super viewDidLoad];self.title=[self.directory isEqual:self.boundary]?DXText(@"Dylix 本机目录"):self.directory.lastPathComponent;
+ self.navigationItem.rightBarButtonItem=[[UIBarButtonItem alloc] initWithTitle:DXText(@"打开") style:UIBarButtonItemStyleDone target:self action:@selector(choose)];self.navigationItem.rightBarButtonItem.accessibilityLabel=DXText(@"打开当前工程文件夹");
  self.navigationItem.rightBarButtonItem.enabled=![self.directory isEqual:self.boundary];
  if([self.directory isEqual:self.boundary])self.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(cancel)];
  NSMutableArray *items=[NSMutableArray new];NSError *error=nil;
  NSArray *urls=[NSFileManager.defaultManager contentsOfDirectoryAtURL:[NSURL fileURLWithPath:self.directory] includingPropertiesForKeys:@[NSURLIsDirectoryKey,NSURLIsSymbolicLinkKey] options:NSDirectoryEnumerationSkipsHiddenFiles error:&error];
  for(NSURL *url in urls){NSDictionary *v=[url resourceValuesForKeys:@[NSURLIsDirectoryKey,NSURLIsSymbolicLinkKey] error:nil];NSString *name=url.lastPathComponent;if([v[NSURLIsSymbolicLinkKey] boolValue]||[name hasPrefix:@"Build-"]||[name hasPrefix:@"Snapshot-"])continue;[items addObject:@{@"name":name,@"directory":v[NSURLIsDirectoryKey]?:@NO}];}
  [items sortUsingComparator:^NSComparisonResult(NSDictionary *a,NSDictionary *b){if([a[@"directory"] boolValue]!=[b[@"directory"] boolValue])return [a[@"directory"] boolValue]?NSOrderedAscending:NSOrderedDescending;return [a[@"name"] localizedStandardCompare:b[@"name"]];}];self.entries=items;
- if(error||!items.count){UILabel *empty=[UILabel new];empty.text=error.localizedDescription?:@"此文件夹为空。请先在“文件”App 中复制工程到 Dylix。";empty.numberOfLines=0;empty.textAlignment=NSTextAlignmentCenter;empty.textColor=UIColor.secondaryLabelColor;self.tableView.backgroundView=empty;}
+ if(error||!items.count){UILabel *empty=[UILabel new];empty.text=error.localizedDescription?:DXText(@"此文件夹为空。请先在“文件”App 中复制工程到 Dylix。");empty.numberOfLines=0;empty.textAlignment=NSTextAlignmentCenter;empty.textColor=UIColor.secondaryLabelColor;self.tableView.backgroundView=empty;}
 }
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section{return @"进入工程文件夹，再点右上角“打开” · 本机直接读取";}
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section{return DXText(@"进入工程文件夹，再点右上角“打开” · 本机直接读取");}
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{return self.entries.count;}
-- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)index{NSDictionary *item=self.entries[index.row];BOOL directory=[item[@"directory"] boolValue];UITableViewCell *cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];cell.textLabel.text=item[@"name"];cell.textLabel.lineBreakMode=NSLineBreakByTruncatingMiddle;cell.imageView.image=[UIImage systemImageNamed:directory?@"folder":@"doc.text"];cell.imageView.tintColor=directory?UIColor.systemOrangeColor:UIColor.secondaryLabelColor;cell.accessoryType=directory?UITableViewCellAccessoryDisclosureIndicator:UITableViewCellAccessoryNone;cell.selectionStyle=directory?UITableViewCellSelectionStyleDefault:UITableViewCellSelectionStyleNone;cell.detailTextLabel.text=directory?@"点击进入":@"工程文件";return cell;}
+- (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)index{NSDictionary *item=self.entries[index.row];BOOL directory=[item[@"directory"] boolValue];UITableViewCell *cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];cell.textLabel.text=item[@"name"];cell.textLabel.lineBreakMode=NSLineBreakByTruncatingMiddle;cell.imageView.image=[UIImage systemImageNamed:directory?@"folder":@"doc.text"];cell.imageView.tintColor=directory?UIColor.systemOrangeColor:UIColor.secondaryLabelColor;cell.accessoryType=directory?UITableViewCellAccessoryDisclosureIndicator:UITableViewCellAccessoryNone;cell.selectionStyle=directory?UITableViewCellSelectionStyleDefault:UITableViewCellSelectionStyleNone;cell.detailTextLabel.text=directory?DXText(@"点击进入"):DXText(@"工程文件");return cell;}
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)index{[tableView deselectRowAtIndexPath:index animated:YES];NSDictionary *item=self.entries[index.row];if(![item[@"directory"] boolValue])return;TMCLocalFolders *next=[TMCLocalFolders new];next.directory=[self.directory stringByAppendingPathComponent:item[@"name"]];next.boundary=self.boundary;next.selected=self.selected;[self.navigationController pushViewController:next animated:YES];}
 - (void)choose{if([self.directory isEqual:self.boundary])return;if(self.selected)self.selected(self.directory);}
 - (void)cancel{[self dismissViewControllerAnimated:YES completion:nil];}
@@ -192,14 +193,14 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 @end
 @implementation TMCArchiveProjectList
 - (void)viewDidLoad {
-    [super viewDidLoad];self.title=[NSString stringWithFormat:@"选择工程（%lu）",(unsigned long)self.projects.count];
+    [super viewDidLoad];self.title=[NSString stringWithFormat:DXText(@"选择工程（%lu）"),(unsigned long)self.projects.count];
     self.navigationItem.leftBarButtonItem=[[UIBarButtonItem alloc] initWithBarButtonSystemItem:UIBarButtonSystemItemCancel target:self action:@selector(cancel)];
 }
-- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section{return @"压缩包中发现多个工程，选择一个导入";}
+- (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section{return DXText(@"压缩包中发现多个工程，选择一个导入");}
 - (NSInteger)tableView:(UITableView *)tableView numberOfRowsInSection:(NSInteger)section{return self.projects.count;}
 - (UITableViewCell *)tableView:(UITableView *)tableView cellForRowAtIndexPath:(NSIndexPath *)index {
     NSDictionary *project=self.projects[index.row];UITableViewCell *cell=[[UITableViewCell alloc] initWithStyle:UITableViewCellStyleSubtitle reuseIdentifier:nil];
-    cell.textLabel.text=project[@"name"];cell.detailTextLabel.text=[NSString stringWithFormat:@"%@ · %@ 个源码",project[@"relative"],project[@"sources"]];cell.detailTextLabel.numberOfLines=2;
+    cell.textLabel.text=project[@"name"];cell.detailTextLabel.text=[NSString stringWithFormat:DXText(@"%@ · %@ 个源码"),project[@"relative"],project[@"sources"]];cell.detailTextLabel.numberOfLines=2;
     cell.imageView.image=[UIImage systemImageNamed:@"folder"];cell.imageView.tintColor=UIColor.systemOrangeColor;cell.accessoryType=UITableViewCellAccessoryDisclosureIndicator;return cell;
 }
 - (void)tableView:(UITableView *)tableView didSelectRowAtIndexPath:(NSIndexPath *)index {
@@ -213,7 +214,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 @implementation CompilerController
 - (void)viewDidLoad {
     [super viewDidLoad];
-    self.title = @"本地编译验证";
+    self.title = DXText(@"本地编译验证");
     self.view.backgroundColor = UIColor.systemBackgroundColor;
     self.console = [[UITextView alloc] initWithFrame:self.view.bounds];
     self.console.autoresizingMask = UIViewAutoresizingFlexibleWidth | UIViewAutoresizingFlexibleHeight;
@@ -221,9 +222,9 @@ extern UIViewController *TMCStorageBackup258Regression(void);
     self.console.editable = NO;
     TMCEnableTextLinks(self.console);
     [self.view addSubview:self.console];
-    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"运行" style:UIBarButtonItemStylePlain target:self action:@selector(runProof)];
-    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:@"导入源码" style:UIBarButtonItemStylePlain target:self action:@selector(importSource)];
-    self.toolbarItems = @[[[UIBarButtonItem alloc] initWithTitle:@"导出结果" style:UIBarButtonItemStylePlain target:self action:@selector(exportResult)]];
+    self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:DXText(@"运行") style:UIBarButtonItemStylePlain target:self action:@selector(runProof)];
+    self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc] initWithTitle:DXText(@"导入源码") style:UIBarButtonItemStylePlain target:self action:@selector(importSource)];
+    self.toolbarItems = @[[[UIBarButtonItem alloc] initWithTitle:DXText(@"导出结果") style:UIBarButtonItemStylePlain target:self action:@selector(exportResult)]];
     self.navigationController.toolbarHidden = NO;
     NSString *documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
     NSArray *previous = [[NSFileManager.defaultManager contentsOfDirectoryAtPath:documents error:nil] sortedArrayUsingSelector:@selector(compare:)];
@@ -234,14 +235,14 @@ extern UIViewController *TMCStorageBackup258Regression(void);
         NSDate *date = [NSFileManager.defaultManager attributesOfItemAtPath:path error:nil][NSFileModificationDate];
         if (date && [date compare:latest] == NSOrderedDescending) { latest = date; self.lastBuild = path; }
     }
-    self.console.text = @"Dylix · 技术验证版\n\n导入多源码工程文件夹，或点击运行构建内置 Objective-C 样本。\n\n目标：arm64 · iOS 15+ · Rootless .deb\n所有构建步骤在 App 进程内执行。";
+    self.console.text = DXText(@"Dylix · 技术验证版\n\n导入多源码工程文件夹，或点击运行构建内置 Objective-C 样本。\n\n目标：arm64 · iOS 15+ · Rootless .deb\n所有构建步骤在 App 进程内执行。");
     NSString *savedSource = [NSUserDefaults.standardUserDefaults stringForKey:@"ImportedSourceRelativePath"];
     if (savedSource) {
         NSString *documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
         NSString *restored = [documents stringByAppendingPathComponent:savedSource];
         if ([NSFileManager.defaultManager fileExistsAtPath:restored]) {
             self.importedSource = restored;
-            self.console.text = [self.console.text stringByAppendingFormat:@"\n\n已恢复导入源码：%@", restored.lastPathComponent];
+            self.console.text = [self.console.text stringByAppendingFormat:DXText(@"\n\n已恢复导入源码：%@"), restored.lastPathComponent];
         }
     }
     NSString *savedProject = [NSUserDefaults.standardUserDefaults stringForKey:@"ImportedProject"];
@@ -288,20 +289,23 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 
 }
 - (void)showImportMessage:(NSString *)message {
+    [self showImportMessage:message imported:NO];
+}
+- (void)showImportMessage:(NSString *)message imported:(BOOL)imported {
 #if TARGET_OS_SIMULATOR
     if ([NSProcessInfo.processInfo.arguments containsObject:@"--test-project-path"]) {
         NSString *documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
-        [[NSJSONSerialization dataWithJSONObject:@{@"message":message ?: @"", @"imported":@([message hasPrefix:@"已导入"])} options:0 error:nil] writeToFile:[documents stringByAppendingPathComponent:@"TestImportResult.json"] atomically:YES];
+        [[NSJSONSerialization dataWithJSONObject:@{@"message":message ?: @"", @"imported":@(imported)} options:0 error:nil] writeToFile:[documents stringByAppendingPathComponent:@"TestImportResult.json"] atomically:YES];
     }
 #endif
     self.console.text = message;
-    if (self.importCompletion && [message hasPrefix:@"已导入"]) return;
+    if (self.importCompletion && imported) return;
     UIViewController *host=[self importHost];
     id<UIViewControllerTransitionCoordinator> transition=host.presentedViewController.transitionCoordinator?:host.transitionCoordinator;
-    if(transition&&[transition animateAlongsideTransition:nil completion:^(id<UIViewControllerTransitionCoordinatorContext> context){dispatch_async(dispatch_get_main_queue(),^{[self showImportMessage:message];});}])return;
-    if(host.presentedViewController){[host dismissViewControllerAnimated:YES completion:^{[self showImportMessage:message];}];return;}
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"导入结果" message:message preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+    if(transition&&[transition animateAlongsideTransition:nil completion:^(id<UIViewControllerTransitionCoordinatorContext> context){dispatch_async(dispatch_get_main_queue(),^{[self showImportMessage:message imported:imported];});}])return;
+    if(host.presentedViewController){[host dismissViewControllerAnimated:YES completion:^{[self showImportMessage:message imported:imported];}];return;}
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXText(@"导入结果") message:message preferredStyle:UIAlertControllerStyleAlert];
+    [alert addAction:[UIAlertAction actionWithTitle:DXText(@"知道了") style:UIAlertActionStyleDefault handler:nil]];
     [[self importHost] presentViewController:alert animated:YES completion:nil];
 }
 - (UIViewController *)importHost { return self.presentationHost ?: self; }
@@ -312,7 +316,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
     picker.allowsMultipleSelection=YES;
     picker.shouldShowFileExtensions=YES;
     picker.delegate=self;
-    picker.title=@"选择源码及配置文件";
+    picker.title=DXText(@"选择源码及配置文件");
     self.activePicker=picker;
     dispatch_async(dispatch_get_main_queue(), ^{[self presentPendingPicker];});
 }
@@ -322,7 +326,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
     // A generic type also exposes providers' unregistered .7z/.rar types.
     UIDocumentPickerViewController *picker=[[UIDocumentPickerViewController alloc] initForOpeningContentTypes:@[UTTypeItem] asCopy:YES];
     picker.allowsMultipleSelection=NO;picker.shouldShowFileExtensions=YES;picker.delegate=self;
-    picker.title=@"选择压缩包 · ZIP / 7z / RAR / TAR";self.activePicker=picker;
+    picker.title=DXText(@"选择压缩包 · ZIP / 7z / RAR / TAR");self.activePicker=picker;
     dispatch_async(dispatch_get_main_queue(),^{[self presentPendingPicker];});
 }
 - (void)presentPendingPicker {
@@ -353,11 +357,11 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 - (void)importSource {
     UIViewController *host=[self importHost];
     if(host.presentedViewController)return;
-    UIAlertController *menu=[UIAlertController alertControllerWithTitle:@"打开项目" message:nil preferredStyle:UIAlertControllerStyleActionSheet];
-    [menu addAction:[UIAlertAction actionWithTitle:@"从 ZIP / 压缩包导入" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[self openArchivePicker];}]];
-    [menu addAction:[UIAlertAction actionWithTitle:@"选择源码及配置文件" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[self openFilePicker];}]];
-    [menu addAction:[UIAlertAction actionWithTitle:@"从 App 内工程目录载入" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){dispatch_async(dispatch_get_main_queue(),^{[self loadDocumentsProject];});}]];
-    [menu addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+    UIAlertController *menu=[UIAlertController alertControllerWithTitle:DXText(@"打开项目") message:nil preferredStyle:UIAlertControllerStyleActionSheet];
+    [menu addAction:[UIAlertAction actionWithTitle:DXText(@"从 ZIP / 压缩包导入") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[self openArchivePicker];}]];
+    [menu addAction:[UIAlertAction actionWithTitle:DXText(@"选择源码及配置文件") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){[self openFilePicker];}]];
+    [menu addAction:[UIAlertAction actionWithTitle:DXText(@"从 App 内工程目录载入") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){dispatch_async(dispatch_get_main_queue(),^{[self loadDocumentsProject];});}]];
+    [menu addAction:[UIAlertAction actionWithTitle:DXText(@"取消") style:UIAlertActionStyleCancel handler:nil]];
     menu.popoverPresentationController.sourceView=host.view;
     menu.popoverPresentationController.sourceRect=CGRectMake(CGRectGetMidX(host.view.bounds),CGRectGetMidY(host.view.bounds),1,1);
     [host presentViewController:menu animated:YES completion:nil];
@@ -384,8 +388,8 @@ extern UIViewController *TMCStorageBackup258Regression(void);
     if(self.archiveHUD)return;
     UIView *view=[self importHost].navigationController.view?:[self importHost].view;
     MBProgressHUD *hud=[MBProgressHUD showHUDAddedTo:view animated:YES];self.archiveHUD=hud;
-    hud.removeFromSuperViewOnHide=YES;hud.label.font=[UIFont monospacedDigitSystemFontOfSize:12 weight:UIFontWeightMedium];hud.label.text=@"正在读取压缩包…";
-    [hud.button setTitle:@"取消" forState:UIControlStateNormal];[hud.button addTarget:self action:@selector(cancelArchive) forControlEvents:UIControlEventTouchUpInside];
+    hud.removeFromSuperViewOnHide=YES;hud.label.font=[UIFont monospacedDigitSystemFontOfSize:12 weight:UIFontWeightMedium];hud.label.text=DXText(@"正在读取压缩包…");
+    [hud.button setTitle:DXText(@"取消") forState:UIControlStateNormal];[hud.button addTarget:self action:@selector(cancelArchive) forControlEvents:UIControlEventTouchUpInside];
 }
 - (void)hideArchiveHUD {[self.archiveHUD hideAnimated:YES];self.archiveHUD=nil;}
 - (void)cleanupArchive {
@@ -411,7 +415,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
         if(scoped)[url stopAccessingSecurityScopedResource];error=error?:copyError;
         dispatch_async(dispatch_get_main_queue(),^{
             self.archiveWorkRoot=work;self.archiveInputPath=input;
-            if(error||self.archiveProgress.cancelled){self.importInProgress=NO;[self cleanupArchive];if(error)[self showImportMessage:error.localizedDescription];return;}
+            if(error||self.archiveProgress.cancelled){self.importInProgress=NO;[self cleanupArchive];if(error)[self showImportMessage:DXText(error.localizedDescription)];return;}
             [self expandArchiveWithPassword:nil];
         });
       });
@@ -427,7 +431,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
         NSError *error=nil;__block NSTimeInterval updated=0;
         BOOL ok=TMCExtractArchive([NSURL fileURLWithPath:input],[NSURL fileURLWithPath:expanded],password,progress,^(NSUInteger files,unsigned long long bytes){
             NSTimeInterval now=NSProcessInfo.processInfo.systemUptime;if(now-updated<.15)return;updated=now;
-            dispatch_async(dispatch_get_main_queue(),^{if(self.archiveProgress==progress)self.archiveHUD.label.text=[NSString stringWithFormat:@"%lu 个条目 · %@",(unsigned long)files,[NSByteCountFormatter stringFromByteCount:(long long)bytes countStyle:NSByteCountFormatterCountStyleFile]];});
+            dispatch_async(dispatch_get_main_queue(),^{if(self.archiveProgress==progress)self.archiveHUD.label.text=[NSString stringWithFormat:DXText(@"%lu 个条目 · %@"),(unsigned long)files,[NSByteCountFormatter stringFromByteCount:(long long)bytes countStyle:NSByteCountFormatterCountStyleFile]];});
         },&error);
         NSArray *projects=ok?TMCArchiveProjects(expanded,progress,&error):nil;
         dispatch_async(dispatch_get_main_queue(),^{
@@ -435,7 +439,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
             if(!projects){
                 [self hideArchiveHUD];
                 if([error.domain isEqual:@"TweakForgeArchive"]&&error.code==TMCArchivePassword){[self requestArchivePassword:password.length>0];return;}
-                self.importInProgress=NO;[self cleanupArchive];[self showImportMessage:error.localizedDescription?:@"压缩包识别失败"];return;
+                self.importInProgress=NO;[self cleanupArchive];[self showImportMessage:DXText(error.localizedDescription)?:DXText(@"压缩包识别失败")];return;
             }
             if(projects.count==1){[self importArchiveProject:projects.firstObject];return;}
             [self hideArchiveHUD];
@@ -448,28 +452,28 @@ extern UIViewController *TMCStorageBackup258Regression(void);
     });
 }
 - (void)requestArchivePassword:(BOOL)retry {
-    UIAlertController *alert=[UIAlertController alertControllerWithTitle:retry?@"请检查压缩包密码":@"压缩包需要密码" message:@"支持的加密格式将在本机使用此密码解压；密码不会保存。" preferredStyle:UIAlertControllerStyleAlert];
-    [alert addTextFieldWithConfigurationHandler:^(UITextField *field){field.secureTextEntry=YES;field.placeholder=@"压缩包密码";}];
-    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:^(UIAlertAction *action){self.importInProgress=NO;[self cleanupArchive];}]];
-    [alert addAction:[UIAlertAction actionWithTitle:@"解压" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){NSString *password=alert.textFields.firstObject.text?:@"";[self afterImportPresentation:^{[self expandArchiveWithPassword:password];}];}]];
+    UIAlertController *alert=[UIAlertController alertControllerWithTitle:retry?DXText(@"请检查压缩包密码"):DXText(@"压缩包需要密码") message:DXText(@"支持的加密格式将在本机使用此密码解压；密码不会保存。") preferredStyle:UIAlertControllerStyleAlert];
+    [alert addTextFieldWithConfigurationHandler:^(UITextField *field){field.secureTextEntry=YES;field.placeholder=DXText(@"压缩包密码");}];
+    [alert addAction:[UIAlertAction actionWithTitle:DXText(@"取消") style:UIAlertActionStyleCancel handler:^(UIAlertAction *action){self.importInProgress=NO;[self cleanupArchive];}]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXText(@"解压") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action){NSString *password=alert.textFields.firstObject.text?:@"";[self afterImportPresentation:^{[self expandArchiveWithPassword:password];}];}]];
     [[self importHost] presentViewController:alert animated:YES completion:nil];
 }
 - (void)importArchiveProject:(NSDictionary *)project {
     NSString *name=project[@"name"];
     if([project[@"relative"] isEqual:@"压缩包根目录"]){name=self.archiveInputPath.lastPathComponent.stringByDeletingPathExtension;for(NSString *suffix in @[@"tar",@"tgz",@"tbz2",@"txz"])if([name.pathExtension.lowercaseString isEqual:suffix])name=name.stringByDeletingPathExtension;}
     self.archiveProjectName=name;
-    [self showArchiveHUD];self.archiveHUD.label.text=@"正在导入工程…";self.archiveHUD.button.hidden=YES;
+    [self showArchiveHUD];self.archiveHUD.label.text=DXText(@"正在导入工程…");self.archiveHUD.button.hidden=YES;
     self.importInProgress=NO;
     [self importURLs:@[[NSURL fileURLWithPath:project[@"root"] isDirectory:YES]]];
 }
 - (void)importURLs:(NSArray<NSURL *> *)urls {
-    if(!urls.count){[self showImportMessage:@"没有选中的文件或目录。"];return;}
+    if(!urls.count){[self showImportMessage:DXText(@"没有选中的文件或目录。")];return;}
     if(self.importInProgress)return;
     self.importInProgress=YES;
     NSString *projectName=self.archiveProjectName?:urls.firstObject.lastPathComponent.stringByDeletingPathExtension;
     NSMutableArray<NSURL *> *scoped=[NSMutableArray new];
     for(NSURL *url in urls){BOOL granted=[url startAccessingSecurityScopedResource];if(granted)[scoped addObject:url];}
-    self.console.text = @"正在复制工程文件…";
+    self.console.text = DXText(@"正在复制工程文件…");
     self.navigationItem.leftBarButtonItem.enabled = NO;
     self.navigationItem.rightBarButtonItem.enabled = NO;
     dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED, 0), ^{
@@ -482,7 +486,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
             [coordinator coordinateReadingItemAtURL:url options:NSFileCoordinatorReadingWithoutChanges error:&coordinationError byAccessor:^(NSURL *readURL) {
                 BOOL directory = NO;
                 [NSFileManager.defaultManager fileExistsAtPath:readURL.path isDirectory:&directory];
-                if(directory&&urls.count!=1){copyError=[NSError errorWithDomain:@"TweakForgeImport" code:2 userInfo:@{NSLocalizedDescriptionKey:@"工程文件夹每次仅支持一个；源码文件支持多选。"}];return;}
+                if(directory&&urls.count!=1){copyError=[NSError errorWithDomain:@"TweakForgeImport" code:2 userInfo:@{NSLocalizedDescriptionKey:DXText(@"工程文件夹每次仅支持一个；源码文件支持多选。")}];return;}
                 if (directory && urls.count == 1) [NSFileManager.defaultManager copyItemAtPath:readURL.path toPath:dest error:&copyError];
                 else {
                     if (![NSFileManager.defaultManager createDirectoryAtPath:dest withIntermediateDirectories:YES attributes:nil error:&copyError]) return;
@@ -509,18 +513,18 @@ extern UIViewController *TMCStorageBackup258Regression(void);
             [self cleanupArchive];
             self.navigationItem.leftBarButtonItem.enabled = YES;
             self.navigationItem.rightBarButtonItem.enabled = YES;
-            if (copyError) { [NSFileManager.defaultManager removeItemAtPath:dest error:nil];[self showImportMessage:[@"导入出错：" stringByAppendingString:copyError.localizedDescription]]; return; }
+            if (copyError) { [NSFileManager.defaultManager removeItemAtPath:dest error:nil];[self showImportMessage:[DXText(@"导入出错：") stringByAppendingString:copyError.localizedDescription]]; return; }
             NSUInteger logosCount = 0;
             for (NSString *name in sources) if ([name.pathExtension.lowercaseString isEqualToString:@"xm"]) logosCount++;
-            if (!configuredSources.count) { [NSFileManager.defaultManager removeItemAtPath:dest error:nil];[self showImportMessage:@"没有找到可编译的源码，请检查 MobileCompiler.json 中的 sources 配置。"]; return; }
+            if (!configuredSources.count) { [NSFileManager.defaultManager removeItemAtPath:dest error:nil];[self showImportMessage:DXText(@"没有找到可编译的源码，请检查 MobileCompiler.json 中的 sources 配置。")]; return; }
             [sources sortUsingSelector:@selector(compare:)];
             self.importedSource = configuredSources.firstObject;
             self.importedProject = dest;
             [NSUserDefaults.standardUserDefaults setObject:dest.lastPathComponent forKey:@"ImportedProject"];
             [NSUserDefaults.standardUserDefaults setObject:[self.importedSource substringFromIndex:documents.length + 1] forKey:@"ImportedSourceRelativePath"];
             BOOL control = [files containsObject:@"control"];
-            NSString *metadata = (control && plists.count == 1) ? @"将使用导入的 control 和过滤 plist。" : @"未同时提供 control 与过滤 plist，运行时将提示补齐；仅源码测试可使用默认测试元数据。";
-            [self showImportMessage:[NSString stringWithFormat:@"已导入 %lu 个源码：%@\n%@\n%@", (unsigned long)configuredSources.count, [config[@"name"] isKindOfClass:NSString.class] ? config[@"name"] : [sources componentsJoinedByString:@", "], metadata, self.hasBuilt ? @"已有构建正在执行。" : @"点击运行开始本机构建。"]];
+            NSString *metadata = (control && plists.count == 1) ? DXText(@"将使用导入的 control 和过滤 plist。") : DXText(@"未同时提供 control 与过滤 plist，运行时将提示补齐；仅源码测试可使用默认测试元数据。");
+            [self showImportMessage:[NSString stringWithFormat:DXText(@"已导入 %lu 个源码：%@\n%@\n%@"), (unsigned long)configuredSources.count, [config[@"name"] isKindOfClass:NSString.class] ? config[@"name"] : [sources componentsJoinedByString:@", "], metadata, self.hasBuilt ? DXText(@"已有构建正在执行。") : DXText(@"点击运行开始本机构建。")] imported:YES];
             if(self.importCompletion){self.pendingImportedProject=dest;[self finishPendingImport];}
             if ([NSProcessInfo.processInfo.arguments containsObject:@"--self-test-project"]) [self runProof];
         });
@@ -551,8 +555,8 @@ extern UIViewController *TMCStorageBackup258Regression(void);
         if (path && [NSFileManager.defaultManager fileExistsAtPath:path]) [files addObject:[NSURL fileURLWithPath:path]];
     }
     if (files.count == 0) {
-        UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"暂无可导出文件" message:@"请先点击运行。构建完成后，这里会打开系统分享菜单，可保存结果或日志到“文件”。" preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];
+        UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXText(@"暂无可导出文件") message:DXText(@"请先点击运行。构建完成后，这里会打开系统分享菜单，可保存结果或日志到“文件”。") preferredStyle:UIAlertControllerStyleAlert];
+        [alert addAction:[UIAlertAction actionWithTitle:DXText(@"知道了") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
         return;
     }
@@ -562,21 +566,21 @@ extern UIViewController *TMCStorageBackup258Regression(void);
 }
 - (void)runProof {
     if (TMCBuildRunning) {
-        self.console.text = @"已有构建正在执行，请等待当前任务完成。";
+        self.console.text = DXText(@"已有构建正在执行，请等待当前任务完成。");
         return;
     }
     self.cancelRequested=NO;TMCBuildRunning = YES;
     self.hasBuilt = YES;
     self.lastPackage = nil;
     TFScreenAwakeSet(@"build",YES);
-    self.console.text = @"执行 IPA 内嵌编译器…\n";
+    self.console.text = DXText(@"执行 IPA 内嵌编译器…\n");
     self.navigationItem.rightBarButtonItem.enabled = NO;
     self.navigationItem.leftBarButtonItem.enabled = NO;
     ((UIBarButtonItem *)self.toolbarItems.firstObject).enabled = NO;
     NSString *documents = NSSearchPathForDirectoriesInDomains(NSDocumentDirectory, NSUserDomainMask, YES).firstObject;
     self.lastBuild = [documents stringByAppendingPathComponent:[@"Build-" stringByAppendingString:NSUUID.UUID.UUIDString]];
     NSString *build = self.lastBuild;
-    NSError *directoryError=nil;if(![NSFileManager.defaultManager createDirectoryAtPath:build withIntermediateDirectories:YES attributes:nil error:&directoryError]){self.hasBuilt=NO;TMCBuildRunning=NO;TFScreenAwakeSet(@"build",NO);self.console.text=[@"创建构建目录失败：" stringByAppendingString:directoryError.localizedDescription];if(self.buildCompletion)self.buildCompletion(NO);return;}
+    NSError *directoryError=nil;if(![NSFileManager.defaultManager createDirectoryAtPath:build withIntermediateDirectories:YES attributes:nil error:&directoryError]){self.hasBuilt=NO;TMCBuildRunning=NO;TFScreenAwakeSet(@"build",NO);self.console.text=[DXText(@"创建构建目录失败：") stringByAppendingString:directoryError.localizedDescription];if(self.buildCompletion)self.buildCompletion(NO);return;}
     NSDictionary *running=@{@"startedAt":@(NSDate.date.timeIntervalSince1970)};[[NSJSONSerialization dataWithJSONObject:running options:0 error:nil] writeToFile:[build stringByAppendingPathComponent:@".build-in-progress.json"] atomically:YES];
     TMCDocumentHide(build);
     NSString *globalDebPattern=[NSUserDefaults.standardUserDefaults stringForKey:@"StudioOutputPattern-deb"]?:TMCDefaultOutputPattern(@"deb");
@@ -646,7 +650,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
                 fflush(log); dispatch_async(dispatch_get_main_queue(), ^{
                 self.hasBuilt = NO; TMCBuildRunning = NO;
                 if (self.buildCompletion) self.buildCompletion(NO);
-                self.console.text = @"Logos 执行失败，请点击导出结果，保存 build.log 以便排查。";
+                self.console.text = DXText(@"Logos 执行失败，请点击导出结果，保存 build.log 以便排查。");
                 TFScreenAwakeSet(@"build",NO);
                 self.navigationItem.leftBarButtonItem.enabled = YES;
                 ((UIBarButtonItem *)self.toolbarItems.firstObject).enabled = YES;
@@ -664,7 +668,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
             NSDictionary *failure=@{@"success":@NO,@"execution":@"embedded iOS frameworks",@"error":sdkError.localizedDescription?:@"SDK preparation failed",@"commands":@[],@"startedAt":@(startedAt),@"finishedAt":@(NSDate.date.timeIntervalSince1970)};
             [[NSJSONSerialization dataWithJSONObject:failure options:NSJSONWritingPrettyPrinted error:nil] writeToFile:[build stringByAppendingPathComponent:@"report.json"] atomically:YES];
             fclose(input);fclose(log);
-            dispatch_async(dispatch_get_main_queue(), ^{self.hasBuilt=NO;TMCBuildRunning=NO;TFScreenAwakeSet(@"build",NO);self.navigationItem.leftBarButtonItem.enabled=YES;self.navigationItem.rightBarButtonItem.enabled=YES;((UIBarButtonItem *)self.toolbarItems.firstObject).enabled=YES;self.console.text=sdkError.localizedDescription;if(self.buildCompletion)self.buildCompletion(NO);});return;
+            dispatch_async(dispatch_get_main_queue(), ^{self.hasBuilt=NO;TMCBuildRunning=NO;TFScreenAwakeSet(@"build",NO);self.navigationItem.leftBarButtonItem.enabled=YES;self.navigationItem.rightBarButtonItem.enabled=YES;((UIBarButtonItem *)self.toolbarItems.firstObject).enabled=YES;self.console.text=DXText(sdkError.localizedDescription);if(self.buildCompletion)self.buildCompletion(NO);});return;
         }
         TMCLog(log,"SDK=%s; deployment target=%s; embedded Clang/LLD 14\n",sdkVersion.UTF8String,minimum.UTF8String);
         NSString *headers = [NSBundle.mainBundle.bundlePath stringByAppendingPathComponent:@"ClangInclude"];
@@ -687,7 +691,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
             TMCLog(log,"output naming error: %s\n",namingError.localizedDescription.UTF8String);TMCLog(log,"BUILD FAILED — output naming; duration=%.2fs\n",NSProcessInfo.processInfo.systemUptime-startedUptime);fflush(log);fclose(input);fclose(log);
             NSDictionary *failure=@{@"execution":@"embedded iOS frameworks",@"success":@NO,@"commands":@[],@"outputNamingError":namingError.localizedDescription?:@"文件名模板有误",@"startedAt":@(startedAt),@"finishedAt":@(NSDate.date.timeIntervalSince1970),@"durationSeconds":@(NSProcessInfo.processInfo.systemUptime-startedUptime)};
             [[NSJSONSerialization dataWithJSONObject:failure options:NSJSONWritingPrettyPrinted error:nil] writeToFile:[build stringByAppendingPathComponent:@"report.json"] atomically:YES];
-            dispatch_async(dispatch_get_main_queue(),^{self.hasBuilt=NO;TMCBuildRunning=NO;TFScreenAwakeSet(@"build",NO);self.console.text=namingError.localizedDescription;self.navigationItem.rightBarButtonItem.enabled=YES;self.navigationItem.leftBarButtonItem.enabled=YES;((UIBarButtonItem *)self.toolbarItems.firstObject).enabled=YES;if(self.buildCompletion)self.buildCompletion(NO);});return;
+            dispatch_async(dispatch_get_main_queue(),^{self.hasBuilt=NO;TMCBuildRunning=NO;TFScreenAwakeSet(@"build",NO);self.console.text=DXText(namingError.localizedDescription);self.navigationItem.rightBarButtonItem.enabled=YES;self.navigationItem.leftBarButtonItem.enabled=YES;((UIBarButtonItem *)self.toolbarItems.firstObject).enabled=YES;if(self.buildCompletion)self.buildCompletion(NO);});return;
         }
         TMCLog(log,"metadata: %s; internal product: %s; output dylib: %s; output deb: %s\n",customMetadata?"project control/plist":"default test metadata (com.example.target)",tweakName.UTF8String,dylibName.UTF8String,debName.UTF8String);
         TMCLog(log,"package scheme=%s; CPU=%s; package enabled=%s\n",packageScheme.UTF8String,cpu.UTF8String,[config[@"package"] isEqual:@NO]?"no":"yes");
@@ -752,7 +756,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
             if(self.cancelRequested){compileFailed=YES;TMCLog(log,"BUILD CANCELLED at command boundary\n");break;}
             if ([arguments.firstObject isEqualToString:@"ld64.lld"] && compileFailed) break;
             NSUInteger progress = results.count;
-            NSString *label = progress < compileSources.count ? [NSString stringWithFormat:@"编译 %lu/%lu：%@", (unsigned long)progress + 1, (unsigned long)compileSources.count, compileSources[progress]] : @"正在链接所有对象…";
+            NSString *label = progress < compileSources.count ? [NSString stringWithFormat:DXText(@"编译 %lu/%lu：%@"), (unsigned long)progress + 1, (unsigned long)compileSources.count, compileSources[progress]] : DXText(@"正在链接所有对象…");
             dispatch_async(dispatch_get_main_queue(), ^{ self.console.text = label;if(self.buildProgress)self.buildProgress(label,(double)progress/MAX(1,commands.count)); });
             NSString *command = [arguments componentsJoinedByString:@" "];
             TMCLog(log, "\n$ %s\n", command.UTF8String); fflush(log);
@@ -811,7 +815,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
             if(dylib&&[scheme isEqual:packageScheme])[namedArtifacts addObject:variantDylib];NSData *deb=nil;
             if(!customMetadata)deb=TMCDebPackageForProject(dylib,tweakName,@"com.example.target",scheme,projectDirectory,config,&error);
             else if(hasControl&&projectPlists.count==1){NSString *control=[NSString stringWithContentsOfFile:controlPath encoding:NSUTF8StringEncoding error:&error];NSData *filter=[NSData dataWithContentsOfFile:[projectDirectory stringByAppendingPathComponent:projectPlists.firstObject] options:0 error:&error];if(control&&filter){NSString *adjusted=TMCControlForScheme(control,scheme);deb=TMCDebPackageWithResources(dylib,tweakName,filter,adjusted,projectDirectory,scheme,config,&error);[adjusted writeToFile:[build stringByAppendingPathComponent:multipleSchemes?[@"control-" stringByAppendingString:scheme]:@"control"] atomically:YES encoding:NSUTF8StringEncoding error:nil];[filter writeToFile:[build stringByAppendingPathComponent:@"filter.plist"] atomically:YES];}}
-            else error=[NSError errorWithDomain:@"Compiler" code:5 userInfo:@{NSLocalizedDescriptionKey:@"请在项目设置填写目标 Bundle ID，并保存 control 和过滤 plist 后构建。"}];
+            else error=[NSError errorWithDomain:@"Compiler" code:5 userInfo:@{NSLocalizedDescriptionKey:DXText(@"请在项目设置填写目标 Bundle ID，并保存 control 和过滤 plist 后构建。")}];
             NSString *path=[build stringByAppendingPathComponent:variantDeb];BOOL success=deb&&[deb writeToFile:path options:NSDataWritingAtomic error:&error];[variantReports addObject:@{@"scheme":scheme,@"success":@(success),@"dylib":variantDylib,@"deb":variantDeb,@"signatureVerified":@YES}];
             if(success){self.lastPackage=path;NSDictionary *entry=@{@"name":variantDeb,@"bytes":@(deb.length),@"scheme":scheme};[packages addObject:entry];[namedArtifacts addObject:variantDeb];TMCLog(log,"Debian package generated: %s (%lu bytes)\n",path.UTF8String,(unsigned long)deb.length);}
             else{allPassed=NO;report[@"packageError"]=error.localizedDescription?:@"打包失败";TMCLog(log,"package error: %s\n",[report[@"packageError"] UTF8String]);break;}
@@ -850,7 +854,7 @@ extern UIViewController *TMCStorageBackup258Regression(void);
         TMCDocumentPublishBuild(documents,build,nil);
         dispatch_async(dispatch_get_main_queue(), ^{
             TFScreenAwakeSet(@"build",NO);
-            self.console.text = [NSString stringWithFormat:@"%@ · %lu 个源码\n日志与产物已保存，可导出完整文件。", [report[@"success"] boolValue] ? @"构建成功" : @"构建失败", (unsigned long)projectSources.count];
+            self.console.text = [NSString stringWithFormat:DXText(@"%@ · %lu 个源码\n日志与产物已保存，可导出完整文件。"), [report[@"success"] boolValue] ? DXText(@"构建成功") : DXText(@"构建失败"), (unsigned long)projectSources.count];
             self.navigationItem.rightBarButtonItem.enabled = YES;
             self.navigationItem.leftBarButtonItem.enabled = YES;
             ((UIBarButtonItem *)self.toolbarItems.firstObject).enabled = YES;
@@ -916,12 +920,12 @@ extern UIViewController *TMCStorageBackup258Regression(void);
     // Return to UIKit immediately: large restores must not trigger the launch watchdog.
     NSAssert(self.window.windowScene, @"A connected UIWindowScene is required before startup");
     UIViewController *loading=[UIViewController new];loading.view.backgroundColor=UIColor.systemBackgroundColor;
-    UILabel *label=[UILabel new];label.text=@"正在恢复 Dylix 数据，请勿关闭应用";label.font=[UIFont preferredFontForTextStyle:UIFontTextStyleBody];label.translatesAutoresizingMaskIntoConstraints=NO;
+    UILabel *label=[UILabel new];label.text=DXText(@"正在恢复 Dylix 数据，请勿关闭应用");label.font=[UIFont preferredFontForTextStyle:UIFontTextStyleBody];label.translatesAutoresizingMaskIntoConstraints=NO;
     UIActivityIndicatorView *spinner=[[UIActivityIndicatorView alloc]initWithActivityIndicatorStyle:UIActivityIndicatorViewStyleMedium];spinner.translatesAutoresizingMaskIntoConstraints=NO;[spinner startAnimating];
     [loading.view addSubview:label];[loading.view addSubview:spinner];
     [NSLayoutConstraint activateConstraints:@[[label.centerXAnchor constraintEqualToAnchor:loading.view.centerXAnchor],[label.centerYAnchor constraintEqualToAnchor:loading.view.centerYAnchor],[spinner.centerXAnchor constraintEqualToAnchor:loading.view.centerXAnchor],[spinner.bottomAnchor constraintEqualToAnchor:label.topAnchor constant:-20]]];
     self.window.rootViewController=loading;[self.window makeKeyAndVisible];
-    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{NSError *error=nil;DXBackupApplyPending(NSHomeDirectory(),&error);dispatch_async(dispatch_get_main_queue(),^{self.restoringData=NO;NSMutableDictionary *launch=[options mutableCopy]?:[NSMutableDictionary new];if(self.pendingRestoreURL)launch[UIApplicationLaunchOptionsURLKey]=self.pendingRestoreURL;self.pendingRestoreURL=nil;[self finishLaunching:launch];if(error){UIAlertController *alert=[UIAlertController alertControllerWithTitle:@"数据恢复未完成" message:error.localizedDescription preferredStyle:UIAlertControllerStyleAlert];[alert addAction:[UIAlertAction actionWithTitle:@"知道了" style:UIAlertActionStyleDefault handler:nil]];[self.window.rootViewController presentViewController:alert animated:YES completion:nil];}});});
+    dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{NSError *error=nil;DXBackupApplyPending(NSHomeDirectory(),&error);dispatch_async(dispatch_get_main_queue(),^{self.restoringData=NO;NSMutableDictionary *launch=[options mutableCopy]?:[NSMutableDictionary new];if(self.pendingRestoreURL)launch[UIApplicationLaunchOptionsURLKey]=self.pendingRestoreURL;self.pendingRestoreURL=nil;[self finishLaunching:launch];if(error){UIAlertController *alert=[UIAlertController alertControllerWithTitle:DXText(@"数据恢复未完成") message:error.localizedDescription preferredStyle:UIAlertControllerStyleAlert];[alert addAction:[UIAlertAction actionWithTitle:DXText(@"知道了") style:UIAlertActionStyleDefault handler:nil]];[self.window.rootViewController presentViewController:alert animated:YES completion:nil];}});});
     return YES;
 }
 - (BOOL)finishLaunching:(NSDictionary *)options {

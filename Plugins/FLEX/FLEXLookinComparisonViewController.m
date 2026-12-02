@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXLookinComparisonViewController.h"
 
 @interface FLEXLookinComparisonViewController () <UITableViewDataSource, UITableViewDelegate>
@@ -11,7 +12,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"层次比较";
+    self.title = DXFlexText(@"层次比较", @"Compare view hierarchies");
     self.view.backgroundColor = [UIColor systemBackgroundColor];
     
     [self setupUI];
@@ -182,9 +183,9 @@
 
 - (NSString *)tableView:(UITableView *)tableView titleForHeaderInSection:(NSInteger)section {
     if (self.comparisonResults.count == 0) {
-        return @"没有发现差异";
+        return DXFlexText(@"没有发现差异", @"No differences found");
     }
-    return [NSString stringWithFormat:@"发现 %lu 个差异", (unsigned long)self.comparisonResults.count];
+    return [NSString stringWithFormat:DXFlexText(@"发现 %lu 个差异", @"Found %lu differences"), (unsigned long)self.comparisonResults.count];
 }
 
 #pragma mark - UITableViewDelegate
@@ -212,10 +213,10 @@
         [detail appendFormat:@"Hidden: %@\n", baseNode.hidden ? @"是" : @"否"];
     }
     
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"视图详情" 
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"视图详情", @"View details")
                                                                    message:detail
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 

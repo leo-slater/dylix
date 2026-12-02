@@ -9,12 +9,12 @@ function conflictPatch(item){
  return `diff --git a/${name} b/${name}\n--- a/${name}\n+++ b/${name}\n@@ -${ours.length?1:0},${ours.length} +${theirs.length?1:0},${theirs.length} @@\n`+ours.map(x=>'-'+x+'\n').join('')+theirs.map(x=>'+'+x+'\n').join('');
 }
 function versionLabels(){
- let old='原始版本', next='当前工作区';const note=payload.note||'';
+ let old='原始版本', next='当前工作区';const kind=payload.comparisonKind;
  if(payload.compact){old='修改前';next='修改后';}
  else if(payload.conflict){old='本地 · Ours';next='合入方 · Theirs';}
- else if(note.includes('恢复后')){old='当前内容';next='恢复后';}
- else if(note.includes('暂存区')){old='HEAD';next='暂存区';}
- else if(note.includes('所选版本'))old='所选版本';else old='HEAD';
+ else if(kind==='restore'){old='当前内容';next='恢复后';}
+ else if(kind==='staged'){old='HEAD';next='暂存区';}
+ else if(kind==='revision')old='所选版本';else if(kind==='snapshot')old='存档';else old='HEAD';
  $('old-label').textContent=old;$('new-label').textContent=next;
 }
 function render(){
@@ -28,7 +28,7 @@ function render(){
   add+=a;del+=d;const count=document.createElement('span');count.className='file-count';
   for(const [value,cls] of [[`+${a}`,'added'],[`−${d}`,'deleted']]){const span=document.createElement('span');span.className=cls;span.textContent=value;count.append(span);}
   const header=file.querySelector('.d2h-file-header');header?.append(count);
-  if(file.textContent.includes('此文件差异较大')){partial=true;count.textContent='大文件';count.classList.add('partial');}
+  if([...file.querySelectorAll('td.d2h-info')].some(cell=>cell.textContent.includes('此文件差异较大'))){partial=true;count.textContent='大文件';count.classList.add('partial');}
   file.querySelector('.d2h-file-collapse')?.remove();
   const toggle=document.createElement('button');toggle.className='fold-file';toggle.textContent='⌄';toggle.setAttribute('aria-label','折叠文件差异');toggle.setAttribute('aria-expanded','true');header?.prepend(toggle);
   toggle.onclick=()=>{const closed=file.classList.toggle('folded');toggle.textContent=closed?'›':'⌄';toggle.setAttribute('aria-expanded',String(!closed));toggle.setAttribute('aria-label',closed?'展开文件差异':'折叠文件差异');updatePosition();};

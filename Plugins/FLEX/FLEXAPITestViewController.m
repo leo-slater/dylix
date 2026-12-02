@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXAPITestViewController.h"
 
 @interface FLEXAPITestViewController () <UITextViewDelegate>
@@ -218,7 +219,7 @@
     UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"提示" 
                                                                    message:message 
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 

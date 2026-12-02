@@ -6,6 +6,7 @@
 @property BOOL compact; // Inline review uses the same diff renderer, without page chrome.
 @property(copy) void (^contentHeightChanged)(CGFloat height);
 @property NSString *primaryLabel;
+@property(copy) NSString *comparisonKind;
 @property NSDictionary *conflict;
 @property(copy) void (^primary)(UIViewController *);
 @end

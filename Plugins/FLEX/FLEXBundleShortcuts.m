@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXBundleShortcuts.m
 //  FLEX
@@ -95,7 +96,7 @@
                     progress.title = @"错误";
                     progress.message = error;
                     [progress addAction:[UIAlertAction
-                        actionWithTitle:@"确定" style:UIAlertActionStyleCancel handler:nil]
+                        actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleCancel handler:nil]
                     ];
                 }
                 // 浏览数据库

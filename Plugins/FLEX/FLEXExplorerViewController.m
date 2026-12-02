@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXExplorerViewController.m
 //  Flipboard
@@ -442,8 +443,8 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
     UIAlertController *confirmAlert = [UIAlertController alertControllerWithTitle:@"导出头文件"
                                                                        message:@"确定要导出所有类头文件吗？"
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-    [confirmAlert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
-    [confirmAlert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
+    [confirmAlert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
+    [confirmAlert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
         UIAlertController *progressAlert = [UIAlertController alertControllerWithTitle:@"xx.h"
                                                                       message:@"正在导出类头文件..."
                                                                preferredStyle:UIAlertControllerStyleAlert];
@@ -456,10 +457,10 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
                 dispatch_async(dispatch_get_main_queue(), ^{
                     [progressAlert dismissViewControllerAnimated:YES completion:^{
                         if (error) {
-                            UIAlertController *errAlert = [UIAlertController alertControllerWithTitle:@"导出失败"
+                            UIAlertController *errAlert = [UIAlertController alertControllerWithTitle:DXFlexText(@"导出失败", @"Export Failed")
                                                                                            message:error.localizedDescription
                                                                                     preferredStyle:UIAlertControllerStyleAlert];
-                            [errAlert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+                            [errAlert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
                             [self presentViewController:errAlert animated:YES completion:nil];
                         } else if (zipURL) {
                             UIActivityViewController *activityVC = [[UIActivityViewController alloc] initWithActivityItems:@[zipURL] applicationActivities:nil];
@@ -488,7 +489,7 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
             message:@"抓取功能当前未开启。\n\n启用后将自动抓取网络请求、加密算法调用、密钥等信息。是否开启？"
             preferredStyle:UIAlertControllerStyleAlert];
         
-        [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
         
         [alert addAction:[UIAlertAction actionWithTitle:@"开启并进入" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
             // 开启总开关
@@ -527,7 +528,7 @@ typedef NS_ENUM(NSUInteger, FLEXExplorerMode) {
         textField.autocorrectionType = UITextAutocorrectionTypeNo;
     }];
     
-    [alert addAction:[UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil]];
     [alert addAction:[UIAlertAction actionWithTitle:@"反汇编" style:UIAlertActionStyleDefault handler:^(UIAlertAction * _Nonnull action) {
         NSString *addrStr = alert.textFields.firstObject.text;
         if (addrStr.length == 0) return;

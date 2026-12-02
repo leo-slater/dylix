@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitNetworkHistoryViewController.h"
 #import "FLEXDoKitNetworkMonitor.h"
 
@@ -44,7 +45,7 @@
     
     // 清除按钮
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc] 
-                                             initWithTitle:@"清除" 
+                                             initWithTitle:DXFlexText(@"清除", @"Clear")
                                              style:UIBarButtonItemStylePlain 
                                              target:self 
                                              action:@selector(clearHistory)];
@@ -99,8 +100,8 @@
                                                                    message:@"确定要清除所有网络历史记录吗？" 
                                                             preferredStyle:UIAlertControllerStyleAlert];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
-    UIAlertAction *clearAction = [UIAlertAction actionWithTitle:@"清除" style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *clearAction = [UIAlertAction actionWithTitle:DXFlexText(@"清除", @"Clear") style:UIAlertActionStyleDestructive handler:^(UIAlertAction *action) {
         FLEXDoKitNetworkMonitor *monitor = [FLEXDoKitNetworkMonitor sharedInstance];
         [monitor.networkRequests removeAllObjects];
         [self loadNetworkRequests];
@@ -145,7 +146,7 @@
                                                                           request[@"method"], 
                                                                           request[@"statusCode"]]
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 

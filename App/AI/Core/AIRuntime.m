@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 #import "TFAIRequestOptimization.h"
 #import "TFAITaskPlan.h"
 #import "TFAITextLoop.h"
@@ -139,11 +140,11 @@ static NSUInteger PendingContextPrefix(NSString *text){NSUInteger pending=0;for(
  if(message.length)[self emit:@{@"type":@"status",@"message":message}];
  [self drainChildResults];[self emit:@{@"type":@"done",@"state":state,@"message":message?:@"",@"messages":[self publicMessages],@"backgroundResumable":@(self.backgroundInterrupted&&[state isEqual:@"interrupted"])}];TFAIBackgroundEnd(self.backgroundToken,[state isEqual:@"completed"]);self.backgroundToken=nil;
 }
-- (void)fail:(NSString *)message { [self emit:@{@"type":@"error",@"message":message?:@"请求失败"}];[self finish:@"interrupted" message:message?:@"请求失败"]; }
+- (void)fail:(NSString *)message { [self emit:@{@"type":@"error",@"message":message?:@"请求失败"}];[self finish:@"interrupted" message:message?:DXText(@"请求失败")]; }
 - (void)activateSession:(NSString *)sessionID {self.loadedToolNames=nil;if(self.running)[self stop];[self revokePermission:@"会话已切换，已恢复逐次批准"];self.sessionID=sessionID;[TFAIISHRuntime.shared configureProject:self.root session:sessionID];self.policy=[[TFAIRuntimePolicy alloc] initWithRoot:self.root projectID:(self.workspaceToolID?:self.projectID) sessionID:sessionID];self.toolbox=[[TFAIToolbox alloc] initWithRoot:self.root projectID:(self.workspaceToolID?:self.projectID) sessionID:sessionID];self.toolbox.bridge=self.bridge;}
 - (BOOL)configurePermissionPreset:(NSString *)preset paths:(NSArray<NSString *> *)paths error:(NSError **)error {if(!self.sessionID.length){if(error)*error=AIError(@"请先打开会话");return NO;}if(self.running){if(error)*error=AIError(@"请先停止当前任务再修改权限");return NO;}if(!self.root.length){if(!self.policy)self.policy=[[TFAIRuntimePolicy alloc]initWithRoot:@"" projectID:(self.workspaceToolID?:self.projectID) sessionID:self.sessionID];BOOL ok=[self.policy configurePreset:@"assisted" paths:@[] session:self.sessionID error:error];if(ok)self.pendingWorkspacePreset=preset;return ok;}self.pendingWorkspacePreset=nil;if(!self.policy)self.policy=[[TFAIRuntimePolicy alloc] initWithRoot:self.root projectID:(self.workspaceToolID?:self.projectID) sessionID:self.sessionID];self.buildAllowed=NO;BOOL ok=[self.policy configurePreset:preset paths:paths session:self.sessionID error:error];if(ok){self.approvedUploadTarget=nil;}return ok;}
 - (void)setBuildAllowed:(BOOL)allowed {_buildAllowed=allowed;}
-- (void)stop {if(!self.childKind)[TFAISubtasks.shared cancelParent:self.sessionID];[TFAIMCP.shared cancelSession:self.sessionID];[TFAIISHRuntime.shared cancelCommands:self.sessionID];if([self.projectID isEqual:@"general"]&&self.bridge)self.bridge(@"cancel_workspace",@{},^(NSDictionary *r,NSError *e){});[self.policy clearReviewedPlans]; [self finish:@"stopped" message:@"已停止模型请求与排队工具；已完成的修改会保留，可独立撤回。正在执行的本机编译在当前编译步骤结束后停止后续 AI 操作。"];}
+- (void)stop {if(!self.childKind)[TFAISubtasks.shared cancelParent:self.sessionID];[TFAIMCP.shared cancelSession:self.sessionID];[TFAIISHRuntime.shared cancelCommands:self.sessionID];if([self.projectID isEqual:@"general"]&&self.bridge)self.bridge(@"cancel_workspace",@{},^(NSDictionary *r,NSError *e){});[self.policy clearReviewedPlans]; [self finish:@"stopped" message:DXText(@"已停止模型请求与排队工具；已完成的修改会保留，可独立撤回。正在执行的本机编译在当前编译步骤结束后停止后续 AI 操作。")];}
 - (void)background {self.enteredBackground=YES;if(self.running)[self checkpoint:YES];if(self.running)[self emit:@{@"type":@"status",@"message":[TFAIBackgroundStatus() stringByAppendingString:@" · 系统允许期间继续处理"]}];}
 - (void)applicationReturnedToForeground {self.enteredBackground=NO;}
 - (void)setNextConnection:(NSDictionary *)connection {_nextConnection=[connection copy];}
@@ -354,7 +355,7 @@ if([context[@"binaryIDs"] count])[schemas addObjectsFromArray:TFAIBinarySchemas(
    NSString *text=event[@"text"]?:@"";s.receivedBytes+=[text lengthOfBytesUsingEncoding:NSUTF8StringEncoding];
    if(s.receivedBytes>1024*1024){[s fail:@"本轮输出超过 1 MB，已停止；部分输出已保留。"];return;}
    [s.response appendString:text];[s.pendingResponseText appendString:text];
-   if(!s.requestedRepetition&&s.response.length>=s.streamCheckLength+128){s.streamCheckLength=s.response.length;NSUInteger cutoff=TFAIRepeatingProse(s.response);if(cutoff!=NSNotFound){s.agentDiagnostics[@"repeatedProseStopped"]=@YES;[s.response deleteCharactersInRange:NSMakeRange(cutoff,s.response.length-cutoff)];[s emit:@{@"type":@"agent_diagnostics",@"statistics":[s diagnostics]}];[s finish:@"paused" message:@"模型正文出现连续重复，已保留有效内容并停止本次输出；没有自动重发请求。 "];return;}}
+   if(!s.requestedRepetition&&s.response.length>=s.streamCheckLength+128){s.streamCheckLength=s.response.length;NSUInteger cutoff=TFAIRepeatingProse(s.response);if(cutoff!=NSNotFound){s.agentDiagnostics[@"repeatedProseStopped"]=@YES;[s.response deleteCharactersInRange:NSMakeRange(cutoff,s.response.length-cutoff)];[s emit:@{@"type":@"agent_diagnostics",@"statistics":[s diagnostics]}];[s finish:@"paused" message:DXText(@"模型正文出现连续重复，已保留有效内容并停止本次输出；没有自动重发请求。 ")];return;}}
    if(IsContextArtifact(s.response)){s.contextArtifactDetected=YES;s.pendingResponseText=[NSMutableString new];s.response=[ContextArtifactFallback() mutableCopy];[s emit:@{@"type":@"text",@"text":ContextArtifactFallback()}];return;}
    NSUInteger safe=s.pendingResponseText.length-PendingContextPrefix(s.pendingResponseText);
    if(safe){NSMutableDictionary *visible=[event mutableCopy];visible[@"text"]=[s.pendingResponseText substringToIndex:safe];[s.pendingResponseText deleteCharactersInRange:NSMakeRange(0,safe)];[s emit:visible];}
@@ -592,7 +593,7 @@ if([context[@"binaryIDs"] count])[schemas addObjectsFromArray:TFAIBinarySchemas(
   NSMutableDictionary *e=[@{@"tool":call[@"name"],@"result_ref":[@"result:" stringByAppendingString:call[@"id"]],@"facts":RunProgressFacts(value)} mutableCopy];
   [self.progressEvidence addObject:e];if(self.progressEvidence.count>8)[self.progressEvidence removeObjectAtIndex:0];
  }
- if(self.stagnantCalls>=12&&self.guardCalls>=4){[self finish:@"paused" message:@"最近多次工具调用在重复读取已有证据，已暂停以避免继续消耗额度。已有结果保留；请补充具体修正或处理审批阻碍，单纯“继续”不会清空重复记录。"];return;}
+ if(self.stagnantCalls>=12&&self.guardCalls>=4){[self finish:@"paused" message:DXText(@"最近多次工具调用在重复读取已有证据，已暂停以避免继续消耗额度。已有结果保留；请补充具体修正或处理审批阻碍，单纯“继续”不会清空重复记录。")];return;}
  if(self.stagnantCalls>=6&&!self.loopWarningSent){self.loopWarningSent=YES;[self emit:@{@"type":@"status",@"message":@"检测到重复检查，正在要求 AI 使用已有证据收尾"}];}
  [self runCall:index+1];
 }

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>不接收符号链接或特殊文件；请分享原始文件或文件夹。</key>
+	<string>Select the original file or folder. Symbolic links and special files are not supported.</string>
+	<key>关闭</key>
+	<string>Close</string>
+	<key>分享接收诊断</key>
+	<string>Share Extension Diagnostics</string>
+	<key>分享期间文件发生变化，请等修改完成后重试。</key>
+	<string>The file changed while sharing. Wait for editing to finish, then try again.</string>
+	<key>分享来源已不再是文件夹。</key>
+	<string>The shared item is no longer a folder.</string>
+	<key>取消接收</key>
+	<string>Cancel Import</string>
+	<key>只接收普通文件，合计上限 4 GB。</key>
+	<string>Only regular files are accepted, up to 4 GB in total.</string>
+	<key>复制诊断</key>
+	<string>Copy Diagnostics</string>
+	<key>存入 Dylix</key>
+	<string>Save to Dylix</string>
+	<key>完成</key>
+	<string>Done</string>
+	<key>尚未保存，文件仍在这里。
+
+请选择「我的 iPhone → Dylix」并保存；随后打开 Dylix 自动识别。</key>
+	<string>Your files are still here and have not been saved.
+
+Save them to On My iPhone → Dylix, then open Dylix to receive them automatically.</string>
+	<key>已准备 %lu 个文件
+
+选择「我的 iPhone → Dylix」保存，再打开 App 自动识别。
+
+此方式适用于普通证书安装，无需共享组权限。</key>
+	<string>%lu files ready
+
+Save to On My iPhone → Dylix, then open the app to receive them automatically.
+
+This method works with standard certificates and does not require App Group access.</string>
+	<key>打开 Dylix</key>
+	<string>Open Dylix</string>
+	<key>接收诊断 · %@</key>
+	<string>Receive Diagnostics · %@</string>
+	<key>文件不可读取，请先下载到本机后重新分享。</key>
+	<string>Download the file to this device, then share it again.</string>
+	<key>文件夹内容超过 512 MiB，请分批分享。</key>
+	<string>The folder exceeds 512 MiB. Share it in smaller batches.</string>
+	<key>文件夹内有无法读取的名称或项目。</key>
+	<string>A name or item in this folder could not be read.</string>
+	<key>文件夹含符号链接或特殊文件，请移除后重试。不会跟随链接读取其他目录。</key>
+	<string>The folder contains a symbolic link or special file. Remove it and try again. Links are never followed into other folders.</string>
+	<key>文件夹在分享期间发生变化，请重试。</key>
+	<string>The folder changed while sharing. Try again.</string>
+	<key>文件夹层级或名称过长，请缩短后重试。</key>
+	<string>The folder hierarchy or filename is too long. Shorten it and try again.</string>
+	<key>文件夹读取时间过长，请下载到本机后分批分享。</key>
+	<string>Reading the folder took too long. Download it locally, then share it in smaller batches.</string>
+	<key>文件夹超过 10000 项 / 512 MiB，或处理时间过长。请分批分享。</key>
+	<string>The folder exceeds 10,000 items or 512 MiB, or processing took too long. Share it in smaller batches.</string>
+	<key>文件已保存
+
+若保存于「我的 iPhone → Dylix」，打开 App 后会自动识别。
+
+保存到其他位置时，可在 App 中选择导入，或在「文件」中选择“用 Dylix 打开”。</key>
+	<string>Files saved
+
+If you saved to On My iPhone → Dylix, open Dylix to receive them automatically.
+
+For other locations, import the files in Dylix or choose Open in Dylix from Files.</string>
+	<key>文件已接收。若尚未进入 Dylix，可点击打开，或稍后从桌面进入。</key>
+	<string>Files received. Tap Open Dylix or open the app from the Home Screen later.</string>
+	<key>文件读取或 ZIP 写入失败，请确认文件已下载且有可用存储空间。</key>
+	<string>Could not read the file or write the ZIP. Check that the file is downloaded and enough space is available.</string>
+	<key>无法写入文件夹 ZIP 副本，请检查可用存储空间。</key>
+	<string>Could not write the folder ZIP. Check available storage.</string>
+	<key>无法列出文件夹内容。</key>
+	<string>Could not list the folder contents.</string>
+	<key>无法创建文件夹 ZIP 副本。</key>
+	<string>Could not create a ZIP copy of the folder.</string>
+	<key>无法完成文件夹 ZIP，请检查存储空间。</key>
+	<string>Could not finish writing the folder ZIP. Check available storage.</string>
+	<key>无法完整读取文件夹内容。</key>
+	<string>Could not read the entire folder.</string>
+	<key>无法读取分享的文件夹，请先下载到本机。</key>
+	<string>Download the shared folder to this device first.</string>
+	<key>无法读取文件夹中的项目，请确认其已下载到本机。</key>
+	<string>Could not read an item in the folder. Check that it is downloaded to this device.</string>
+	<key>来源 App 未返回文件副本。</key>
+	<string>The source app did not provide a copy of the file.</string>
+	<key>来源未提供文件副本。</key>
+	<string>The source did not provide a copy of the file.</string>
+	<key>来源未提供本地文件，请在「文件」App 中分享文件本身。</key>
+	<string>The source did not provide a local file. Share the file itself from Files.</string>
+	<key>正在接收文件…</key>
+	<string>Receiving files…</string>
+	<key>每次接收 1–20 个文件或文件夹；文件夹会作为 ZIP 副本导入，不是持续挂载。请勿分享网页链接。</key>
+	<string>Share 1–20 files or folders at a time. Each folder is imported as a ZIP copy. Web links and persistent folder mounts are not supported here.</string>
+	<key>诊断读取失败</key>
+	<string>Could Not Read Diagnostics</string>
+	<key>选择保存位置</key>
+	<string>Choose Save Location</string>
+</dict>
+</plist>

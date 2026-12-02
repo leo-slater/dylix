@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitNetworkViewController.h"
 #import "FLEXCompatibility.h"
 #import "FLEXDoKitNetworkMonitor.h"
@@ -45,13 +46,13 @@
 - (void)setupUI {
     // 导航栏按钮
     self.navigationItem.rightBarButtonItem = [[UIBarButtonItem alloc]
-        initWithTitle:@"清除"
+        initWithTitle:DXFlexText(@"清除", @"Clear")
         style:UIBarButtonItemStylePlain
         target:self
         action:@selector(clearLogs)];
     
     self.navigationItem.leftBarButtonItem = [[UIBarButtonItem alloc]
-        initWithTitle:@"设置"
+        initWithTitle:DXFlexText(@"设置", @"Settings")
         style:UIBarButtonItemStylePlain
         target:self
         action:@selector(showSettings)];
@@ -152,7 +153,7 @@
         [self showSlowNetworkSettings];
     }];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消"
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel")
                                                           style:UIAlertActionStyleCancel
                                                         handler:nil];
     
@@ -204,7 +205,7 @@
         [self showAddMockRule];
     }];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消"
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel")
                                                           style:UIAlertActionStyleCancel
                                                         handler:nil];
     
@@ -252,7 +253,7 @@
         }
     }];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消"
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel")
                                                           style:UIAlertActionStyleCancel
                                                         handler:nil];
     
@@ -291,7 +292,7 @@
         [[FLEXDoKitNetworkMonitor sharedInstance] resetNetworkSimulation];
     }];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消"
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel")
                                                           style:UIAlertActionStyleCancel
                                                         handler:nil];
     
@@ -407,7 +408,7 @@
     
     alert.message = detail;
     
-    UIAlertAction *okAction = [UIAlertAction actionWithTitle:@"确定"
+    UIAlertAction *okAction = [UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK")
                                                       style:UIAlertActionStyleDefault
                                                     handler:nil];
     

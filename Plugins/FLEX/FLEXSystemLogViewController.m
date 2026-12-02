@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXSystemLogViewController.m
 //  FLEX
@@ -275,7 +276,7 @@ contextMenuConfigurationForRowAtIndexPath:(NSIndexPath *)indexPath
     weakify(self)
     return [UIContextMenuConfiguration configurationWithIdentifier:nil previewProvider:nil
         actionProvider:^UIMenu *(NSArray<UIMenuElement *> *suggestedActions) {
-            UIAction *copy = [UIAction actionWithTitle:@"复制"
+            UIAction *copy = [UIAction actionWithTitle:DXFlexText(@"复制", @"Copy")
                                                  image:nil
                                             identifier:@"Copy"
                                                handler:^(UIAction *action) { strongify(self)

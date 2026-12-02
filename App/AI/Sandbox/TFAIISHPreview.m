@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 // Dylix local development preview. Never reuses the public browser or its cookies.
 #import "TFAIISHPreview.h"
 #import "TFAIISHRuntime.h"
@@ -71,12 +72,12 @@ static DylixISHWeb *PreviewBrowser(NSString *session,NSString *process){NSMutabl
 @property UILabel *status;
 @end
 @implementation DylixISHPreviewPage
-- (void)viewDidLoad{[super viewDidLoad];self.title=@"本地网页预览";self.view.backgroundColor=UIColor.systemBackgroundColor;self.browser=PreviewBrowser(self.session,self.info[@"process_id"]);self.status=[UILabel new];self.status.font=[UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];self.status.numberOfLines=2;self.status.text=self.info[@"url"];self.status.textColor=UIColor.secondaryLabelColor;
+- (void)viewDidLoad{[super viewDidLoad];self.title=DXText(@"本地网页预览");self.view.backgroundColor=UIColor.systemBackgroundColor;self.browser=PreviewBrowser(self.session,self.info[@"process_id"]);self.status=[UILabel new];self.status.font=[UIFont preferredFontForTextStyle:UIFontTextStyleCaption1];self.status.numberOfLines=2;self.status.text=self.info[@"url"];self.status.textColor=UIColor.secondaryLabelColor;
  WKWebView *web=self.browser.web;for(UIView *v in @[self.status,web]){v.translatesAutoresizingMaskIntoConstraints=NO;[self.view addSubview:v];}
  UILayoutGuide *safe=self.view.safeAreaLayoutGuide;[NSLayoutConstraint activateConstraints:@[[self.status.topAnchor constraintEqualToAnchor:safe.topAnchor constant:6],[self.status.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor constant:12],[self.status.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor constant:-12],[web.topAnchor constraintEqualToAnchor:self.status.bottomAnchor constant:6],[web.leadingAnchor constraintEqualToAnchor:safe.leadingAnchor],[web.trailingAnchor constraintEqualToAnchor:safe.trailingAnchor],[web.bottomAnchor constraintEqualToAnchor:safe.bottomAnchor]]];
- self.navigationItem.rightBarButtonItems=@[AIBar(@"arrow.clockwise",@"刷新",self,@selector(reload)),AIBar(@"square.and.arrow.up",@"分享截图",self,@selector(share))];[self reload];}
-- (void)reload{self.status.text=[self.info[@"url"] stringByAppendingString:@" · 加载中"];[self.browser load:self.info session:self.session completion:^(NSDictionary *r,NSError *e){self.status.text=e.localizedDescription?:[r[@"url"] stringByAppendingString:@" · 已加载真实网页"];if(e)AIAlert(self,@"预览未打开",e.localizedDescription);}];}
-- (void)share{WKSnapshotConfiguration *c=[WKSnapshotConfiguration new];[self.browser.web takeSnapshotWithConfiguration:c completionHandler:^(UIImage *image,NSError *error){if(!image){AIAlert(self,@"截图未完成",error.localizedDescription?:@"页面尚未准备好");return;}UIActivityViewController *share=[[UIActivityViewController alloc]initWithActivityItems:@[image] applicationActivities:nil];share.popoverPresentationController.barButtonItem=self.navigationItem.rightBarButtonItems.lastObject;[self presentViewController:share animated:YES completion:nil];}];}
+ self.navigationItem.rightBarButtonItems=@[AIBar(@"arrow.clockwise",DXText(@"刷新"),self,@selector(reload)),AIBar(@"square.and.arrow.up",DXText(@"分享截图"),self,@selector(share))];[self reload];}
+- (void)reload{self.status.text=[self.info[@"url"] stringByAppendingString:DXText(@" · 加载中")];[self.browser load:self.info session:self.session completion:^(NSDictionary *r,NSError *e){self.status.text=e.localizedDescription?:[r[@"url"] stringByAppendingString:DXText(@" · 已加载真实网页")];if(e)AIAlert(self,DXText(@"预览未打开"),DXText(e.localizedDescription));}];}
+- (void)share{WKSnapshotConfiguration *c=[WKSnapshotConfiguration new];[self.browser.web takeSnapshotWithConfiguration:c completionHandler:^(UIImage *image,NSError *error){if(!image){AIAlert(self,DXText(@"截图未完成"),DXText(error.localizedDescription)?:DXText(@"页面尚未准备好"));return;}UIActivityViewController *share=[[UIActivityViewController alloc]initWithActivityItems:@[image] applicationActivities:nil];share.popoverPresentationController.barButtonItem=self.navigationItem.rightBarButtonItems.lastObject;[self presentViewController:share animated:YES completion:nil];}];}
 @end
 UIViewController *TFAIISHPreviewController(NSDictionary *info,NSString *session){DylixISHPreviewPage *page=[DylixISHPreviewPage new];page.info=info;page.session=session;return page;}
 void TFAIISHReadPreview(NSDictionary *info,NSString *session,void(^completion)(NSDictionary *,NSError *)){

@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXLookinMeasureViewController.h"
 #import "FLEXLookinMeasureController.h"
 #import "FLEXCompatibility.h"  // ✅ 添加兼容性导入
@@ -12,7 +13,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"Lookin测量工具";
+    self.title = DXFlexText(@"Lookin测量工具", @"Lookin measurement tool");
     self.view.backgroundColor = FLEXSystemBackgroundColor;  // ✅ 使用兼容性宏
     
     [self setupUI];
@@ -25,7 +26,7 @@
     
     // 说明标签
     self.instructionLabel = [[UILabel alloc] init];
-    self.instructionLabel.text = @"开启测量模式后，可以通过拖拽来测量两个视图间的距离\n\n操作说明：\n1. 开启测量开关\n2. 拖拽选择两个视图\n3. 双击锁定测量结果";
+    self.instructionLabel.text = DXFlexText(@"开启测量模式后，可以通过拖拽来测量两个视图间的距离\n\n操作说明：\n1. 开启测量开关\n2. 拖拽选择两个视图\n3. 双击锁定测量结果", @"Turn on measurement mode to measure the distance between two views.\n\n1. Enable the measurement switch.\n2. Drag to select two views.\n3. Double-tap to lock the measurement.");
     self.instructionLabel.numberOfLines = 0;
     self.instructionLabel.textAlignment = NSTextAlignmentCenter;
     self.instructionLabel.font = [UIFont systemFontOfSize:16];
@@ -53,10 +54,10 @@
     
     if (sender.isOn) {
         [controller startMeasuring];
-        self.instructionLabel.text = @"测量模式已开启！\n\n现在可以:\n• 拖拽屏幕选择两个视图进行测量\n• 双击锁定当前测量结果\n• 关闭开关退出测量模式";
+        self.instructionLabel.text = DXFlexText(@"测量模式已开启！\n\n现在可以:\n• 拖拽屏幕选择两个视图进行测量\n• 双击锁定当前测量结果\n• 关闭开关退出测量模式", @"Measurement mode on.\n\n• Drag to select two views to measure.\n• Double-tap to lock the current measurement.\n• Turn off the switch to exit.");
     } else {
         [controller stopMeasuring];
-        self.instructionLabel.text = @"开启测量模式后，可以通过拖拽来测量两个视图间的距离\n\n操作说明：\n1. 开启测量开关\n2. 拖拽选择两个视图\n3. 双击锁定测量结果";
+        self.instructionLabel.text = DXFlexText(@"开启测量模式后，可以通过拖拽来测量两个视图间的距离\n\n操作说明：\n1. 开启测量开关\n2. 拖拽选择两个视图\n3. 双击锁定测量结果", @"Turn on measurement mode to measure the distance between two views.\n\n1. Enable the measurement switch.\n2. Drag to select two views.\n3. Double-tap to lock the measurement.");
     }
 }
 

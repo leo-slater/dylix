@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXRevealLikeInspector.h"
 #import "FLEXUtility.h"
 #import <objc/runtime.h>
@@ -627,7 +628,7 @@
 - (void)editBackgroundColor {
     if (!self.editingView) return;
     
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"选择背景颜色" 
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"选择背景颜色", @"Choose background color")
                                                                    message:nil 
                                                             preferredStyle:UIAlertControllerStyleActionSheet];
     
@@ -649,7 +650,7 @@
         [alert addAction:action];
     }
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
     [alert addAction:cancelAction];
     
     UIViewController *topVC = [self topViewController];
@@ -679,11 +680,11 @@
 }
 
 - (void)showLiveEditingPanelForView:(UIView *)view {
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"编辑视图"
-                                                                   message:[NSString stringWithFormat:@"编辑 %@", NSStringFromClass([view class])]
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"编辑视图", @"Edit view")
+                                                                   message:[NSString stringWithFormat:DXFlexText(@"编辑 %@", @"Edit %@"), NSStringFromClass([view class])]
                                                             preferredStyle:UIAlertControllerStyleActionSheet];
     
-    UIAlertAction *backgroundAction = [UIAlertAction actionWithTitle:@"背景颜色" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    UIAlertAction *backgroundAction = [UIAlertAction actionWithTitle:DXFlexText(@"背景颜色", @"Background color") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [self editBackgroundColor];
     }];
     
@@ -691,11 +692,11 @@
         [self editFrame];
     }];
     
-    UIAlertAction *alphaAction = [UIAlertAction actionWithTitle:@"透明度" style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
+    UIAlertAction *alphaAction = [UIAlertAction actionWithTitle:DXFlexText(@"透明度", @"Opacity") style:UIAlertActionStyleDefault handler:^(UIAlertAction *action) {
         [self editAlpha];
     }];
     
-    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:@"取消" style:UIAlertActionStyleCancel handler:nil];
+    UIAlertAction *cancelAction = [UIAlertAction actionWithTitle:DXFlexText(@"取消", @"Cancel") style:UIAlertActionStyleCancel handler:nil];
     
     [alert addAction:backgroundAction];
     [alert addAction:frameAction];

@@ -8,13 +8,17 @@ struct TFActivityWidgets: WidgetBundle {
     var body: some Widget { TFActivityWidget() }
 }
 struct TFActivityWidget: Widget {
+    private func localizedStage(_ stage: String) -> String {
+        Bundle.main.localizedString(forKey: stage, value: stage, table: "Dylix")
+    }
+
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: TFTaskAttributes.self) { context in
             HStack(spacing: 12) {
                 Image(systemName: context.state.finished ? "checkmark.circle" : "sparkles").font(.title3)
                 VStack(alignment: .leading, spacing: 4) {
                     Text("Dylix AI").font(.headline)
-                    Text(context.state.stage).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
+                    Text(verbatim: localizedStage(context.state.stage)).font(.subheadline).foregroundStyle(.secondary).lineLimit(1)
                 }
                 Spacer()
                 if !context.state.finished { ProgressView().controlSize(.small).frame(width: 20, height: 20) }
@@ -26,11 +30,13 @@ struct TFActivityWidget: Widget {
                 DynamicIslandExpandedRegion(.trailing) { if !context.state.finished { ProgressView().controlSize(.small).frame(width: 20, height: 20) } }
                 DynamicIslandExpandedRegion(.bottom) {
                     VStack(alignment: .leading, spacing: 8) {
-                        Text(context.state.stage).font(.subheadline).lineLimit(2)
+                        Text(verbatim: localizedStage(context.state.stage)).font(.subheadline).lineLimit(2)
                         HStack {
-                            Text(context.state.count > 1 ? "\(context.state.count) 个会话处理中" : "AI 会话")
+                            Text(verbatim: context.state.count > 1
+                                ? String.localizedStringWithFormat(localizedStage("%ld 个会话处理中"), context.state.count)
+                                : localizedStage("AI 会话"))
                             Spacer()
-                            Text("已处理 \(context.state.steps) 步")
+                            Text(verbatim: String.localizedStringWithFormat(localizedStage("已处理 %ld 步"), context.state.steps))
                         }.font(.caption).foregroundStyle(.secondary)
                     }.padding(.top, 4)
                 }

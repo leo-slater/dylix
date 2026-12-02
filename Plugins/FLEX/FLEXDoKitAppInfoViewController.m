@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitAppInfoViewController.h"
 #import "FLEXCompatibility.h"
 
@@ -127,7 +128,7 @@
         UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"已复制" 
                                                                        message:[NSString stringWithFormat:@"已复制 \"%@\" 到剪贴板", item[@"title"]]
                                                                 preferredStyle:UIAlertControllerStyleAlert];
-        [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+        [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
         [self presentViewController:alert animated:YES completion:nil];
     }
 }

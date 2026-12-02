@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXDoKitLagViewController.h"
 #import "FLEXDoKitPerformanceMonitor.h"
 #import "FLEXCompatibility.h"
@@ -14,7 +15,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"卡顿检测";
+    self.title = DXFlexText(@"卡顿检测", @"UI stall detection");
     self.view.backgroundColor = FLEXSystemBackgroundColor;
     
     [self setupUI];
@@ -30,14 +31,14 @@
 - (void)setupUI {
     // 状态标签
     self.statusLabel = [[UILabel alloc] init];
-    self.statusLabel.text = @"卡顿检测已关闭";
+    self.statusLabel.text = DXFlexText(@"卡顿检测已关闭", @"Stall detection is off");
     self.statusLabel.textAlignment = NSTextAlignmentCenter;
     self.statusLabel.font = [UIFont systemFontOfSize:18];
     self.statusLabel.textColor = FLEXLabelColor;
     
     // 卡顿计数标签
     self.lagCountLabel = [[UILabel alloc] init];
-    self.lagCountLabel.text = @"卡顿次数: 0";
+    self.lagCountLabel.text = DXFlexText(@"卡顿次数: 0", @"Stalls: 0");
     self.lagCountLabel.textAlignment = NSTextAlignmentCenter;
     self.lagCountLabel.font = [UIFont systemFontOfSize:16];
     self.lagCountLabel.textColor = FLEXSecondaryLabelColor;
@@ -47,7 +48,7 @@
     [self.monitorSwitch addTarget:self action:@selector(monitorSwitchChanged:) forControlEvents:UIControlEventValueChanged];
     
     UILabel *switchLabel = [[UILabel alloc] init];
-    switchLabel.text = @"启用卡顿检测";
+    switchLabel.text = DXFlexText(@"启用卡顿检测", @"Enable stall detection");
     switchLabel.font = [UIFont systemFontOfSize:16];
     switchLabel.textColor = FLEXLabelColor;
     
@@ -88,7 +89,7 @@
     if (sender.isOn) {
         if ([monitor respondsToSelector:@selector(startLagDetection)]) {
             [monitor performSelector:@selector(startLagDetection)];
-            self.statusLabel.text = @"卡顿检测已启动";
+            self.statusLabel.text = DXFlexText(@"卡顿检测已启动", @"Stall detection started");
             self.statusLabel.textColor = FLEXSystemGreenColor;
             
             // 启动更新定时器
@@ -98,7 +99,7 @@
                                                              userInfo:nil
                                                               repeats:YES];
         } else {
-            self.statusLabel.text = @"卡顿检测功能不可用";
+            self.statusLabel.text = DXFlexText(@"卡顿检测功能不可用", @"Stall detection unavailable");
             self.statusLabel.textColor = FLEXSystemRedColor;
             sender.on = NO;
         }
@@ -106,7 +107,7 @@
         if ([monitor respondsToSelector:@selector(stopLagDetection)]) {
             [monitor performSelector:@selector(stopLagDetection)];
         }
-        self.statusLabel.text = @"卡顿检测已关闭";
+        self.statusLabel.text = DXFlexText(@"卡顿检测已关闭", @"Stall detection is off");
         self.statusLabel.textColor = FLEXSecondaryLabelColor;
         
         [self.updateTimer invalidate];
@@ -117,7 +118,7 @@
 - (void)updateLagCount {
     // 这里可以从性能监控器获取卡顿计数
     static NSInteger lagCount = 0;
-    self.lagCountLabel.text = [NSString stringWithFormat:@"卡顿次数: %ld", (long)lagCount];
+    self.lagCountLabel.text = [NSString stringWithFormat:DXFlexText(@"卡顿次数: %ld", @"Stalls: %ld"), (long)lagCount];
 }
 
 - (void)lagDetected:(NSNotification *)notification {

@@ -1,3 +1,4 @@
+#import "../App/DXLocalization.h"
 #import "TFShareFileProvider.h"
 #import "TFShareFolderArchive.h"
 #import <UniformTypeIdentifiers/UniformTypeIdentifiers.h>
@@ -12,7 +13,7 @@ BOOL TFShareProviderHasFile(NSItemProvider *provider) {
 }
 static void ConsumeURL(NSURL *url, NSString *suggestedName, void (^consume)(NSURL *, NSString *, NSError *)) {
     if (![url isKindOfClass:NSURL.class] || !url.isFileURL || (url.host.length && ![url.host isEqual:@"localhost"])) {
-        consume(nil,nil,FileError(@"来源未提供本地文件，请在「文件」App 中分享文件本身。"));return;
+        consume(nil,nil,FileError(DXText(@"来源未提供本地文件，请在「文件」App 中分享文件本身。")));return;
     }
     BOOL scoped=[url startAccessingSecurityScopedResource];
     @try {
@@ -22,7 +23,7 @@ static void ConsumeURL(NSURL *url, NSString *suggestedName, void (^consume)(NSUR
         // Missing attributes can mean an iCloud placeholder; coordination must
         // get a chance to materialize it. An existing link is always rejected.
         if (attrs && ![attrs[NSFileType] isEqual:NSFileTypeRegular] && ![attrs[NSFileType] isEqual:NSFileTypeDirectory]) {
-            consume(nil,nil,FileError(@"不接收符号链接或特殊文件；请分享原始文件或文件夹。"));return;
+            consume(nil,nil,FileError(DXText(@"不接收符号链接或特殊文件；请分享原始文件或文件夹。")));return;
         }
         NSFileCoordinator *coordinator=[[NSFileCoordinator alloc] initWithFilePresenter:nil];
         __block BOOL called=NO;
@@ -32,7 +33,7 @@ static void ConsumeURL(NSURL *url, NSString *suggestedName, void (^consume)(NSUR
             NSDictionary *readAttrs=[NSFileManager.defaultManager attributesOfItemAtPath:readURL.path error:&readError];
             BOOL directory=[readAttrs[NSFileType] isEqual:NSFileTypeDirectory];
             if(!directory && ![readAttrs[NSFileType] isEqual:NSFileTypeRegular]) {
-                consume(nil,nil,readError?:FileError(@"不接收符号链接或特殊文件；请分享原始文件或文件夹。"));return;
+                consume(nil,nil,readError?:FileError(DXText(@"不接收符号链接或特殊文件；请分享原始文件或文件夹。")));return;
             }
             NSString *name=suggestedName.length?suggestedName:url.lastPathComponent;
             if (![name isEqual:name.lastPathComponent] || [name containsString:@"\\"] || [name hasPrefix:@"."] ||
@@ -43,7 +44,7 @@ static void ConsumeURL(NSURL *url, NSString *suggestedName, void (^consume)(NSUR
                 @finally {if(snapshot)[NSFileManager.defaultManager removeItemAtURL:snapshot.URLByDeletingLastPathComponent error:nil];}
             }else consume(readURL,name,nil);
         }];
-        if (!called) consume(nil,nil,error?:FileError(@"文件不可读取，请先下载到本机后重新分享。"));
+        if (!called) consume(nil,nil,error?:FileError(DXText(@"文件不可读取，请先下载到本机后重新分享。")));
     } @finally { if(scoped)[url stopAccessingSecurityScopedResource]; }
 }
 void TFShareLoadFile(NSItemProvider *provider, void (^consume)(NSURL *, NSString *, NSError *)) {
@@ -67,7 +68,7 @@ void TFShareLoadFile(NSItemProvider *provider, void (^consume)(NSURL *, NSString
         if([type conformsToType:UTTypeData] && ![type conformsToType:UTTypeURL] && ![candidate isEqual:UTTypeData.identifier]) {identifier=candidate;break;}
     }
     if(!identifier && [provider hasItemConformingToTypeIdentifier:UTTypeData.identifier])identifier=UTTypeData.identifier;
-    if(!identifier){consume(nil,nil,FileError(@"来源未提供文件副本。"));return;}
+    if(!identifier){consume(nil,nil,FileError(DXText(@"来源未提供文件副本。")));return;}
     [provider loadFileRepresentationForTypeIdentifier:identifier completionHandler:^(NSURL *url,NSError *error) {
         if(error){consume(nil,nil,error);return;}
         NSString *name=provider.suggestedName;

@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 //
 //  FLEXNetworkTransactionDetailController.m
 //  Flipboard
@@ -223,7 +224,7 @@ typedef UIViewController *(^FLEXNetworkDetailRowSelectionFuture)(void);
         previewProvider:nil
         actionProvider:^UIMenu *(NSArray<UIMenuElement *> *suggestedActions) {
             UIAction *copy = [UIAction
-                actionWithTitle:@"复制"
+                actionWithTitle:DXFlexText(@"复制", @"Copy")
                 image:nil
                 identifier:nil
                 handler:^(__kindof UIAction *action) {

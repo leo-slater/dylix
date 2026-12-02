@@ -1,3 +1,4 @@
+#import "DXFlexText.h"
 #import "FLEXMemoryMonitorViewController.h"
 #import "FLEXPerformanceMonitor.h"
 #import "FLEXCompatibility.h"  // ✅ 添加兼容性头文件导入
@@ -18,7 +19,7 @@
 - (void)viewDidLoad {
     [super viewDidLoad];
     
-    self.title = @"内存监控";
+    self.title = DXFlexText(@"内存监控", @"Memory monitor");
     self.view.backgroundColor = FLEXSystemBackgroundColor;  // ✅ 现在已定义
     
     self.memoryHistory = [NSMutableArray new];
@@ -44,7 +45,7 @@
     self.availableLabel = [[UILabel alloc] init];
     self.availableLabel.font = [UIFont systemFontOfSize:16];
     self.availableLabel.textAlignment = NSTextAlignmentCenter;
-    self.availableLabel.text = @"可用: 0 MB";
+    self.availableLabel.text = DXFlexText(@"可用: 0 MB", @"Available: 0 MB");
     self.availableLabel.textColor = FLEXSystemGrayColor;  // ✅ 现在已定义
     
     // 内存使用进度条
@@ -59,7 +60,7 @@
     
     // 清理按钮
     UIButton *cleanButton = [UIButton buttonWithType:UIButtonTypeSystem];
-    [cleanButton setTitle:@"清理内存" forState:UIControlStateNormal];
+    [cleanButton setTitle:DXFlexText(@"清理内存", @"Clear memory") forState:UIControlStateNormal];
     cleanButton.backgroundColor = FLEXSystemOrangeColor;  // ✅ 使用兼容性宏
     [cleanButton setTitleColor:[UIColor whiteColor] forState:UIControlStateNormal];
     cleanButton.layer.cornerRadius = 8;
@@ -67,7 +68,7 @@
     
     // 说明标签
     UILabel *descLabel = [[UILabel alloc] init];
-    descLabel.text = @"实时监控应用内存使用情况\n蓝色: 正常 橙色: 较高 红色: 警告";
+    descLabel.text = DXFlexText(@"实时监控应用内存使用情况\n蓝色: 正常 橙色: 较高 红色: 警告", @"Live app memory use\nBlue: normal. Orange: elevated. Red: warning.");
     descLabel.numberOfLines = 0;
     descLabel.textAlignment = NSTextAlignmentCenter;
     descLabel.font = [UIFont systemFontOfSize:14];
@@ -151,7 +152,7 @@
         
         // 更新UI
         self.memoryLabel.text = [NSString stringWithFormat:@"%.1f MB", usedMemoryMB];
-        self.availableLabel.text = [NSString stringWithFormat:@"可用: %.1f MB", availableMemoryMB];
+        self.availableLabel.text = [NSString stringWithFormat:DXFlexText(@"可用: %.1f MB", @"Available: %.1f MB"), availableMemoryMB];
         self.memoryProgressView.progress = memoryUsagePercent;
         
         // 根据内存使用设置颜色
@@ -174,7 +175,7 @@
     } else {
         [self stopMonitoring];
         self.memoryLabel.text = @"-- MB";
-        self.availableLabel.text = @"已停止监控";
+        self.availableLabel.text = DXFlexText(@"已停止监控", @"Monitoring stopped");
         self.memoryLabel.textColor = FLEXSystemGrayColor;  // ✅ 现在已定义
         self.memoryProgressView.progress = 0;
     }
@@ -199,10 +200,10 @@
     }
     #endif
     
-    UIAlertController *alert = [UIAlertController alertControllerWithTitle:@"内存清理" 
-                                                                   message:@"已清理缓存数据" 
+    UIAlertController *alert = [UIAlertController alertControllerWithTitle:DXFlexText(@"内存清理", @"Clear memory")
+                                                                   message:DXFlexText(@"已清理缓存数据", @"Cached data cleared")
                                                             preferredStyle:UIAlertControllerStyleAlert];
-    [alert addAction:[UIAlertAction actionWithTitle:@"确定" style:UIAlertActionStyleDefault handler:nil]];
+    [alert addAction:[UIAlertAction actionWithTitle:DXFlexText(@"确定", @"OK") style:UIAlertActionStyleDefault handler:nil]];
     [self presentViewController:alert animated:YES completion:nil];
 }
 

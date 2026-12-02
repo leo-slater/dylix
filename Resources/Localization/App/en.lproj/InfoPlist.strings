@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Take a photo to attach when you choose to send it to your model.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Allow paired devices on the same Wi-Fi network to connect when you enable LAN Remote or configure a local AI service.</string>
+</dict>
+</plist>

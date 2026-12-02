@@ -1,0 +1,87 @@
+{
+  "编译与使用说明": {
+    "title": "Building and using Dylix",
+    "subtitle": "Learn which projects Dylix can build and where the resulting packages can run.",
+    "symbol": "hammer",
+    "sections": [
+      {
+        "title": "Build on iPhone",
+        "text": "Open a project, edit its source, then use the build menu in the upper-right corner. The toolchain runs on your device. Follow progress in the log and open Build Results to inspect or share the output."
+      },
+      {
+        "title": "Supported source and projects",
+        "text": "Dylix supports Objective-C, Objective-C++, C, C++, and projects with multiple Logos source files. It recognizes common static settings in Theos Makefiles.\n\nCheck complex Makefiles, external dependencies, and newer language features individually. This version has no importer for Xcode or MonkeyDev projects."
+      },
+      {
+        "title": "SDK and minimum OS",
+        "text": "Choose the iOS 16.4 or 26.0 SDK and a minimum OS version under Default Build Settings or the project's Build Settings. Projects inherit the global defaults unless you override them. The defaults are SDK 16.4 and iOS 15.0.\n\nSDK 26 declares newer APIs such as Liquid Glass. Guard them with @available and provide a fallback for earlier systems. Set the minimum OS between 15.0 and the selected SDK version. When the embedded Clang/LLD 14 toolchain builds against SDK 26, it uses compatible C++ standard library headers from SDK 16.4. Newer compiler language features are unavailable. Test appearance and host behavior on the intended system after compiling and linking."
+      },
+      {
+        "title": "Package layout and CPU architecture",
+        "text": "Dylix supports rootful, rootless, and RootHide DEB layouts. The layout determines install paths and dependencies. The CPU architecture determines which processor can run the generated machine code.\n\nThe main target is arm64. Projects can override the global artifact, package type, and filename settings."
+      },
+      {
+        "title": "Signing, installation, and execution",
+        "text": "A successful build produces output files. Signing a dynamic library, installing a DEB, and loading a plug-in in its host each require suitable tools and an appropriate runtime environment.\n\nA stock iPhone can compile a plug-in in Dylix. Installation and loading depend on the signing method and host you use."
+      }
+    ]
+  },
+  "软件功能说明": {
+    "title": "Dylix features",
+    "subtitle": "Manage projects, edit code, build, and track changes in one mobile workspace.",
+    "symbol": "square.stack.3d.up",
+    "sections": [
+      {
+        "title": "Projects",
+        "text": "Create a project, open one on the device, or import an archive. Use Recent Projects or All Projects to find, share, or edit project information."
+      },
+      {
+        "title": "Code editor",
+        "text": "The editor provides syntax highlighting, line numbers, find and replace, and navigation to lines with errors. Work in multiple tabs, search files, or edit project metadata alongside the source."
+      },
+      {
+        "title": "On-device builds",
+        "text": "Run Clang, LLD, and Logos on your iPhone. Supported languages include Objective-C, C, C++, and Objective-C++. Projects may include multiple Logos files.\n\nExport dylibs and DEBs, select a package layout, and customize filenames. Move between build logs, diagnostics, and results to inspect errors or share an artifact."
+      },
+      {
+        "title": "Offline diagnostics and compatibility",
+        "text": "Local rules identify common build and compatibility issues. Preview changes, select individual fixes, back up, or undo. Rebuilding keeps the diagnostics from before and after the changes."
+      },
+      {
+        "title": "Git and automatic commits",
+        "text": "Stage files, commit, review diffs and history, merge branches, or restore versions locally. Clone, fetch, pull, and push over HTTPS. Resolve conflicts file by file.\n\nProjects can inherit a global identity and service account. Each project stores its own repository URL. Options include consolidating saves, committing successful builds, and creating recovery commits. Automatic push is off by default."
+      },
+      {
+        "title": "Receiving shared files",
+        "text": "Use the share extension or Open in Dylix. The app recognizes project archives, header packages, IPAs, dylibs, DEBs, and source files locally. Import a project, add files to a project, or attach them to a conversation draft. You decide when to send a draft to a model. To revisit files, choose Open Project → Received Files on the home screen.\n\nThe extension uses an App Group that both signed targets declare and the system makes accessible. This also works when re-signing changes the group name. If no shared container is available, save to On My iPhone → Dylix and open the app. For other destinations, import the file in Dylix or open it from Files. Receive Diagnostics can copy the group name and container availability. It omits tokens, certificates, and device IDs.\n\nAfter receiving files in the shared container, the extension tries to open Dylix. If it does not open, tap Open Dylix or open it manually. Your received files stay available. Automatic opening varies by iOS version. Diagnostics record the method, status, and timeout."
+      },
+      {
+        "title": "AI and local binary inspection",
+        "text": "After you configure a model connection, the assistant can read a project, edit code, build, and look up information within its permissions. Dylix can export Objective-C declarations from a selected IPA to a ZIP file. For a selected dylib it can inspect Mach-O structure, dependencies, encryption ranges, symbols, and ASCII strings. Embedded LLVM MC can disassemble ARM64 instructions and show direct B/BL destinations in the scanned range.\n\nSelected byte ranges also support Base64, hex, and XOR decoding with a supplied key. Static inspection does not execute the plug-in. Exported declarations omit the original implementation, and direct branches show only part of the call graph. Dylix marks encrypted image regions and stops reading there. This version has no general unpacking or FairPlay decryption feature."
+      }
+    ]
+  },
+  "隐私与本地存储": {
+    "title": "Privacy and local storage",
+    "subtitle": "See where Dylix stores your data and which actions use the network.",
+    "symbol": "hand.raised",
+    "sections": [
+      {
+        "title": "On-device processing",
+        "text": "Compilation, rule matching, compatibility fixes, header export, and binary inspection run on your device. AI conversations connect to the service you configure. Messages, images, context read as needed, and tool results can be sent to that service. Binary input files for IPA and dylib analysis stay on the device."
+      },
+      {
+        "title": "Projects and records",
+        "text": "Projects, logs, backups, and compatibility history are stored in the app's local directory. Sharing exports the items you select. Deleting a project also deletes the backups and compatibility history inside it."
+      },
+      {
+        "title": "Git network access",
+        "text": "Local Git operations work offline. Clone, fetch, pull, and push connect to the remote you specify. When automatic push is enabled for a project, new commits go to the confirmed repository and branch.\n\nRemote transport supports HTTPS. SSH, Git LFS downloads, and recursive submodule cloning are unavailable."
+      },
+      {
+        "title": "Credentials and tokens",
+        "text": "Account metadata is stored in local settings. Personal access tokens are stored in the device Keychain. Dylix keeps them out of source files and repository URLs. Removing a local account deletes its Keychain token. To revoke a token with the provider, use the Git service's token settings."
+      }
+    ]
+  }
+}
