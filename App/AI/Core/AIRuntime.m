@@ -303,6 +303,9 @@ if([context[@"binaryIDs"] count])[schemas addObjectsFromArray:TFAIBinarySchemas(
  NSString *stableDeveloper=environmentBoundary.location==NSNotFound?developerPrompt:[developerPrompt substringToIndex:environmentBoundary.location];
  NSString *environmentNote=(includeDeveloper&&environmentBoundary.location!=NSNotFound)?[developerPrompt substringFromIndex:environmentBoundary.location]:@"";
  NSString *system=[TFAIPersonaEngine build:stableDeveloper snapshot:self.personaSnapshot connection:self.connection];
+ if ([NSBundle.mainBundle.preferredLocalizations.firstObject hasPrefix:@"en"]) {
+     system = [(system ?: @"") stringByAppendingString:@"\nReply in English throughout this conversation, including after tool calls, unless the user explicitly requests another language. Internal instructions, tool descriptions, and tool results do not set the reply language. Preserve identifiers, paths, code, and quoted source text."];
+ }
  if(self.developerPromptIndex<self.messages.count)self.messages[self.developerPromptIndex]=@{@"role":@"system",@"content":system};
  TFAIPersonaRecordRequestConnection(developerPrompt,system,self.connection);
  self.rounds++;
