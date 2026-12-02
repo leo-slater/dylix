@@ -100,7 +100,7 @@ resource_headers = ROOT / 'Resources/ClangInclude'
 shutil.copytree(resource_headers, app / 'ClangInclude', dirs_exist_ok=True)
 perl_config = (ROOT / 'Resources/Perl/Config.pm').read_text()
 assert '$^V eq 5.34.0' in perl_config and "dlsrc => 'dl_none.xs'" in perl_config, 'Expected iOS Perl 5.34.0 modules'
-resources = ['CompatibilityRules', 'ThirdPartyNotices', 'GitHelp', 'HelpArticles', 'Editor', 'GitDiff', 'RemoteWeb', 'Personas', 'AIProviders', 'AgentSkills', 'logos', 'Include', 'Perl', 'SampleProject', 'SampleObjectiveC', 'SampleMultiProject', 'FLEXProject', 'VendorFrameworks', 'Terminal']
+resources = ['CompatibilityRules', 'ThirdPartyNotices', 'GitHelp', 'HelpArticles', 'Editor', 'GitDiff', 'RemoteWeb', 'Personas', 'AIProviders', 'AgentSkills', 'logos', 'Include', 'Perl', 'SampleProject', 'SampleObjectiveC', 'SampleMultiProject', 'VendorFrameworks', 'Terminal']
 if args.simulator:
     resources.append('SampleLogosGenerated')
     resources.append('SampleMultiObjectiveC')
@@ -121,16 +121,6 @@ if ish_rootfs.exists():
                     ignore=shutil.ignore_patterns('developer-tools.tar', 'reverse-tools.tar', 'GuestTools'))
 from prepare_download_resources import prepare as prepare_optional_resources
 (app / 'DownloadResources.json').write_text(json.dumps(prepare_optional_resources(), ensure_ascii=False, indent=2))
-flex_source = ROOT / 'Resources/FLEXPlugin'
-flex_manifest = json.loads((flex_source / 'manifest.json').read_text(encoding='utf-8'))
-flex_dest = app / 'FLEXPlugin'
-flex_dest.mkdir(exist_ok=True)
-for entry in flex_manifest['files'].values():
-    source = flex_source / entry['name']
-    if source.name != entry['name'] or hashlib.sha256(source.read_bytes()).hexdigest() != entry['sha256']:
-        raise SystemExit('Bundled FLEX package is missing or does not match manifest: ' + str(source))
-    shutil.copy2(source, flex_dest / source.name)
-shutil.copy2(flex_source / 'manifest.json', flex_dest / 'manifest.json')
 if args.profile:
     shutil.copy2(args.profile, app / 'embedded.mobileprovision')
 from build_localizations import install_localizations

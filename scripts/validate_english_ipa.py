@@ -101,10 +101,8 @@ def inspect(ipa, localized=True):
         sdk=plist(APP+'/SDKResource.plist')
         if hashlib.sha256(z.read(APP+'/SDK.zip')).hexdigest()!=sdk['sha256']:
             raise ValueError('Embedded SDK checksum mismatch')
-        flex=json.loads(z.read(APP+'/FLEXPlugin/manifest.json'))
-        for record in flex['files'].values():
-            if hashlib.sha256(z.read(APP+'/FLEXPlugin/'+record['name'])).hexdigest()!=record['sha256']:
-                raise ValueError('Bundled FLEX checksum mismatch')
+        if any(part in ('FLEXPlugin', 'FLEXProject') for name in names for part in PurePosixPath(name).parts):
+            raise ValueError('Unexpected FLEX payload in review IPA')
         return report
 
 
@@ -121,7 +119,7 @@ if __name__ == '__main__':
         subprocess.run(['codesign','--verify','--strict',str(bundle)],check=True)
     report=inspect(ipa)
     args.output.mkdir(parents=True,exist_ok=True)
-    name=f'Dylix-{version}-build{build}-English-unsigned.ipa'
+    name=f'Dylix-{version}-build{build}-English-review-no-FLEX-unsigned.ipa'
     shutil.copy2(ipa,args.output/name)
     (args.output/'SHA256SUMS').write_text(report['sha256']+'  '+name+'\n')
     (args.output/'package-inspection.json').write_text(json.dumps(report,indent=2)+'\n')
