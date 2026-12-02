@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 #import "DXBackup.h"
 #import "../../../Vendor/libarchive-headers/archive.h"
 #import "../../../Vendor/libarchive-headers/archive_entry.h"
@@ -14,7 +15,7 @@
 static NSDictionary *BackupPasswordQuery(void){return @{(__bridge id)kSecClass:(__bridge id)kSecClassGenericPassword,(__bridge id)kSecAttrService:@"com.xuegao.dylix.backup.password.v1",(__bridge id)kSecAttrAccount:@"default"};}
 NSString *DXBackupRememberedPassword(void){NSMutableDictionary *q=[BackupPasswordQuery() mutableCopy];q[(__bridge id)kSecReturnData]=@YES;q[(__bridge id)kSecMatchLimit]=(__bridge id)kSecMatchLimitOne;CFTypeRef value=NULL;OSStatus status=SecItemCopyMatching((__bridge CFDictionaryRef)q,&value);if(status!=errSecSuccess)return @"";NSData *data=CFBridgingRelease(value);return [[NSString alloc]initWithData:data encoding:NSUTF8StringEncoding]?:@"";}
 BOOL DXBackupSavePassword(NSString *password,NSError **error){NSDictionary *q=BackupPasswordQuery();OSStatus status;if(!password.length){status=SecItemDelete((__bridge CFDictionaryRef)q);if(status==errSecItemNotFound)status=errSecSuccess;}else{NSData *data=[password dataUsingEncoding:NSUTF8StringEncoding];status=SecItemUpdate((__bridge CFDictionaryRef)q,(__bridge CFDictionaryRef)@{(__bridge id)kSecValueData:data});if(status==errSecItemNotFound){NSMutableDictionary *add=[q mutableCopy];add[(__bridge id)kSecValueData]=data;add[(__bridge id)kSecAttrAccessible]=(__bridge id)kSecAttrAccessibleWhenUnlockedThisDeviceOnly;status=SecItemAdd((__bridge CFDictionaryRef)add,NULL);}}
- if(status!=errSecSuccess&&error)*error=[NSError errorWithDomain:@"Dylix.Backup.Keychain" code:status userInfo:@{NSLocalizedDescriptionKey:@"备份密码未能保存到钥匙串；本次仍可备份，下次需重新输入。"}];return status==errSecSuccess;
+ if(status!=errSecSuccess&&error)*error=[NSError errorWithDomain:@"Dylix.Backup.Keychain" code:status userInfo:@{NSLocalizedDescriptionKey:DXText(@"备份密码未能保存到钥匙串；本次仍可备份，下次需重新输入。")}];return status==errSecSuccess;
 }
 static NSError *Failure(NSString *s){return [NSError errorWithDomain:@"Dylix.Backup" code:1 userInfo:@{NSLocalizedDescriptionKey:s}];}
 static BOOL Fail(NSError **error,NSString *s){if(error)*error=Failure(s);return NO;}

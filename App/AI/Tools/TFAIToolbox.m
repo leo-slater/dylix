@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 #import "../AIContracts.h"
 #import "../Permissions/TFAIPolicy.h"
 #import "TFAIDownload.h"
@@ -251,7 +252,7 @@ NSArray *allowed=@[@"name",@"productName",@"sources",@"frameworks",@"libraries",
  // Atomic exclusive creation: never overwrite a file that appeared while downloading.
  NSString *temporary=[full.stringByDeletingLastPathComponent stringByAppendingPathComponent:[@".studio-ai-download-" stringByAppendingString:NSUUID.UUID.UUIDString]];
  if(![data writeToFile:temporary options:NSDataWritingWithoutOverwriting error:error])return nil;
- int linked=link(temporary.fileSystemRepresentation,full.fileSystemRepresentation);int code=errno;unlink(temporary.fileSystemRepresentation);if(linked!=0){if(error)*error=[NSError errorWithDomain:NSPOSIXErrorDomain code:code userInfo:@{NSLocalizedDescriptionKey:@"下载文件已准备完成，但目标已存在或写入失败；未覆盖原文件"}];return nil;}
+ int linked=link(temporary.fileSystemRepresentation,full.fileSystemRepresentation);int code=errno;unlink(temporary.fileSystemRepresentation);if(linked!=0){if(error)*error=[NSError errorWithDomain:NSPOSIXErrorDomain code:code userInfo:@{NSLocalizedDescriptionKey:DXText(@"下载文件已准备完成，但目标已存在或写入失败；未覆盖原文件")}];return nil;}
  return @{@"path":args[@"path"],@"bytes":@(data.length),@"sha256":TFAIDigest(data),@"message":@"下载已保存为普通文件，未执行任何代码"};
 }
 - (NSDictionary *)performExtraction:(NSDictionary *)plan error:(NSError **)error {

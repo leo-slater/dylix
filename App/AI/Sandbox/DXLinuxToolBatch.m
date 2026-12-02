@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 #import "DXLinuxToolBatch.h"
 #import "TFAIISHPackageCatalog.h"
 #import "TFAIISHRuntime.h"
@@ -33,7 +34,7 @@
  if(index>=items.count||([job[@"cancelled"] boolValue]&&!job[@"started"])){job[@"running"]=@NO;return;}
  NSString *key=items[index];job[@"current"]=key;
  if([key isEqual:@"sdk26"]){if([job[@"started"] boolValue])return;job[@"started"]=@YES;
- dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0),^{NSError *error=nil;NSString *path=TMCPrepareSelectedSDK(NSBundle.mainBundle,NSSearchPathForDirectoriesInDomains(NSCachesDirectory,NSUserDomainMask,YES).firstObject,@"26.0",&error);if(!path&&!error)error=[NSError errorWithDomain:@"DXLinuxBatch" code:1 userInfo:@{NSLocalizedDescriptionKey:@"SDK 安装未完成"}];dispatch_async(dispatch_get_main_queue(),^{[self advance:session error:error];});});return;}
+ dispatch_async(dispatch_get_global_queue(QOS_CLASS_UTILITY,0),^{NSError *error=nil;NSString *path=TMCPrepareSelectedSDK(NSBundle.mainBundle,NSSearchPathForDirectoriesInDomains(NSCachesDirectory,NSUserDomainMask,YES).firstObject,@"26.0",&error);if(!path&&!error)error=[NSError errorWithDomain:@"DXLinuxBatch" code:1 userInfo:@{NSLocalizedDescriptionKey:DXText(@"SDK 安装未完成")}];dispatch_async(dispatch_get_main_queue(),^{[self advance:session error:error];});});return;}
  [self.runtime toolInventory:session completion:^(NSDictionary *inventory){dispatch_async(dispatch_get_main_queue(),^{
   NSMutableDictionary *live=self.jobs[session];if(live!=job||![live[@"running"] boolValue])return;
   NSDictionary *row=inventory[key];BOOL active=NO;for(id value in inventory.allValues)if([value isKindOfClass:NSDictionary.class]&&[@[@"checking",@"downloading",@"installing",@"uninstalling"] containsObject:value[@"state"]]){active=YES;break;}

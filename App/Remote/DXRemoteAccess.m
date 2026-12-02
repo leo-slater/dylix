@@ -1,3 +1,4 @@
+#import "../DXLocalization.h"
 #import "DXRemoteAccess.h"
 #import <Security/Security.h>
 #import <CommonCrypto/CommonDigest.h>
@@ -35,7 +36,7 @@ static BOOL Equal(NSString *a,NSString *b){if(!a||!b)return NO;NSData *x=[a data
 #else
  NSDataWritingOptions options=NSDataWritingAtomic;
 #endif
- if(![data writeToFile:self.store options:options error:error])return NO;if(chmod(self.store.fileSystemRepresentation,0600)!=0){[NSFileManager.defaultManager removeItemAtPath:self.store error:nil];if(error)*error=[NSError errorWithDomain:@"Dylix.Remote" code:1 userInfo:@{NSLocalizedDescriptionKey:@"保存设备授权的文件权限失败"}];return NO;}return YES;
+ if(![data writeToFile:self.store options:options error:error])return NO;if(chmod(self.store.fileSystemRepresentation,0600)!=0){[NSFileManager.defaultManager removeItemAtPath:self.store error:nil];if(error)*error=[NSError errorWithDomain:@"Dylix.Remote" code:1 userInfo:@{NSLocalizedDescriptionKey:DXText(@"保存设备授权的文件权限失败")}];return NO;}return YES;
 }
 - (void)record:(NSString *)event{[self.audit addObject:@{@"event":event,@"timestamp":@(NSDate.date.timeIntervalSince1970)}];while(self.audit.count>200)[self.audit removeObjectAtIndex:0];}
 - (NSArray *)events{return self.audit.copy;}
@@ -62,7 +63,7 @@ static BOOL Equal(NSString *a,NSString *b){if(!a||!b)return NO;NSData *x=[a data
 
 }
 - (BOOL)setFixedCode:(NSString *)code error:(NSError **)error{
- [self prune];if(![code isKindOfClass:NSString.class]||code.length<6||code.length>12||[code rangeOfCharacterFromSet:[NSCharacterSet characterSetWithCharactersInString:@"0123456789"].invertedSet].location!=NSNotFound){if(error)*error=[NSError errorWithDomain:@"Dylix.Remote" code:2 userInfo:@{NSLocalizedDescriptionKey:@"授权码需为 6–12 位数字"}];return NO;}self.fixedCode=YES;self.pairingCode=code;self.codeExpiry=0;[self record:@"pair_code_fixed"];return YES;}
+ [self prune];if(![code isKindOfClass:NSString.class]||code.length<6||code.length>12||[code rangeOfCharacterFromSet:[NSCharacterSet characterSetWithCharactersInString:@"0123456789"].invertedSet].location!=NSNotFound){if(error)*error=[NSError errorWithDomain:@"Dylix.Remote" code:2 userInfo:@{NSLocalizedDescriptionKey:DXText(@"授权码需为 6–12 位数字")}];return NO;}self.fixedCode=YES;self.pairingCode=code;self.codeExpiry=0;[self record:@"pair_code_fixed"];return YES;}
 - (BOOL)approve:(NSString *)identifier accepted:(BOOL)accepted error:(NSError **)error{
  [self prune];NSMutableDictionary *r=self.requests[identifier];if(![r[@"status"] isEqual:@"pending"])return NO;
  if(!accepted){r[@"status"]=@"denied";[self record:@"pair_denied"];return YES;}

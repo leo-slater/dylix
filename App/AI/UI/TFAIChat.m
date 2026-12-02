@@ -769,7 +769,7 @@ if(self.running||self.loading){AIAlert(self,DXText(@"当前任务进行中"),DXT
    [coordinator coordinateReadingItemAtURL:url options:NSFileCoordinatorReadingWithoutChanges error:&error byAccessor:^(NSURL *safe){
     NSDictionary *attrs=[fm attributesOfItemAtPath:safe.path error:&fileError];
     if([attrs[NSFileType] isEqual:NSFileTypeRegular]&&[attrs[NSFileSize] unsignedLongLongValue]<=128ULL*1024*1024)copied=[fm copyItemAtPath:safe.path toPath:input error:&fileError];
-    else if(!fileError)fileError=[NSError errorWithDomain:@"AI.Attachments" code:1 userInfo:@{NSLocalizedDescriptionKey:@"Debian 附件超过 128 MB 或不是普通文件。"}];
+    else if(!fileError)fileError=[NSError errorWithDomain:@"AI.Attachments" code:1 userInfo:@{NSLocalizedDescriptionKey:DXText(@"Debian 附件超过 128 MB 或不是普通文件。")}];
    }];
   }
   if(access)[url stopAccessingSecurityScopedResource];if(fileError)error=fileError;NSProgress *progress=[NSProgress progressWithTotalUnitCount:1];
@@ -793,7 +793,7 @@ if(self.running||self.loading){AIAlert(self,DXText(@"当前任务进行中"),DXT
    NSFileCoordinator *coordinator=[[NSFileCoordinator alloc]initWithFilePresenter:nil];
    [coordinator coordinateReadingItemAtURL:url options:NSFileCoordinatorReadingWithoutChanges error:&error byAccessor:^(NSURL *safe){
     NSDictionary *attrs=[fm attributesOfItemAtPath:safe.path error:&readError];
-    if(![attrs[NSFileType] isEqual:NSFileTypeRegular]||[attrs[NSFileSize] unsignedLongLongValue]>128ULL*1024*1024){readError=[NSError errorWithDomain:@"AI.Attachments" code:1 userInfo:@{NSLocalizedDescriptionKey:@"压缩附件上限 128 MB，请拆分后导入。"}];return;}
+    if(![attrs[NSFileType] isEqual:NSFileTypeRegular]||[attrs[NSFileSize] unsignedLongLongValue]>128ULL*1024*1024){readError=[NSError errorWithDomain:@"AI.Attachments" code:1 userInfo:@{NSLocalizedDescriptionKey:DXText(@"压缩附件上限 128 MB，请拆分后导入。")}];return;}
     copied=[fm copyItemAtPath:safe.path toPath:input error:&readError];
    }];
   }

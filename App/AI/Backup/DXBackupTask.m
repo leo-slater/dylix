@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 #import "DXBackupTask.h"
 #import "DXBackup.h"
 #import "../../GitPreferences.h"
@@ -24,7 +25,7 @@ NSNotificationName const DXBackupTaskChanged=@"Dylix.Backup.TaskChanged";
  NSSet *selected=categories.copy;NSString *secret=password.copy;NSProgress *progress=self.progress;[self notify];
  dispatch_async(dispatch_get_global_queue(QOS_CLASS_USER_INITIATED,0),^{
   NSError *error=nil;NSDictionary *result=nil;TMCGitLease *lease __attribute__((objc_precise_lifetime))=[TMCGitLease tryWrite];
-  if(!lease||TFAIHasLiveRuns()||TMCGitLease.hasActiveBuilds)error=[NSError errorWithDomain:@"Dylix.Backup" code:1 userInfo:@{NSLocalizedDescriptionKey:@"AI、构建或项目写入仍在运行，请完成后备份。"}];
+  if(!lease||TFAIHasLiveRuns()||TMCGitLease.hasActiveBuilds)error=[NSError errorWithDomain:@"Dylix.Backup" code:1 userInfo:@{NSLocalizedDescriptionKey:DXText(@"AI、构建或项目写入仍在运行，请完成后备份。")}];
   else result=DXBackupCreate(NSHomeDirectory(),selected,secret,secrets,progress,&error);
   dispatch_async(dispatch_get_main_queue(),^{self.result=result;self.error=error;self.finishedAt=NSProcessInfo.processInfo.systemUptime;self.busy=NO;if(self.backgroundTask!=UIBackgroundTaskInvalid){[UIApplication.sharedApplication endBackgroundTask:self.backgroundTask];self.backgroundTask=UIBackgroundTaskInvalid;}[self notify];});
  });return YES;

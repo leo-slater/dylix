@@ -11,7 +11,23 @@ permissions:
   contents: read
 
 jobs:
+  localization-checks:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[localization checks]')
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate localization and run the native developer prompt fixture
+        run: |
+          python3 tests/EnglishLocalization.py
+          python3 scripts/test_developer_prompt.py
+
   build:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[localization checks]')
     runs-on: macos-15
     timeout-minutes: 120
     env:

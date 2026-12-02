@@ -1,3 +1,4 @@
+#import "../../DXLocalization.h"
 #import "TFAIRequestOptimization.h"
 #import <Foundation/Foundation.h>
 
@@ -15,7 +16,7 @@ static inline NSDictionary *TFAIDevelopmentGuideSchema(void) {
 static inline NSDictionary *TFAIDevelopmentGuide(NSDictionary *arguments, NSError **error) {
     NSString *topic=[arguments isKindOfClass:NSDictionary.class]?arguments[@"topic"]:nil;
     if(![arguments isKindOfClass:NSDictionary.class]||arguments.count!=1||![topic isKindOfClass:NSString.class]||![TFAIDevelopmentGuideTopics() containsObject:topic]) {
-        if(error)*error=[NSError errorWithDomain:@"TweakForge.AI.Guide" code:1 userInfo:@{NSLocalizedDescriptionKey:@"请选择一个内置指南主题：headers、logos、build、deb/artifacts、binary、git 或 app。"}];
+        if(error)*error=[NSError errorWithDomain:@"TweakForge.AI.Guide" code:1 userInfo:@{NSLocalizedDescriptionKey:DXText(@"请选择一个内置指南主题：headers、logos、build、deb/artifacts、binary、git 或 app。")}];
         return nil;
     }
     NSDictionary *guides=@{
